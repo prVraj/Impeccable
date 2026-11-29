@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Lets the docs pages read component source files at build time.
   outputFileTracingIncludes: {
-    "/docs/*": ["./registry/**/*", "./generated/**/*"],
+    "/docs/*": ["./generated/**/*"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
