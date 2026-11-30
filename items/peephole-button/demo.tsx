@@ -27,8 +27,11 @@ const OUTLINE =
  * shows even when a running dev server has not picked up this new folder's classes yet.
  */
 
-/** The preview: one reveal button on the dotted card, and a way to try it with your own picture. */
-export function PeepholeButtonDemo() {
+/**
+ * The preview: one button on the dotted card, and a way to try it with your own picture.
+ * `type` comes from the Type dropdown: reveal (the whole picture) or fill (an avatar, and your color pours in).
+ */
+export function PeepholeButtonDemo({ type = "reveal" }: { type?: "reveal" | "fill" }) {
   const [own, setOwn] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -48,9 +51,15 @@ export function PeepholeButtonDemo() {
 
   return (
     <div className="card dots flex min-h-80 flex-col items-center justify-center rounded-2xl px-5 py-16 @min-[40rem]:min-h-96" style={{ gap: 32 }}>
-      <PeepholeButton image={own ?? FIELDS} icon={<Eye />}>
-        Take a peek
-      </PeepholeButton>
+      {type === "fill" ? (
+        <PeepholeButton variant="fill" image={own ?? AVA} side="right">
+          Talk to Ava
+        </PeepholeButton>
+      ) : (
+        <PeepholeButton image={own ?? FIELDS} icon={<Eye />}>
+          Take a peek
+        </PeepholeButton>
+      )}
       <div className="flex flex-col items-center gap-2">
         <div className="flex items-center gap-2">
           <button type="button" className={OUTLINE} onClick={() => input.current?.click()}>

@@ -59,7 +59,17 @@ export type ItemInfo = {
    * Shown as its own section right after Installation. Items in the Intentional group have one.
    */
   logic?: LogicGroup[];
+  /**
+   * The item's types, in the order its Types section shows them, the default first.
+   * With two or more, the docs page gets a Type dropdown next to Preview | Code that
+   * switches the live preview: the main demo gets the picked `id` as its `type` prop.
+   * `label` is what the dropdown shows, like "Fade"; `id` is what the demo reads.
+   */
+  types?: ItemType[];
 };
+
+/** One of an item's types, like { id: "fill", label: "Fill" }. */
+export type ItemType = { id: string; label: string };
 
 /** One group of rules in a Logic section, like "Hover card". */
 export type LogicGroup = { title: string; rules: string[] };

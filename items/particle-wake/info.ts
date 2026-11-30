@@ -15,4 +15,9 @@ export const info: ItemInfo = {
   added: "2026-11-27 12:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "react svg particle effect", title: "SVG Particle Effect for React" },
+  // Its types, default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "word", label: "From a word" },
+    { id: "svg", label: "From your SVG" },
+  ],
 };

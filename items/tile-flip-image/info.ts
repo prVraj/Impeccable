@@ -15,4 +15,10 @@ export const info: ItemInfo = {
   added: "2026-11-23 19:15",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "react image transition", title: "Image Tile Transition for React" },
+  // Its types (tile sizes), default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "14", label: "Default" },
+    { id: "8", label: "Fine" },
+    { id: "28", label: "Bold" },
+  ],
 };

@@ -206,3 +206,15 @@ export const RefreshCcwIcon = (p: P) => (
     <path d="M15.9922 17H16.9922C18.4064 17 19.1135 17 19.5528 17.4393C19.9922 17.8787 19.9922 18.5858 19.9922 20V21" />
   </Huge>
 );
+
+export const ArrowDown01Icon = (p: P) => (
+  <Huge {...p}>
+    <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" />
+  </Huge>
+);
+
+export const Tick02Icon = (p: P) => (
+  <Huge {...p}>
+    <path d="M5 14L8.5 17.5L19 6.5" />
+  </Huge>
+);

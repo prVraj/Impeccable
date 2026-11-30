@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cx } from "@/lib/utils";
 import { LoupeGrid, type LoupeGridType } from "./loupe-grid";
 
@@ -15,9 +15,17 @@ export const TYPES: { id: LoupeGridType; label: string }[] = [
 const PILL =
   "card press inline-flex h-9 items-center rounded-full px-4 text-sm font-medium text-[var(--fg)] transition-[transform,box-shadow] hover:shadow-[0_0_0_1px_var(--faint)]";
 
-/** The preview: the grid fills the card, and a row of secondary pills switches the type. */
-export function LoupeGridDemo() {
-  const [type, setType] = useState<LoupeGridType>("plus");
+/**
+ * The preview: the grid fills the card, and a row of secondary pills switches the type.
+ * It starts on `type` from the docs page's Type dropdown, and tells the dropdown when a pill picks another.
+ */
+export function LoupeGridDemo({ type: start = "plus", onTypeChange }: { type?: LoupeGridType; onTypeChange?: (id: string) => void }) {
+  const [type, setOwn] = useState<LoupeGridType>(start);
+  useEffect(() => setOwn(start), [start]);
+  const setType = (t: LoupeGridType) => {
+    setOwn(t);
+    onTypeChange?.(t);
+  };
   return (
     <div className="card overflow-hidden rounded-2xl">
       <LoupeGrid

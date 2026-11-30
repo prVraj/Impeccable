@@ -43,9 +43,9 @@ const missing = (slug) => !["light", "dark"].every((t) => existsSync(join(OUT, `
 
 const browser = await chromium.launch();
 for (const theme of ["light", "dark"]) {
-  // 1440 wide: three cards a row, so the picture box is about 332 x 221 CSS px. Taken at 3x (about 996 x 664)
-  // so it stays sharp on phones, where one card fills the screen; still only 3 to 30 KB each.
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 3, reducedMotion: "no-preference" });
+  // 1440 wide: four cards a row, so the picture box is about 244 x 163 CSS px. Taken at 4x (about 976 x 650)
+  // so it stays sharp on phones, where one card fills the screen; still only a few KB to ~40 KB each.
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 4, reducedMotion: "no-preference" });
   await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
   await page.goto(`${BASE}/components`, { waitUntil: "networkidle" });
   const slugs = await page.$$eval(".lib-card", (cards) => cards.map((c) => c.getAttribute("href").replace("/docs/", "")));

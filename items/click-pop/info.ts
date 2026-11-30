@@ -15,4 +15,12 @@ export const info: ItemInfo = {
   added: "2026-11-23 18:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "react click effect", title: "Click Effect Animation for React" },
+  // Its types, default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "burst", label: "Burst" },
+    { id: "ring", label: "Ring" },
+    { id: "particles", label: "Particles" },
+    { id: "crosshair", label: "Crosshair" },
+    { id: "wavy", label: "Wavy" },
+  ],
 };

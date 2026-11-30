@@ -254,9 +254,9 @@ function TabDivider() {
 
 function SideGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-7">
-      <p className="mb-2 px-2.5 text-label-12 font-medium text-[var(--fg)]">{title}</p>
-      <div className="flex flex-col gap-px">{children}</div>
+    <div className="mb-6">
+      <p className="mb-1 px-2.5 py-1.5 text-label-14 font-semibold text-[var(--fg)]">{title}</p>
+      <div className="flex flex-col gap-0.5">{children}</div>
     </div>
   );
 }
@@ -283,8 +283,10 @@ function SideLink({
       data-peek-item={peek}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-label-14 transition-colors",
-        active ? "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] font-medium text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
+        // Sidebar type (docs/TYPOGRAPHY.md): items are label-14 at semibold weight in gray; the page you are on
+        // turns dark on a very light gray pill. Calm and even, like a printed index.
+        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-label-14 font-semibold transition-colors",
+        active ? "bg-[color-mix(in_srgb,var(--fg)_6%,transparent)] text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
       )}
     >
       {icon && <span className={active ? "text-[var(--accent)]" : "text-[var(--faint)]"}>{icon}</span>}

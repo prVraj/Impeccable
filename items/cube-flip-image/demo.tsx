@@ -18,12 +18,12 @@ export const DEMO_PICTURES: CubeFlipPicture[] = [
 /** A cascade of small cube clacks, layered from ElevenLabs sound effects, about 2 seconds, timed to the wave, 26KB. */
 export const DEMO_SOUND = "/cube-flip-image/cube-roll.mp3";
 
-/** The preview: one photo in the middle of the dotted card. Click anywhere on it. */
-export function CubeFlipImageDemo() {
+/** The preview: one photo in the middle of the dotted card. Click anywhere on it. `type` is the cube size from the Type dropdown. */
+export function CubeFlipImageDemo({ type = "20" }: { type?: string }) {
   return (
     <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-10 @min-[40rem]:min-h-96 @min-[40rem]:py-14">
       <div className="flex w-full max-w-[32rem] flex-col items-center gap-5">
-        <CubeFlipImage images={DEMO_PICTURES} sound={DEMO_SOUND} className="rounded-xl shadow-[0_0_0_1px_var(--faint)]" />
+        <CubeFlipImage images={DEMO_PICTURES} tile={Number(type) || 20} sound={DEMO_SOUND} className="rounded-xl shadow-[0_0_0_1px_var(--faint)]" />
         <span className="text-[13px] text-[var(--muted)]">Click anywhere on the photo</span>
       </div>
     </div>

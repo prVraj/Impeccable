@@ -15,4 +15,10 @@ export const info: ItemInfo = {
   added: "2026-11-23 23:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "react click image transition", title: "Cube Image Transition for React" },
+  // Its types (tile sizes), default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "20", label: "Default" },
+    { id: "12", label: "Fine" },
+    { id: "36", label: "Bold" },
+  ],
 };
