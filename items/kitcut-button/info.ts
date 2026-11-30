@@ -14,5 +14,5 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-18 15:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "split loading button react", title: "Cracking Split Loading Button for React" },
+  seo: { keyword: "split loading button react", title: "Split Loading Button for React" },
 };

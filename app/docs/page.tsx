@@ -4,10 +4,12 @@ import { DocsLayout } from "@/components/site/docs-layout";
 import { DocSection, Lede } from "@/components/site/doc-parts";
 import { Arrow } from "@/components/site/icons";
 import { AUTHOR, COMPONENTS, GITHUB, GROUPS, pageMetadata, type Group } from "@/lib/site";
+import { SITE } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Docs: Animated React Components and AI Skills | Impeccable UI",
-  description: "Why Impeccable exists, what every component comes with, and how the Install and Blend prompts fit it to your product.",
+  title: `Docs: Animated React Components and AI Skills | ${SITE.name}`,
+  description:
+    "A free, open source library of animated React components, buttons, loaders and page sections. See what each one comes with and how its AI prompts work.",
   path: "/docs",
 });
 

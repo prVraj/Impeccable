@@ -14,6 +14,7 @@ import { Header } from "./header";
 import { ThemeToggle } from "./theme-toggle";
 import { Toc } from "./toc";
 import { SideDropdown } from "./side-dropdown";
+import { SideScroll } from "./side-scroll";
 import { Redraw } from "./page-redraw";
 import { NewChip } from "./new-chip";
 import { GroupPeek, type GroupPeekData } from "./group-peek";
@@ -95,7 +96,8 @@ export function DocsLayout({
           </Redraw>
         </div>
         <div className="mx-3 h-px shrink-0 bg-[var(--line)]" aria-hidden="true" />
-        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
+        {/* Keeps its scroll place from page to page (see side-scroll.tsx). */}
+        <SideScroll className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
           <Redraw>
             <SideGroup title="Getting started">
               <SideLink href="/docs" active={!slug && !page}>
@@ -129,7 +131,7 @@ export function DocsLayout({
               );
             })}
           </Redraw>
-        </div>
+        </SideScroll>
         {/* Rest on a group heading: a card with its 5 newest items and +N for the rest. */}
         <GroupPeek groups={PEEKS} />
         <ItemPeek items={ITEM_PEEKS} />
