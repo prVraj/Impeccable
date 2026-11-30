@@ -39,13 +39,13 @@ export function useDemoPicture(firstMs = HOLD_MS) {
 const PILL =
   "card press inline-flex h-9 items-center rounded-full px-4 text-sm font-medium text-[var(--fg)] transition-[transform,box-shadow] hover:shadow-[0_0_0_1px_var(--faint)]";
 
-/** The preview: one photo in the middle of the dotted card, and one pill to change it. */
-export function TileFlipImageDemo() {
+/** The preview: one photo in the middle of the dotted card, and one pill to change it. `type` is the tile size from the Type dropdown. */
+export function TileFlipImageDemo({ type = "14" }: { type?: string }) {
   const { src, alt, next } = useDemoPicture();
   return (
     <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-10 @min-[40rem]:min-h-96 @min-[40rem]:py-14">
       <div className="flex w-full max-w-[32rem] flex-col items-center gap-6">
-        <TileFlipImage src={src} alt={alt} className="rounded-xl shadow-[0_0_0_1px_var(--faint)]" />
+        <TileFlipImage src={src} alt={alt} tile={Number(type) || 14} className="rounded-xl shadow-[0_0_0_1px_var(--faint)]" />
         <button type="button" onClick={next} className={PILL}>
           Next picture
         </button>

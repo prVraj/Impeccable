@@ -27,12 +27,19 @@ export function Pointer({ size = 22 }: { size?: number }) {
 }
 
 /**
- * The preview: the dotted card pops on every click, and the five pills pick the type.
+ * The preview: the dotted card pops on every click, and the five pills pick the type (it starts on `type`
+ * from the docs page's Type dropdown, and keeps the dropdown in step).
  * It fires clickPop() itself (instead of wrapping in <ClickPop>) so a press on a pill pops with the
  * type that pill picks, not the one before it.
  */
-export function ClickPopDemo() {
-  const [type, setType] = useState<ClickPopType>("burst");
+export function ClickPopDemo({ type: start = "burst", onTypeChange }: { type?: ClickPopType; onTypeChange?: (id: string) => void }) {
+  const [type, setOwn] = useState<ClickPopType>(start);
+  useEffect(() => setOwn(start), [start]);
+  // A pill picks the type here and in the docs page's Type dropdown.
+  const setType = (t: ClickPopType) => {
+    setOwn(t);
+    onTypeChange?.(t);
+  };
   const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const picked = (e.target as Element).closest<HTMLElement>("[data-pick]")?.dataset.pick as ClickPopType | undefined;

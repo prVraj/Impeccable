@@ -33,14 +33,14 @@ export function SideDropdown({
     return () => cancelAnimationFrame(raf);
   }, []);
   return (
-    <div className="mb-3">
+    <div className="mb-4">
       <button
         type="button"
         onClick={() => setGroupOpen("side", group, !open)}
         data-peek-group={group}
         aria-expanded={open}
         aria-controls={id}
-        className="press relative flex w-full items-center justify-between overflow-hidden rounded-md px-2.5 py-1.5 text-label-12 font-medium text-[var(--fg)] transition-colors hover:bg-[var(--panel-2)]"
+        className="press relative flex w-full items-center justify-between overflow-hidden rounded-md px-2.5 py-1.5 text-label-14 font-semibold text-[var(--fg)] transition-colors hover:bg-[color-mix(in_srgb,var(--fg)_4%,transparent)]"
       >
         {particles && <Particles />}
         <span className="relative flex items-center gap-1.5">
@@ -69,7 +69,7 @@ export function SideDropdown({
           <div
             data-peek-list={group}
             className={cx(
-              "mt-px flex flex-col gap-px pb-1",
+              "mt-0.5 flex flex-col gap-0.5 pb-1",
               icon ? "ml-[17px] border-l border-[var(--line)] pl-1.5" : "",
             )}
           >

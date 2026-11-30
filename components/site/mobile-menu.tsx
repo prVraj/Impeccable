@@ -132,7 +132,7 @@ export function MobileMenu() {
                         onClick={() => toggleGroup(g.id)}
                         aria-expanded={isOpen}
                         aria-controls={listId}
-                        className="mobile-menu-row flex min-h-12 w-full items-center justify-between gap-3 text-left text-label-18 font-medium text-[var(--fg)]"
+                        className="mobile-menu-row flex min-h-12 w-full items-center justify-between gap-3 text-left text-label-18 font-semibold text-[var(--fg)]"
                       >
                         <span className="flex items-center gap-2.5">
                           <GroupIcon group={g.id} size={18} className="shrink-0 text-[var(--muted)]" />
@@ -213,9 +213,9 @@ function MenuLink({
       onClick={onPick}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "flex items-center gap-2 transition-colors",
+        "flex items-center gap-2 font-medium transition-colors",
         small ? "min-h-11 text-label-16" : "py-2 text-label-18",
-        active ? "font-medium text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
+        active ? "font-semibold text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
       )}
     >
       {active && <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}

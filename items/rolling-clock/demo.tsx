@@ -2,12 +2,12 @@
 
 import { RollingClock } from "./rolling-clock";
 
-/** The preview: the visitor's own time, big, alone on the dotted card. */
-export function RollingClockDemo() {
+/** The preview: the visitor's own time, big, alone on the dotted card. `type` ("24" or "12") comes from the Type dropdown. */
+export function RollingClockDemo({ type = "24" }: { type?: "24" | "12" }) {
   return (
     <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-96 @min-[40rem]:py-16">
       <div className="text-center text-[var(--fg)]">
-        <RollingClock className="text-[44px] font-medium tracking-tight @min-[40rem]:text-[72px]" />
+        <RollingClock hour12={type === "12"} className="text-[44px] font-medium tracking-tight @min-[40rem]:text-[72px]" />
       </div>
     </div>
   );

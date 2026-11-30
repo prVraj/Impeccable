@@ -15,4 +15,9 @@ export const info: ItemInfo = {
   added: "2026-11-14 13:00",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "image reveal button", title: "Image Reveal Button for React" },
+  // Its types, default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "reveal", label: "Reveal" },
+    { id: "fill", label: "Fill" },
+  ],
 };

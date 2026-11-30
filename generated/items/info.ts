@@ -26,11 +26,14 @@ import { info as glassShatterButton } from "@/items/glass-shatter-button/info";
 import { info as peepholeButton } from "@/items/peephole-button/info";
 import { info as cometButton } from "@/items/comet-button/info";
 import { info as kitcutButton } from "@/items/kitcut-button/info";
+import { info as chipTraceButton } from "@/items/chip-trace-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
 import { info as loupeGrid } from "@/items/loupe-grid/info";
 import { info as isometricWall } from "@/items/isometric-wall/info";
 import { info as velvetGrain } from "@/items/velvet-grain/info";
+import { info as meteorStripes } from "@/items/meteor-stripes/info";
+import { info as stitchGrid } from "@/items/stitch-grid/info";
 import { info as loginPages } from "@/items/login-pages/info";
 import { info as hexLogin } from "@/items/hex-login/info";
 import { info as faqSections } from "@/items/faq-sections/info";
@@ -81,11 +84,14 @@ export const INFO: Record<string, ItemInfo> = {
   "peephole-button": peepholeButton,
   "comet-button": cometButton,
   "kitcut-button": kitcutButton,
+  "chip-trace-button": chipTraceButton,
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
   "loupe-grid": loupeGrid,
   "isometric-wall": isometricWall,
   "velvet-grain": velvetGrain,
+  "meteor-stripes": meteorStripes,
+  "stitch-grid": stitchGrid,
   "login-pages": loginPages,
   "hex-login": hexLogin,
   "faq-sections": faqSections,

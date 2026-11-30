@@ -97,6 +97,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
       <PageTitle name={info.name} description={info.description} tags={info.tags} />
 
       <Showcase
+
+        types={info.types}
         installUrl={REGISTRY_URL}
         filePath="components/ui/peephole-button.tsx"
         preview={<PeepholeButtonDemo />}

@@ -22,17 +22,27 @@ export function Hint() {
   );
 }
 
-/** The preview: the word Impeccable in dots on the dotted card. */
-export function ParticleWakeDemo() {
+/** The preview: the word Impeccable in dots on the dotted card, or the Impeccable mark from an SVG (`type` from the Type dropdown). */
+export function ParticleWakeDemo({ type = "word" }: { type?: "word" | "svg" }) {
   return (
     <div data-click-pop="" className="card dots flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl px-3 py-10 select-none @min-[40rem]:min-h-96 @min-[40rem]:px-8">
-      <ParticleWake
-        text="Impeccable"
-        color="var(--fg)"
-        gap={3}
-        className="font-bold tracking-tight"
-        style={{ aspectRatio: "3 / 1" }}
-      />
+      {type === "svg" ? (
+        <ParticleWake
+          svg={LOGO_SVG}
+          color="var(--fg)"
+          gap={3}
+          label="Impeccable mark"
+          style={{ aspectRatio: "3 / 1" }}
+        />
+      ) : (
+        <ParticleWake
+          text="Impeccable"
+          color="var(--fg)"
+          gap={3}
+          className="font-bold tracking-tight"
+          style={{ aspectRatio: "3 / 1" }}
+        />
+      )}
       <Hint />
     </div>
   );

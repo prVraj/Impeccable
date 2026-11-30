@@ -37,6 +37,7 @@ export const ORDER = [
   "peephole-button",
   "comet-button",
   "kitcut-button",
+  "chip-trace-button",
   // Loaders
   "tug-of-work-loader",
   "liquid-orbit-loader",
@@ -44,6 +45,8 @@ export const ORDER = [
   "loupe-grid",
   "isometric-wall",
   "velvet-grain",
+  "meteor-stripes",
+  "stitch-grid",
   // Sections
   "login-pages",
   "hex-login",
