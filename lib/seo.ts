@@ -12,12 +12,16 @@ export const SITE = {
   /** Other names people may use for it. */
   alternateNames: ["Impeccable"],
   /** The home page's title and description, also used by llms.txt. */
-  title: "Impeccable UI: Animated React Components with AI Prompts",
+  title: "Impeccable UI: Free Animated React Components with AI Prompts",
+  // "Free", "open source", "Next.js" and "shadcn" are words people put next to "animated react components" in Google (2026-11-29).
   description:
-    "Free animated React components, buttons, page sections and AI skills. Each comes with TypeScript and JavaScript code and two prompts for your AI tool.",
+    "Free, open source animated React components, buttons, sections and AI skills for Next.js and shadcn. Each has the code and two prompts for your AI tool.",
   author: {
     name: "Vraj Parikh",
     alternateName: "Vraj Sensei",
+    /** Matches "Who makes it" on /docs. */
+    jobTitle: "Product designer",
+    homeLocation: "Vadodara, India",
     url: "https://x.com/vrajsensei",
     /** Profile links that belong to the author. Only links the author gave; never guessed. */
     sameAs: [
@@ -37,6 +41,9 @@ export const SITE = {
 
 /** A full address on this site, from a path like "/docs/burning-screen". */
 export const absolute = (path = "/") => SITE.url + (path === "/" ? "" : path);
+
+/** An info.ts date ("2026-11-16 23:50") as its day ("2026-11-16"), the form structured data and sitemaps take. */
+export const isoDay = (d: string) => d.slice(0, 10);
 
 /**
  * The one social card (the picture X, LinkedIn, Slack and WhatsApp show for a shared link).

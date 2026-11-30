@@ -14,5 +14,5 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-24 15:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "react liquid loader", title: "Liquid Loading Animation for React" },
+  seo: { keyword: "react liquid loader", title: "Liquid Loader for React" },
 };

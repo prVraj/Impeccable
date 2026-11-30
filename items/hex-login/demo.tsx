@@ -56,7 +56,8 @@ export function ScaledPage({ children, width = 960, height = 760 }: { children: 
 export function Thumb() {
   return (
     <ScaledPage>
-      <HexLogin style={{ minHeight: 760 }} />
+      {/* The small print points at this item's own page: the site has no /terms or /privacy, and crawlers follow these links even in a thumbnail. */}
+      <HexLogin style={{ minHeight: 760 }} termsHref="/docs/hex-login" privacyHref="/docs/hex-login" />
     </ScaledPage>
   );
 }

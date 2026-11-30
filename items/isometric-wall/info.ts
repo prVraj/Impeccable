@@ -9,7 +9,7 @@ export const info: ItemInfo = {
   blurb: "Faded picture cards slide along diagonal columns; hover one and it lifts.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "Faded picture cards slide slowly along diagonal columns on a tilted floor, and the one you hover lifts gently. Use it behind a hero with one short headline.",
+    "Faded picture cards slide slowly along diagonal columns on a tilted floor, and the one you hover lifts. Use it behind a hero with one short headline.",
   tags: ["Background", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-16 23:50",
