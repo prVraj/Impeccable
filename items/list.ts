@@ -26,6 +26,7 @@ export const ORDER = [
   "peek-list",
   "peek-index",
   "settle-counter",
+  "section-rail",
   // Intentional
   "intent-sidebar",
   // Buttons
