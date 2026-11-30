@@ -15,4 +15,9 @@ export const info: ItemInfo = {
   added: "2026-11-23 11:00",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
   seo: { keyword: "react animated clock", title: "Animated Rolling Clock for React" },
+  // Its types, default first: the Type dropdown next to Preview | Code switches the live preview between them.
+  types: [
+    { id: "24", label: "24 hour" },
+    { id: "12", label: "12 hour" },
+  ],
 };

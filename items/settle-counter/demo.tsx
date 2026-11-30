@@ -40,8 +40,8 @@ export function useDemoNumber() {
 const PILL =
   "card press inline-flex h-9 items-center rounded-full px-4 text-sm font-medium text-[var(--fg)] transition-[transform,box-shadow] hover:shadow-[0_0_0_1px_var(--faint)]";
 
-/** The preview: a live count about Impeccable UI, big on the dotted card, and one pill to change it. */
-export function SettleCounterDemo() {
+/** The preview: a live count about Impeccable UI, big on the dotted card, and one pill to change it. `type` ("commas" or "plain") comes from the Type dropdown. */
+export function SettleCounterDemo({ type = "commas" }: { type?: "commas" | "plain" }) {
   const { value, next } = useDemoNumber();
   return (
     <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-96 @min-[40rem]:py-16">
@@ -49,6 +49,7 @@ export function SettleCounterDemo() {
         <span className="text-[13px] text-[var(--muted)]">Humans on Impeccable UI right now</span>
         <SettleCounter
           value={value}
+          separator={type === "plain" ? "" : undefined}
           aria-label="Humans on Impeccable UI right now:"
           className="text-[56px] font-medium tracking-tight text-[var(--fg)] @min-[40rem]:text-[88px]"
         />

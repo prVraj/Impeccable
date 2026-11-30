@@ -600,6 +600,45 @@
           "target": "components/ui/particle-wake.tsx"
         }
       ]
+    },
+    {
+      "name": "meteor-stripes",
+      "type": "registry:component",
+      "title": "Meteor Stripes",
+      "description": "Faint diagonal stripes where tiny shooting stars slide down the lines now and then. Put it behind a calm hero with one headline and one button.",
+      "files": [
+        {
+          "path": "items/meteor-stripes/meteor-stripes.tsx",
+          "type": "registry:component",
+          "target": "components/ui/meteor-stripes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip-trace-button",
+      "type": "registry:component",
+      "title": "Chip Trace button",
+      "description": "A black button on a hidden circuit board, like a chip: press it and traces draw out from your finger, fading at their ends, until you let go.",
+      "files": [
+        {
+          "path": "items/chip-trace-button/chip-trace-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/chip-trace-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stitch-grid",
+      "type": "registry:component",
+      "title": "Stitch Grid",
+      "description": "Faint squares drawn in thin dashed lines, clear at the top and fading out below. Use it behind a calm hero or a whole page with one headline.",
+      "files": [
+        {
+          "path": "items/stitch-grid/stitch-grid.tsx",
+          "type": "registry:component",
+          "target": "components/ui/stitch-grid.tsx"
+        }
+      ]
     }
   ]
 }

@@ -4,10 +4,14 @@ import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TV } from "@/generated/items/tv";
 import { Arrow } from "./icons";
-import { NewChip } from "./new-chip";
+
+/** Bump when the stills are remade, so browsers fetch the new pictures instead of cached ones. */
+const STILL_VERSION = 2;
 
 /**
- * One card on /components: a picture of the item, its name, its kind and its short line.
+ * One card on /components: a picture of the item, its name and its short line.
+ * Calm and flat (after Untitled UI's grid, 2026-11-30): a bordered card holding a soft gray picture
+ * well, then the name and one quiet gray line in small type. No shadow, no colour, no chips.
  *
  * Speed first: at rest a card is only a small still picture (public/previews/<slug>-light.webp
  * and -dark.webp, made by scripts/previews.mjs), so the page downloads no item code at all.
@@ -20,14 +24,12 @@ import { NewChip } from "./new-chip";
 export function LibraryCard({
   slug,
   name,
-  kind,
   blurb,
   still,
   index,
 }: {
   slug: string;
   name: string;
-  kind: string;
   blurb: string;
   /** True when public/previews/<slug>-light.webp and -dark.webp exist. */
   still: boolean;
@@ -37,7 +39,7 @@ export function LibraryCard({
   const Show = TV[slug];
   // The first row is on screen when the page opens, so its pictures load right away
   // (a lazy picture there is the page's largest paint and holds it back on phones).
-  const eager = index < 3;
+  const eager = index < 4;
   const [live, setLive] = useState(false); // the channel is mounted
   const [shown, setShown] = useState(false); // and pulled into focus
   const [run, setRun] = useState(0);
@@ -81,7 +83,7 @@ export function LibraryCard({
     <Link
       ref={ref}
       href={`/docs/${slug}`}
-      className="lib-card card press group relative flex w-full flex-col rounded-2xl p-1.5 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--brand-500)]"
+      className="lib-card press group relative flex w-full flex-col rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-1 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--brand-500)]"
       style={{ "--i": index } as React.CSSProperties}
       data-live={shown || undefined}
       onPointerEnter={(e) => e.pointerType === "mouse" && wake()}
@@ -90,55 +92,57 @@ export function LibraryCard({
       onFocus={(e) => e.currentTarget.matches(":focus-visible") && wake()}
       onBlur={sleep}
     >
-      {/* The picture. 10px corners: the card's 16px minus its 6px padding. */}
-      <div className="lib-shot relative aspect-[3/2] overflow-hidden rounded-[10px] bg-[var(--panel-2)]">
-        {still ? (
-          <>
-            <img
-              src={`/previews/${slug}-light.webp`}
-              alt=""
-              width={996}
-              height={664}
-              loading={eager ? "eager" : "lazy"}
-              decoding="async"
-              draggable={false}
-              className="lib-still absolute inset-0 size-full object-cover dark:hidden"
-            />
-            <img
-              src={`/previews/${slug}-dark.webp`}
-              alt=""
-              width={996}
-              height={664}
-              loading={eager ? "eager" : "lazy"}
-              decoding="async"
-              draggable={false}
-              className="lib-still absolute inset-0 hidden size-full object-cover dark:block"
-            />
-          </>
-        ) : (
-          !Show && <SkillSheet />
-        )}
+      {/* The picture well: 8px corners (the card's 12px minus its 4px padding) and its own thin border.
+          The border sits on this frame, outside .lib-shot, so it stays put while the live preview plays
+          over the still, and scripts/previews.mjs (which shoots .lib-shot) never bakes it into a still. */}
+      <div className="overflow-hidden rounded-lg border border-[var(--line)]">
+        <div className="lib-shot relative aspect-[3/2] overflow-hidden bg-[var(--panel-2)]">
+          {still ? (
+            <>
+              <img
+                src={`/previews/${slug}-light.webp?v=${STILL_VERSION}`}
+                alt=""
+                width={996}
+                height={664}
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                className="lib-still absolute inset-0 size-full object-cover dark:hidden"
+              />
+              <img
+                src={`/previews/${slug}-dark.webp?v=${STILL_VERSION}`}
+                alt=""
+                width={996}
+                height={664}
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                draggable={false}
+                className="lib-still absolute inset-0 hidden size-full object-cover dark:block"
+              />
+            </>
+          ) : (
+            !Show && <SkillSheet />
+          )}
 
-        {live && Show && (
-          // The live channel never takes clicks: the whole card is the link, and a channel's
-          // own buttons (some burn or redraw the whole page) only belong on the item's page.
-          <div className="lib-live pointer-events-none absolute inset-0 [container-type:inline-size]" data-shown={shown || undefined} aria-hidden="true">
-            <Suspense fallback={null}>
-              <Show key={run} onReplay={() => setRun((r) => r + 1)} />
-              <Ready onReady={() => requestAnimationFrame(() => want.current && setShown(true))} />
-            </Suspense>
-          </div>
-        )}
+          {live && Show && (
+            // The live channel never takes clicks: the whole card is the link, and a channel's
+            // own buttons (some burn or redraw the whole page) only belong on the item's page.
+            <div className="lib-live pointer-events-none absolute inset-0 [container-type:inline-size]" data-shown={shown || undefined} aria-hidden="true">
+              <Suspense fallback={null}>
+                <Show key={run} onReplay={() => setRun((r) => r + 1)} />
+                <Ready onReady={() => requestAnimationFrame(() => want.current && setShown(true))} />
+              </Suspense>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="px-2.5 pt-3 pb-2.5">
+      <div className="px-2.5 pt-2.5 pb-2">
         <div className="flex items-center gap-2">
-          <h2 className="truncate text-label-14 font-medium text-[var(--fg)]">{name}</h2>
-          <NewChip slug={slug} />
-          <Arrow className="lib-arrow size-3.5 shrink-0 text-[var(--accent)]" />
-          <span className="ml-auto shrink-0 text-label-12 text-[var(--muted)]">{kind}</span>
+          <h2 className="truncate text-label-14 font-semibold text-[var(--fg)]">{name}</h2>
+          <Arrow className="lib-arrow size-3 shrink-0 text-[var(--muted)]" />
         </div>
-        <p className="mt-1 line-clamp-2 text-copy-13 text-pretty text-[var(--muted)]">{blurb}</p>
+        <p className="mt-0.5 line-clamp-2 text-copy-13 text-pretty text-[var(--muted)]">{blurb}</p>
       </div>
     </Link>
   );
@@ -156,7 +160,7 @@ function Ready({ onReady }: { onReady: () => void }) {
 /** A skill's picture: the SKILL.md file you drop into your AI tool, drawn in CSS (nothing to download). */
 function SkillSheet() {
   return (
-    <div className="dots absolute inset-0 grid place-items-center">
+    <div className="absolute inset-0 grid place-items-center">
       <div className="lib-sheet card w-[46%] rounded-lg p-3">
         <div className="flex items-center gap-1.5 font-mono text-label-11 text-[var(--muted)]">
           <span className="size-1.5 rounded-full bg-[var(--accent)]" />

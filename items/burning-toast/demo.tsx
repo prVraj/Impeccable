@@ -35,10 +35,15 @@ export function BurningToastDemoToaster() {
 const OUTLINE =
   "card press inline-flex h-9 items-center rounded-full px-4 text-sm font-medium text-[var(--fg)] transition-[transform,box-shadow] hover:shadow-[0_0_0_1px_var(--faint)]";
 
-const pop = () => toast("Event created", { description: "Sunday, December 3 at 9:00 AM" });
-
-/** The preview: one button. Demos use the secondary button, never the site's brand CTA. */
-export function BurningToastDemo() {
+/**
+ * The preview: one button. Demos use the secondary button, never the site's brand CTA.
+ * `type` comes from the Type dropdown, and the button pops a toast of that type.
+ */
+export function BurningToastDemo({ type = "default" }: { type?: ToastType }) {
+  const pop = () => {
+    const t = TYPES.find((x) => x.type === type) ?? TYPES[0];
+    toast(t.title, { type: t.type, description: t.description });
+  };
   return (
     <div className="card dots grid min-h-72 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-80">
       <button

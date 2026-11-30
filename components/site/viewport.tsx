@@ -331,7 +331,7 @@ export function ViewportStage({ vp, children }: { vp: Viewport; children: ReactN
           card grows with it (never shrinks, so a tall one scrolls from its top). */}
       <div ref={frameRef} className={cx("relative w-full", full && "flex flex-1 flex-col")}>
         <div ref={innerRef} className={cx("@container w-full origin-top-left", full && "flex flex-1 flex-col")}>
-          <div ref={demoRef} key={vp.resetKey} className={cx(full && "flex flex-1 flex-col")}>
+          <div ref={demoRef} key={vp.resetKey} data-viewport-demo="" className={cx(full && "flex flex-1 flex-col")}>
             {children}
           </div>
         </div>

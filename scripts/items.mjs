@@ -89,6 +89,16 @@ for (const it of items) {
     if (!["light", "dark"].every((t) => existsSync(join("public/previews", `${s}-${t}.webp`))))
       warnings.push(`${s}: no still picture for /components yet (its card plays live until then). With the site running, run \`node scripts/previews.mjs\`.`);
   }
+  // Types: an item with a Types section lists them in info.ts, and its Showcase gets them,
+  // so its docs page shows the Type dropdown next to Preview | Code.
+  if (ships(it) && has(s, "docs.tsx")) {
+    const docs = read(join(ITEMS, s, "docs.tsx"));
+    const listed = /^\s*types:\s*\[/m.test(read(join(ITEMS, s, "info.ts")));
+    if (/<DocSection\s+id="types"/.test(docs) && !listed)
+      errors.push(`items/${s}/info.ts: it has a Types section, so list its types, default first, like types: [{ id: "fade", label: "Fade" }, { id: "full", label: "Full" }]. The Type dropdown next to Preview | Code reads them.`);
+    if (listed && !/types=\{info\.types\}/.test(docs))
+      errors.push(`items/${s}/docs.tsx: pass types={info.types} to <Showcase>, so the Type dropdown shows, and let the main demo take a \`type\` prop.`);
+  }
   if (isSkill(it) && has(s, "prompts.ts")) errors.push(`${s}: skills have no prompts; remove prompts.ts.`);
   if (it.family) {
     const fam = items.find((f) => f.slug === it.family);

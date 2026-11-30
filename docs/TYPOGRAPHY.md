@@ -8,17 +8,17 @@ Every string has one job, and the job decides its style. A style is the whole se
 
 | Token | Size / line height | Spacing | Weight | Use |
 | --- | --- | --- | --- | --- |
-| `text-heading-48` | 48 / 56 | -0.05em | 600 | Home hero, desktop only |
-| `text-heading-40` | 40 / 48 | -0.05em | 600 | Page titles on desktop; home hero on phones |
-| `text-heading-32` | 32 / 40 | -0.04em | 600 | Page titles on phones |
-| `text-heading-24` | 24 / 32 | -0.04em | 600 | Docs section titles (Prompts, Usage, Props) |
-| `text-heading-20` | 20 / 26 | -0.02em | 600 | Sub-sections, dialog titles |
-| `text-heading-16` | 16 / 24 | -0.02em | 600 | Card titles, small headings, the wordmark |
-| `text-copy-18` | 18 / 28 | 0 | 400 | The lead under a page title, desktop |
-| `text-copy-16` | 16 / 24 | 0 | 400 | Docs paragraphs. Add `max-w-prose` so lines stay under about 75 characters |
-| `text-copy-14` | 14 / 20 | 0 | 400 | Card text, hints, table cells |
-| `text-copy-13` | 13 / 18 | 0 | 400 | Short lines where room is tight (card blurbs) |
-| `text-label-18` / `16` / `14` / `13` / `12` | one line | 0 | 400, 500 when it matters | Menus, sidebar, tabs, meta, buttons in the tab bar |
+| `text-heading-48` | 48 / 56 | -0.03em | 600 | Home hero, desktop only |
+| `text-heading-40` | 40 / 48 | -0.03em | 600 | Page titles on desktop; home hero on phones |
+| `text-heading-32` | 32 / 40 | -0.025em | 600 | Page titles on phones |
+| `text-heading-24` | 24 / 32 | -0.015em | 600 | Docs section titles (Prompts, Usage, Props) |
+| `text-heading-20` | 20 / 26 | -0.01em | 600 | Sub-sections, dialog titles |
+| `text-heading-16` | 16 / 24 | 0 | 600 | Card titles, small headings, the wordmark |
+| `text-copy-18` | 18 / 28 | +0.01em | 400 | The lead under a page title, desktop |
+| `text-copy-16` | 16 / 24 | +0.01em | 400 | Docs paragraphs. Add `max-w-prose` so lines stay under about 75 characters |
+| `text-copy-14` | 14 / 20 | +0.01em | 400 | Card text, hints, table cells |
+| `text-copy-13` | 13 / 18 | +0.01em | 400 | Short lines where room is tight (card blurbs) |
+| `text-label-18` / `16` / `14` / `13` / `12` | one line | +0.01em (12: +0.015em) | 400; 500 or 600 for anything you click (see below) | Menus, sidebar, tabs, meta, buttons in the tab bar |
 | `text-label-11` | 11 / 16 | +0.02em | 400 or 500 | The floor: New chips, counts, keycaps only |
 | `text-code-13` / `text-code-12` | 13 / 20, 12 / 16 | 0 | 400 | Code blocks, install command, prop names |
 | `text-code-inline` | 0.875em | 0 | 400 | Code inside a sentence: one step smaller than the words around it |
@@ -31,6 +31,10 @@ Rules that come with it:
 - **Headings** get `text-balance`, **paragraphs** get `text-pretty`.
 - **Numbers that sit in a column or change** (counts, timers) get `tabular-nums`.
 - **Words:** sentence case for buttons and messages ("Go home", "Browse components"), curly quotes and apostrophes (’) in visible copy.
+- **Letter spacing (2026-11-30, after studying Untitled UI):** Geist is a narrow face, so text sizes (12 to 18) open up a touch (+0.01em) and headings only tighten a little as they grow (0 at 16, -0.03em at 40 and 48). Letters never touch: an easy read beats a dense look.
+- **Weight by job:** words people read are 400. Words people click to move around (sidebar items, tabs, "On this page", menu rows) are 600, or 500 for a long list of section links. Gray and semibold reads calm and clear; colour, not weight, marks where you are.
+- **Sidebar:** group headings are `text-label-14` at 600 in `--fg`; items are `text-label-14` at 600 in `--muted`, and the page you are on turns `--fg` on a very light gray pill (`--fg` at 6%). Even 2px gaps between items.
+- **Cards on /components:** small and calm, four a row on wide screens: name `text-label-14` at 600, one `text-copy-13` line in `--muted`. No chips, labels or guide lines on the card: the sidebar and search already show what's new.
 - **Inputs** are 16px or larger, so phones don't zoom in on focus.
 
 Buttons have their own sizes in the button system (`docs/BUTTONS.md`); don't set type on a `<Button>` by hand.

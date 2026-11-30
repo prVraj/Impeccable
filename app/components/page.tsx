@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { LibraryCard } from "@/components/site/library-card";
 import { ListJsonLd } from "@/components/site/json-ld";
-import { GROUPS, LIBRARY, pageMetadata } from "@/lib/site";
+import { LIBRARY, pageMetadata } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 
 /**
@@ -29,14 +29,14 @@ const hasStill = (slug: string) =>
 /*
  * Plain CSS rather than new Tailwind classes, so a running pnpm dev picks it up straight away.
  * - Cards rise in once, a few at a time (only the first rows wait; the rest are below the fold).
- * - Hover: a faint accent ring, the arrow slides in, and the live preview comes into focus
- *   (blur to sharp) over the still, which softens behind it.
+ * - Calm and flat at rest (after Untitled UI): hairline borders, no shadow, small type, four a row on wide screens.
+ * - Hover (mouse only): the whole card turns a soft gray (border stays as is, like Untitled UI), the arrow slides in, and the live preview comes
+ *   into focus (blur to sharp) over the still, which softens behind it. Phones get none of this.
  */
 const CSS = `
 .lib-card { animation: lib-in 520ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 9) * 40ms); }
 @keyframes lib-in { from { opacity: 0; transform: translateY(10px); } }
-.lib-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); opacity: 0; transition: opacity 200ms var(--ease-out); }
+.lib-card { transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out); }
 .lib-arrow { opacity: 0; transform: translateX(-4px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
 .lib-still { transition: filter 360ms var(--ease-out), transform 360ms var(--ease-out); }
 .lib-live { opacity: 0; filter: blur(8px); transform: scale(1.03);
@@ -48,7 +48,7 @@ const CSS = `
 .lib-live .imac-power-on { animation: none; }
 .lib-live .imac-power-flash { display: none; }
 @media (hover: hover) {
-  .lib-card:hover::after, .lib-card:focus-visible::after { opacity: 1; }
+  .lib-card:hover, .lib-card:focus-visible { background-color: color-mix(in srgb, var(--fg) 4%, var(--sheet)); }
   .lib-card:hover .lib-arrow, .lib-card:focus-visible .lib-arrow { opacity: 1; transform: none; }
   .lib-card:hover .lib-sheet { transform: translateY(-3px); }
 }
@@ -68,13 +68,12 @@ export default function ComponentsPage() {
           <p className="mt-4 max-w-2xl text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{LEDE}</p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 wide:grid-cols-4">
           {LIBRARY.map((i, n) => (
             <li key={i.slug} className="flex">
               <LibraryCard
                 slug={i.slug}
                 name={i.name}
-                kind={i.category ?? GROUPS.find((g) => g.id === i.group)!.label}
                 blurb={i.blurb}
                 still={hasStill(i.slug)}
                 index={n}
