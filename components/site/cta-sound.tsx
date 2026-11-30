@@ -25,6 +25,8 @@ import { useEffect } from "react";
  *   the finished click. So if the sound couldn't start on the press, the click plays it.
  *   It never plays twice: once the sound is allowed, the press alone plays it.
  * - If the browser blocks sound, the button just works silently.
+ * - Staying on the site for a long time is fine: when the browser puts the sound to sleep,
+ *   the next click wakes it or swaps in a fresh one, so the click is never late or lost.
  *
  * Keep this sound on Browse components. It is part of the site (vrajsensei); never drop it
  * when changing that button, its link or the Button component.
@@ -34,35 +36,120 @@ const LOUDNESS = 1; // 0 to 1. At 1 the click peaks just under full volume (no c
 let ctx: AudioContext | null = null;
 let noise: AudioBuffer | null = null;
 
+type Ctor = typeof AudioContext;
+
 function getContext() {
-  if (ctx) return ctx;
-  const AC =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (ctx && ctx.state !== "closed") return ctx;
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: Ctor }).webkitAudioContext;
   if (!AC) return null;
   ctx = new AC();
   // 12 ms of white noise for the crisp tap at the start of the click.
   noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.012), ctx.sampleRate);
   const data = noise.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  clock = { audio: ctx.currentTime, wall: performance.now() };
   return ctx;
 }
 
-let waiting = false; // asked the browser to allow sound, and the click plays once it says yes
+/**
+ * Why the sound used to get late and then stop (fixed 2026-11-29):
+ * browsers put a page's sound system to sleep after it has been quiet for a while (Safari,
+ * the Mac going to sleep, headphones plugged in, another app taking the sound). The old
+ * code then asked it to wake up and waited for a "yes" before every sound. A late yes made
+ * the click late, and a yes that never came left it waiting forever, so every later click
+ * stayed silent until a reload.
+ *
+ * Now: a sleeping or stuck sound system is never waited on. A real click (which every
+ * browser accepts as permission for sound) wakes it, or swaps it for a fresh one, and the
+ * sound is scheduled at once. A press only plays if the sound can start right away, so it is
+ * never late. Hovering or focusing a CTA wakes the sound system early, so the click itself
+ * never waits.
+ */
+const LATE_MS = 150; // a click sound later than this after the press feels broken: skip it
 
-function playClick() {
+/** Last time we saw the sound clock, to catch one that says "running" but has stopped. */
+let clock = { audio: 0, wall: 0 };
+
+/** True when the sound system is running and its clock still moves, so a sound plays now. */
+function awake(ac: AudioContext) {
+  if (ac.state !== "running") return false;
+  const wall = performance.now();
+  const moved = ac.currentTime !== clock.audio || wall - clock.wall < 100;
+  clock = { audio: ac.currentTime, wall };
+  return moved;
+}
+
+/** When we asked the current sound system to wake and it hasn't yet (0 = not waiting). */
+let askedAt = 0;
+
+function ask(ac: AudioContext) {
+  if (!askedAt) askedAt = performance.now();
+  ac.resume()
+    .then(() => {
+      if (ctx === ac) askedAt = 0;
+    })
+    .catch(() => {});
+}
+
+/** Swap a sleeping or stuck sound system for a fresh one. Only from a real click. */
+function fresh() {
+  const old = ctx;
+  ctx = null;
+  askedAt = 0;
+  old?.close().catch(() => {});
+  const ac = getContext();
+  if (ac) ask(ac);
+  return ac;
+}
+
+/** Wake the sound system ahead of the click (hover or keyboard focus on a CTA). Plays nothing. */
+function warm() {
   try {
+    // Only after the visitor has interacted with the page; before that no browser allows sound.
+    const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (ua && !ua.hasBeenActive) return;
     const ac = getContext();
-    if (!ac || !noise) return;
-    if (ac.state === "running") return tock(ac);
-    // Sound isn't allowed yet: ask, and play the moment it is. Asking again from a click
-    // (which every browser accepts) unlocks the same wait, so it still plays only once.
-    if (waiting) return void ac.resume().catch(() => {});
-    waiting = true;
+    // A quiet ask: some browsers only say yes on a click, so this never marks the system as stuck.
+    if (ac && ac.state === "suspended") ac.resume().catch(() => {});
+  } catch {
+    // No sound support: nothing to wake.
+  }
+}
+
+/** One press or click on a CTA. `played` stops the press and the click both playing. */
+type Gesture = { at: number; played: boolean };
+
+function playClick(g: Gesture, isClick: boolean) {
+  try {
+    if (g.played) return;
+    let ac = getContext();
+    if (!ac) return;
+    if (awake(ac)) {
+      g.played = true;
+      return tock(ac);
+    }
+    if (isClick) {
+      // A real click always allows sound. A plain "suspended" system wakes on it; one that
+      // is asleep for another reason, stuck, or already ignored a wake-up is replaced.
+      const stuck = askedAt > 0 && performance.now() - askedAt > LATE_MS;
+      if (ac.state === "suspended" && !stuck) ask(ac);
+      else ac = fresh();
+      if (!ac) return;
+      g.played = true;
+      return tock(ac); // scheduled now: it sounds the moment the system is up
+    }
+    // A press (mouse down): browsers like Safari don't count it as permission. Ask, play only
+    // if the yes comes quickly, and otherwise leave it to the click.
+    if (ac.state !== "suspended") return;
+    ask(ac);
     ac.resume()
-      .then(() => tock(ac))
-      .catch(() => {})
-      .finally(() => (waiting = false));
+      .then(() => {
+        if (!g.played && ctx === ac && performance.now() - g.at < LATE_MS) {
+          g.played = true;
+          tock(ac);
+        }
+      })
+      .catch(() => {});
   } catch {
     // No sound support: the button still works.
   }
@@ -111,31 +198,45 @@ function tock(ac: AudioContext) {
 
 const CTA = "[data-cta-sound]";
 
+const onCta = (e: Event) => !!(e.target as Element | null)?.closest?.(CTA);
+
 /** Mounted once in app/layout.tsx. One listener on the document, nothing renders. */
 export function CtaSound() {
   useEffect(() => {
-    // How the last press started, so a mouse click doesn't play twice
-    // (once on press, once on click).
+    // The current press, so a mouse click doesn't play twice (once on press, once on click).
+    let press: Gesture | null = null;
     let lastPointer = "";
 
     const onDown = (e: PointerEvent) => {
       lastPointer = e.pointerType;
-      if (!e.isTrusted || e.pointerType !== "mouse" || e.button !== 0) return;
-      if ((e.target as Element | null)?.closest?.(CTA)) playClick();
+      press = null;
+      if (!e.isTrusted || e.pointerType !== "mouse" || e.button !== 0 || !onCta(e)) return;
+      press = { at: performance.now(), played: false };
+      playClick(press, false);
     };
 
     // Touch taps and Enter on the keyboard (detail 0) play here, and a mouse click
-    // whose press wasn't allowed to make sound (Safari).
+    // whose press couldn't play (Safari, or a sound system that was asleep).
     const onClick = (e: MouseEvent) => {
-      if (!e.isTrusted || !(e.target as Element | null)?.closest?.(CTA)) return;
-      if (e.detail === 0 || lastPointer !== "mouse" || ctx?.state !== "running") playClick();
+      if (!e.isTrusted || !onCta(e)) return;
+      const fromPress = press && e.detail !== 0 && lastPointer === "mouse";
+      const g = fromPress && press ? press : { at: performance.now(), played: false };
+      press = null;
+      playClick(g, true);
     };
+
+    // Hover or keyboard focus on a CTA: wake the sound system so the click lands instantly.
+    const onOver = (e: Event) => onCta(e) && warm();
 
     document.addEventListener("pointerdown", onDown, { capture: true, passive: true });
     document.addEventListener("click", onClick, { capture: true, passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
+    document.addEventListener("focusin", onOver);
     return () => {
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("focusin", onOver);
     };
   }, []);
   return null;

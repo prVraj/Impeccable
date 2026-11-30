@@ -345,7 +345,7 @@
       "name": "isometric-wall",
       "type": "registry:component",
       "title": "Isometric Wall",
-      "description": "Faded picture cards slide slowly along diagonal columns on a tilted floor, and the one you hover lifts gently. Use it behind a hero with one short headline.",
+      "description": "Faded picture cards slide slowly along diagonal columns on a tilted floor, and the one you hover lifts. Use it behind a hero with one short headline.",
       "files": [
         {
           "path": "items/isometric-wall/isometric-wall.tsx",

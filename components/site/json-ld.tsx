@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { FAMILIES, GITHUB, type ItemInfo } from "@/lib/site";
-import { SITE, absolute } from "@/lib/seo";
+import { SITE, absolute, isoDay } from "@/lib/seo";
 
 /**
  * Structured data: a hidden block that tells Google and AI tools what a page is and who made it.
@@ -29,7 +31,8 @@ export function SiteJsonLd() {
             "@type": "WebSite",
             "@id": WEBSITE_ID,
             name: SITE.name,
-            alternateName: SITE.alternateNames,
+            // Google's site-name guide: the bare domain last, as the fallback name.
+            alternateName: [...SITE.alternateNames, new URL(SITE.url).host],
             url: `${SITE.url}/`,
             description: SITE.description,
             inLanguage: "en",
@@ -40,6 +43,8 @@ export function SiteJsonLd() {
             "@id": AUTHOR_ID,
             name: SITE.author.name,
             alternateName: SITE.author.alternateName,
+            jobTitle: SITE.author.jobTitle,
+            homeLocation: { "@type": "Place", name: SITE.author.homeLocation },
             url: SITE.author.url,
             sameAs: SITE.author.sameAs,
           },
@@ -48,6 +53,9 @@ export function SiteJsonLd() {
     />
   );
 }
+
+/** True when the item has a still picture (public/previews/<slug>-light.webp), checked when the page is built. */
+const hasStill = (slug: string) => existsSync(join(process.cwd(), "public/previews", `${slug}-light.webp`));
 
 /** Item docs pages: what the item is, where its code lives, and the breadcrumb trail. */
 export function ItemJsonLd({ info }: { info: ItemInfo }) {
@@ -67,8 +75,13 @@ export function ItemJsonLd({ info }: { info: ItemInfo }) {
           {
             "@type": info.kind === "family" ? "CollectionPage" : "SoftwareSourceCode",
             name: info.name,
+            // The searched words from the tab title, so "Burning Screen" is also known as "Fire Page Transition for React".
+            ...(info.seo ? { alternateName: info.seo.title } : {}),
             description: info.description,
             url,
+            datePublished: isoDay(info.added),
+            ...(info.updated ? { dateModified: isoDay(info.updated) } : {}),
+            ...(hasStill(info.slug) ? { image: absolute(`/previews/${info.slug}-light.webp`) } : {}),
             ...(info.kind === "family"
               ? {}
               : {

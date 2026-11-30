@@ -14,7 +14,7 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-26 16:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "react sidebar hover card submenu", title: "Chat Sidebar with Hover Cards for React" },
+  seo: { keyword: "react sidebar hover card submenu", title: "Hover Card Sidebar for React" },
   // The Logic section: every rule this sidebar follows, shown right after Installation.
   // Each rule earns its place: it changes what a person sees or does here, and says why when the why isn't obvious.
   // Generic menu basics (flip when there's no room, close on outside click) are left out on purpose.

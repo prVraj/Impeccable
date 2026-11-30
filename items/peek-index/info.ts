@@ -14,5 +14,5 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-24 12:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "react services accordion with hover image", title: "Numbered Services List with Hover Image for React" },
+  seo: { keyword: "react services accordion with hover image", title: "Hover Image Services List for React" },
 };

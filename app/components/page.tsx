@@ -5,6 +5,7 @@ import { DocsLayout } from "@/components/site/docs-layout";
 import { LibraryCard } from "@/components/site/library-card";
 import { ListJsonLd } from "@/components/site/json-ld";
 import { GROUPS, LIBRARY, pageMetadata } from "@/lib/site";
+import { SITE } from "@/lib/seo";
 
 /**
  * /components: everything in the library, newest first (by `added` in each info.ts), so a new
@@ -16,8 +17,8 @@ const TITLE = "All components";
 const LEDE = "Everything in the library, newest first. Each one comes with a live preview, its code and two prompts for your AI tool.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "All Components: Animated React UI, Newest First | Impeccable UI",
-  description: "Every Impeccable UI component, button, loader, background, section, animation and skill in one list, newest first, with a preview of each.",
+  title: `All Components: Animated React UI, Newest First | ${SITE.name}`,
+  description: `Every ${SITE.name} component, button, loader, background, section, animation and skill in one list, newest first, with a preview of each.`,
   path: "/components",
 });
 

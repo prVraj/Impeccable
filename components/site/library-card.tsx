@@ -35,6 +35,9 @@ export function LibraryCard({
   index: number;
 }) {
   const Show = TV[slug];
+  // The first row is on screen when the page opens, so its pictures load right away
+  // (a lazy picture there is the page's largest paint and holds it back on phones).
+  const eager = index < 3;
   const [live, setLive] = useState(false); // the channel is mounted
   const [shown, setShown] = useState(false); // and pulled into focus
   const [run, setRun] = useState(0);
@@ -96,7 +99,7 @@ export function LibraryCard({
               alt=""
               width={996}
               height={664}
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
               className="lib-still absolute inset-0 size-full object-cover dark:hidden"
@@ -106,7 +109,7 @@ export function LibraryCard({
               alt=""
               width={996}
               height={664}
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
               className="lib-still absolute inset-0 hidden size-full object-cover dark:block"
