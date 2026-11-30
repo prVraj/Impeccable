@@ -639,6 +639,19 @@
           "target": "components/ui/stitch-grid.tsx"
         }
       ]
+    },
+    {
+      "name": "section-rail",
+      "type": "registry:component",
+      "title": "Section Rail",
+      "description": "A scrolling page where each section's name rises letter by letter from a small list and grows into a big title as the section reaches the top.",
+      "files": [
+        {
+          "path": "items/section-rail/section-rail.tsx",
+          "type": "registry:component",
+          "target": "components/ui/section-rail.tsx"
+        }
+      ]
     }
   ]
 }
