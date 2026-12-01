@@ -17,24 +17,24 @@ If the command succeeds, only fix import paths to match this project and skip ah
   - \`components/ui/section-rail.tsx\`
 - Keep these exports and their names: \`SectionRail\`, \`SectionRailProps\` and \`SectionRailSection\`.
 - Keep \`"use client"\` at the top in Next.js App Router projects. In other setups it is harmless.
-- Keep the tuning values at the top exactly as written: \`GROW_MS\`, \`GROW_EASE\`, \`STAGGER_MS\`, \`SETTLE_MS\`, \`BACK_MS\`, \`BACK_EASE\`, \`BACK_STAGGER_MS\`, \`TOP_AT\`, \`GIVE\`, \`TONE\`, \`LIT_IN_MS\`, \`LIT_OUT_MS\`, \`FADE_MS\`, \`TICK\` and the \`CSS\` block. They are the design and its timing.
+- Keep the tuning values at the top exactly as written: \`GROW_MS\`, \`GROW_EASE\`, \`STAGGER_MS\`, \`SETTLE_MS\`, \`BACK_MS\`, \`BACK_EASE\`, \`BACK_STAGGER_MS\`, \`GLIDE_MIN\`, \`GLIDE_MAX\`, \`GLIDE_PER_PX\`, \`TOP_AT\`, \`GIVE\`, \`TONE\`, \`LIT_IN_MS\`, \`LIT_OUT_MS\`, \`FADE_MS\`, \`TICK\` and the \`CSS\` block. They are the design and its timing.
 - Keep the fallbacks: with \`prefers-reduced-motion: reduce\` nothing moves: each name fades out and back in at its new place. Every section gets its title as a hidden heading for screen readers; the moving letters are hidden from them. Pointing at a name only lights it on devices with a mouse.`;
 
 const RAIL_HOW = `## How the rail works
 
 Read this before you touch anything, so you know what the code does and why it must stay as it is.
 
-1. **Two places.** Every name is either in the small gray list at the bottom right (its section has not reached the top yet) or at the top right (it has). The newest section at the top is the big, full-strength title; the \`keep\` titles before it sit above, small and gray; older ones fade away.
+1. **Two places.** Every name is either in the small gray list at the bottom right (its section has not reached the top yet) or at the top right (it has). Both sit on solid bands in the background color with a hairline edge (no shadow), so the page's own text never runs under them; the bottom band eases down as names leave it. The newest section at the top is the big, full-strength title; the \`keep\` titles before it sit above, small and gray; older ones fade away.
 2. **When it moves.** A name goes to the top when its section's top reaches the top of the view, with 10px of give so it never flickers between the two.
-3. **The growth.** The name rises from the list and grows to the big title in 0.9 seconds: it moves at once, then settles with a long, soft landing. Its letters start 18ms apart, left to right, so the word grows like a soft wave.
-4. **The title before it.** At the same time, it eases down to the small gray size in 0.7 seconds, all letters together.
-5. **Going back.** Scrolling up reverses every move, but quicker (0.36 seconds, 10ms apart), so it gets out of the way. A move that is interrupted turns back from wherever it is, with no jump.
+3. **The growth.** The name rises from the list and grows to the big title in 1.4 seconds: it starts softly, never jumps, and settles with a long, gentle landing. Its letters start 32ms apart, left to right, so the word grows like a soft wave.
+4. **The title before it.** At the same time, it eases down to the small gray size in 1.1 seconds, all letters together.
+5. **Going back.** Scrolling up reverses every move, a little quicker (0.6 seconds, 14ms apart). A move that is interrupted turns back from wherever it is, with no jump.
 6. **The ruler.** A tick every 16px, a longer one every fifth, a numbered mark where each section starts, and a line that runs down with the scroll and reads which section you are in, like 02/05.
-7. **Clicks.** Every name in the bottom list and the top list can be clicked to glide the page to its section. A name you point at with a mouse turns full strength.`;
+7. **Clicks.** Every name in the bottom list and the top list can be clicked to glide the page to its section, in 0.9 to 1.7 seconds depending on the distance, eased at both ends. A wheel, touch or key from the visitor stops the glide at once. A name you point at with a mouse turns full strength.`;
 
 const RAIL_LOCKED = `The two places, the name growing letter by letter into the big title, the title before it easing down to small and gray, the quicker reverse, the ruler with its section marks and reading, black and white only, and their timing and easing`;
 
-const RAIL_DEMO_PARTS = `the five demo sections about Impeccable UI (with their pictures and the Browse components button), the card around the preview and the home page's TV`;
+const RAIL_DEMO_PARTS = `the five demo sections about Impeccable UI (their paragraphs and the Browse components button), the card around the preview and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Section Rail
