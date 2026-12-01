@@ -3,15 +3,13 @@
 import { useEffect, useRef } from "react";
 import { Screen } from "@/components/site/tv-screen";
 import { SectionRail } from "./section-rail";
-import { useDark } from "./demo";
-
-/** Small screen, so each section is just real items as pictures and the names do the talking. */
+/** Small screen, so each section is a heading and one short line; the names do the moving. */
 const TV = [
-  { title: "Impeccable UI", shots: ["orrery-gallery"] },
-  { title: "Components", shots: ["spindle-gallery", "peek-list"] },
-  { title: "Buttons", shots: ["comet-button", "chip-trace-button"] },
-  { title: "Loaders", shots: ["liquid-orbit-loader", "tug-of-work-loader"] },
-  { title: "Get started", shots: ["settle-counter"] },
+  { title: "Impeccable UI", head: "Let's make something for Humans once again.", line: "React components that move, one file each." },
+  { title: "Components", head: "Pieces with a pulse.", line: "Galleries, lists and counters that answer your hand." },
+  { title: "Buttons", head: "Buttons people want to press.", line: "A press you can feel, a calm wait, a small lift." },
+  { title: "Loaders", head: "Waiting, made watchable.", line: "Calm enough to look at for more than a second." },
+  { title: "Get started", head: "Make it yours today.", line: "One command, or a prompt that fits your brand." },
 ];
 
 const DOWN_MS = 11000; // a slow scroll from the first section to the last
@@ -19,20 +17,12 @@ const HOLD_MS = 1600; // a breath at each end
 
 /** The demo sections scroll on their own, down and back up, so the names fly on the tube. */
 export default function SectionRailChannel() {
-  const dark = useDark();
   const sections = TV.map((t) => ({
     title: t.title,
     content: (
-      <div className="flex flex-col gap-2 px-3 pb-6 pt-14">
-        {t.shots.map((slug) => (
-          <img
-            key={slug}
-            src={`/previews/${slug}-${dark ? "dark" : "light"}.webp`}
-            alt=""
-            draggable={false}
-            className="block aspect-[3/2] w-[70%] rounded-lg border border-[var(--line)] object-cover"
-          />
-        ))}
+      <div className="px-3 pb-24 pt-16">
+        <p className="max-w-[18ch] text-[13px] font-semibold leading-[1.3] text-[var(--fg)]">{t.head}</p>
+        <p className="mt-1.5 max-w-[26ch] text-[10px] leading-[1.5] text-[var(--muted)]">{t.line}</p>
       </div>
     ),
   }));
@@ -63,7 +53,7 @@ export default function SectionRailChannel() {
   return (
     <Screen>
       <div ref={box} className="@container h-full" style={{ pointerEvents: "none" }}>
-        <SectionRail sections={sections} height="100%" />
+        <SectionRail sections={sections} height="100%" keep={1} />
       </div>
     </Screen>
   );
