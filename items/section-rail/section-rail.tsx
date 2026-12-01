@@ -10,6 +10,9 @@
  * eases down to the small gray size and sits above it. Scroll back up and it
  * all plays in reverse, quicker.
  *
+ * Both places sit on calm, solid bands in the background color, so your own
+ * text never runs under the names.
+ *
  * Every name you can see is also a link: click a gray name at the bottom or an
  * earlier title at the top and the page glides to that section.
  *
@@ -53,13 +56,16 @@ export type SectionRailProps = {
 
 /* ---------- the design: keep as written ---------- */
 
-const GROW_MS = 900; // a name rising from the list and growing into the big title: slow, with a long soft landing
-const GROW_EASE = "cubic-bezier(.22,1,.36,1)"; // moves at once, then settles gently
-const STAGGER_MS = 18; // between letters, left to right, so the word grows like a soft wave
-const SETTLE_MS = 700; // the title before it easing down to the small gray size, and the list above moving up
-const BACK_MS = 360; // every move going back when you scroll up: quick, out of the way
+const GROW_MS = 1400; // a name rising from the list and growing into the big title: slow and calm
+const GROW_EASE = "cubic-bezier(.45,0,.15,1)"; // starts softly, never jumps, then a long gentle landing
+const STAGGER_MS = 32; // between letters, left to right, so the word grows like a soft wave
+const SETTLE_MS = 1100; // the title before it easing down to the small gray size, and the list above moving up
+const BACK_MS = 600; // every move going back when you scroll up: quicker than coming in, still smooth
 const BACK_EASE = "cubic-bezier(.4,0,.2,1)"; // smooth both ends, no snap
-const BACK_STAGGER_MS = 10; // between letters going back
+const BACK_STAGGER_MS = 14; // between letters going back
+const GLIDE_MIN = 900; // ms: a click on a name glides the page there, never faster than this
+const GLIDE_MAX = 1700; // ms: and never slower than this, however far it goes
+const GLIDE_PER_PX = 0.55; // ms per px of distance, between those two
 const TOP_AT = 6; // px: a section counts as current when its top is this close to the top
 const GIVE = 10; // px of give, so a name never flickers between two places
 const TONE = 0.55; // how strong the small gray names are (share of the text color)
@@ -77,11 +83,15 @@ const CSS = `
 .srl-o[data-ready]{opacity:1}
 .srl-c{--srl-g:40px;position:relative;padding-right:var(--srl-g)}
 @container srl (min-width:560px){.srl-o,.srl-c{--srl-s:13px;--srl-b:38px;--srl-g:52px;--srl-p:20px}}
+@container srl (min-width:960px){.srl-o,.srl-c{--srl-s:14px;--srl-b:48px;--srl-g:56px;--srl-p:28px}}
 .srl-f,.srl-m{position:absolute;left:0;top:0;font-size:var(--srl-b);line-height:1;font-weight:600;letter-spacing:.02em;text-transform:uppercase;white-space:pre}
 .srl-f{transform-origin:50% 50%;will-change:transform,opacity;opacity:0;color:var(--srl-fg)}
 .srl-m{visibility:hidden;display:flex}
 .srl-hit{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;visibility:hidden;-webkit-tap-highlight-color:transparent}
 .srl-hit[data-on]{visibility:visible}
+.srl-band{position:absolute;left:0;right:var(--srl-g);background:var(--srl-bg)}
+.srl-band[data-at=top]{top:0;border-bottom:1px solid color-mix(in srgb,var(--srl-fg) 8%,transparent)}
+.srl-band[data-at=bottom]{bottom:0;border-top:1px solid color-mix(in srgb,var(--srl-fg) 8%,transparent);will-change:transform}
 .srl-mark{position:absolute;right:0;top:0;width:var(--srl-g);height:1px;background:var(--srl-fg);will-change:transform}
 .srl-mark span{position:absolute;right:4px;top:5px;font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--srl-fg);font-variant-numeric:tabular-nums}
 .srl-s{position:relative}
@@ -123,6 +133,8 @@ export function SectionRail({
   const contentRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const topBand = useRef<HTMLDivElement>(null);
+  const bottomBand = useRef<HTMLDivElement>(null);
   const [starts, setStarts] = useState<number[]>([]);
 
   const words = useMemo(() => sections.map((s) => Array.from(s.title)), [sections]);
@@ -185,6 +197,10 @@ export function SectionRail({
         });
         wordW[s] = right - left;
       });
+      // Calm, solid bands behind the names, so the page's own text never runs under them.
+      const lineS = S * 1.35;
+      if (topBand.current) topBand.current.style.height = `${Math.round(P + keep * lineS + B * 1.15 + P * 0.8)}px`;
+      if (bottomBand.current) bottomBand.current.style.height = `${Math.round(P * 0.8 + N * lineS + P)}px`;
       const next = secs.map((el) => el.offsetTop);
       setStarts((old) => (old.length === next.length && old.every((v, i) => v === next[i]) ? old : next));
     }
@@ -294,7 +310,20 @@ export function SectionRail({
         placed[s] = to;
         moved = true;
       }
-      if (moved) placeHits();
+      if (moved) {
+        placeHits();
+        // The bottom band holds only the names still waiting, and eases down as they leave.
+        const waiting = atTop.filter((t) => !t).length;
+        const band = bottomBand.current;
+        if (band) {
+          const lineS = S * 1.35;
+          const gone = waiting ? (N - waiting) * lineS : N * lineS + P * 2 + 2;
+          const grow = waiting > (band.dataset.n ? Number(band.dataset.n) : waiting);
+          band.style.transition = first || relayout || reduce.matches ? "none" : grow ? `transform ${BACK_MS}ms ${BACK_EASE}` : `transform ${SETTLE_MS}ms ${GROW_EASE}`;
+          band.style.transform = `translateY(${gone.toFixed(1)}px)`;
+          band.dataset.n = String(waiting);
+        }
+      }
 
       if (markRef.current) {
         let pr = 0;
@@ -328,14 +357,37 @@ export function SectionRail({
       update(true);
     };
 
-    // A click on a name glides the page to that section.
-    const jump = (s: number) => {
-      const behavior: ScrollBehavior = reduce.matches ? "auto" : "smooth";
-      if (own) root.scrollTo({ top: content.offsetTop + secs[s].offsetTop, behavior });
-      else window.scrollTo({ top: scrollY + secs[s].getBoundingClientRect().top, behavior });
+    // A click on a name glides the page to that section: a calm, eased glide (the browser's own
+    // smooth scroll is quick and abrupt). A wheel, touch or key from the visitor stops it at once.
+    let glide = 0;
+    const stopGlide = () => {
+      cancelAnimationFrame(glide);
+      glide = 0;
     };
+    const jump = (s: number) => {
+      stopGlide();
+      const from = own ? root.scrollTop : scrollY;
+      const to = own ? content.offsetTop + secs[s].offsetTop : scrollY + secs[s].getBoundingClientRect().top;
+      const go = (y: number) => (own ? (root.scrollTop = y) : window.scrollTo(0, y));
+      if (reduce.matches || Math.abs(to - from) < 2) return void go(to);
+      const dur = Math.min(GLIDE_MAX, Math.max(GLIDE_MIN, Math.abs(to - from) * GLIDE_PER_PX));
+      const t0 = performance.now();
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        go(from + (to - from) * ease(t));
+        glide = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      glide = requestAnimationFrame(step);
+    };
+    const userScroll: (keyof HTMLElementEventMap)[] = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const glideTarget: HTMLElement | Window = own ? root : window;
+    userScroll.forEach((e) => glideTarget.addEventListener(e, stopGlide, { passive: true }));
     const offs = hits.map((hit, s) => {
-      const click = () => jump(s);
+      const click = (e: MouseEvent) => {
+        e.stopPropagation();
+        jump(s);
+      };
       const enter = () => {
         if (!canHover.matches) return;
         hovered = s;
@@ -370,6 +422,8 @@ export function SectionRail({
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      stopGlide();
+      userScroll.forEach((e) => glideTarget.removeEventListener(e, stopGlide));
       timers.forEach(clearTimeout);
       offs.forEach((off) => off());
       scroller.removeEventListener("scroll", kick);
@@ -396,6 +450,8 @@ export function SectionRail({
       </style>
 
       <div ref={overlayRef} className="srl-o" aria-hidden="true">
+        <div ref={topBand} className="srl-band" data-at="top" />
+        <div ref={bottomBand} className="srl-band" data-at="bottom" />
         {words.map((w, s) => (
           <span key={`m${s}`} className="srl-m">
             {w.map((ch, i) => (

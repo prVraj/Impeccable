@@ -1,56 +1,31 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { SectionRail, type SectionRailSection } from "./section-rail";
-
-function subscribe(cb: () => void) {
-  const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  return () => mo.disconnect();
-}
-export function useDark() {
-  return useSyncExternalStore(subscribe, () => document.documentElement.classList.contains("dark"), () => false);
-}
 
 const PILL =
   "card press inline-flex h-9 items-center rounded-full px-4 text-sm font-medium text-[var(--fg)] transition-[transform,box-shadow] hover:shadow-[0_0_0_1px_var(--faint)]";
 
-/** A real Impeccable item as a picture: its own preview still, light or dark. */
-function Shot({ slug, name, dark }: { slug: string; name: string; dark: boolean }) {
+/** One section of the story: a small label, a heading and two or three easy paragraphs. Big room above and below, so each title has time to grow on scroll. */
+function Part({ label, title, paras, children }: { label: string; title: string; paras: string[]; children?: ReactNode }) {
   return (
-    <a href={`/docs/${slug}`} className="group block">
-      <span className="block overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg)]">
-        <img
-          src={`/previews/${slug}-${dark ? "dark" : "light"}.webp`}
-          alt={`${name}, from Impeccable UI`}
-          loading="lazy"
-          draggable={false}
-          className="block aspect-[3/2] w-full object-cover"
-        />
-      </span>
-      <span className="mt-2 block text-[13px] font-medium text-[var(--fg)]">{name}</span>
-    </a>
-  );
-}
-
-function Part({ label, title, copy, children }: { label: string; title: string; copy: string; children?: ReactNode }) {
-  return (
-    <div className="px-5 pb-16 pt-24 @min-[40rem]:px-10 @min-[40rem]:pb-20 @min-[40rem]:pt-28">
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">{label}</p>
-      <h3 className="mt-3 max-w-[22ch] text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-[var(--fg)] @min-[40rem]:text-[28px]">
-        {title}
-      </h3>
-      <p className="mt-3 max-w-[46ch] text-[14px] leading-[1.6] text-[var(--muted)]">{copy}</p>
+    <article className="px-5 pb-40 pt-28 @min-[40rem]:px-12 @min-[40rem]:pb-56 @min-[40rem]:pt-36 @min-[60rem]:pt-44">
+      <p className="text-label-12 font-medium uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
+      <h3 className="mt-3 max-w-[20ch] text-heading-24 text-[var(--fg)] @min-[40rem]:text-heading-32">{title}</h3>
+      <div className="mt-6 max-w-[60ch] space-y-5">
+        {paras.map((p, i) => (
+          <p key={i} className="text-copy-16 text-[var(--muted)] @min-[40rem]:text-copy-18">
+            {p}
+          </p>
+        ))}
+      </div>
       {children && <div className="mt-8">{children}</div>}
-    </div>
+    </article>
   );
 }
 
-const GRID = "grid grid-cols-1 gap-5 @min-[30rem]:grid-cols-2";
-
-/** Five sections about Impeccable UI itself, with real items as pictures. */
+/** Five sections about Impeccable UI itself, words only, so the titles are the only thing that moves. */
 export function useDemoSections(): SectionRailSection[] {
-  const dark = useDark();
   return [
     {
       title: "Impeccable UI",
@@ -58,53 +33,65 @@ export function useDemoSections(): SectionRailSection[] {
         <Part
           label="The library"
           title="Let's make something for Humans once again."
-          copy="Components that move, made for real products. Copy one in and it feels like it was always yours. Loved by 100k+ humans."
-        >
-          <Shot slug="orrery-gallery" name="Orrery Gallery" dark={dark} />
-        </Part>
+          paras={[
+            "Impeccable UI is a library of React components that move. Every piece starts with its motion: how it arrives, how it answers your hand, and how it gets out of the way.",
+            "Each item is one file you own. Copy it into your project, read it top to bottom, and change what you like. No packages to keep in step, no theme to fight.",
+            "It is free and open source, written in TypeScript with a plain JavaScript copy, and loved by 100k+ humans who care how their product feels.",
+          ]}
+        />
       ),
     },
     {
       title: "Components",
       content: (
-        <Part label="Pick one to explore" title="Pieces that feel alive." copy="Galleries, lists and counters that answer every scroll, hover and tap.">
-          <div className={GRID}>
-            <Shot slug="spindle-gallery" name="Spindle Gallery" dark={dark} />
-            <Shot slug="peek-list" name="Peek List" dark={dark} />
-            <Shot slug="settle-counter" name="Settle counter" dark={dark} />
-            <Shot slug="sleeve-card" name="Sleeve Card" dark={dark} />
-          </div>
-        </Part>
+        <Part
+          label="Pieces that feel alive"
+          title="Galleries, lists and counters with a pulse."
+          paras={[
+            "Components are the everyday parts of a page: a gallery, a list you can peek into, a number that settles when it changes. Each one is built so the motion explains what just happened.",
+            "They follow your theme in light and dark, and on phones they swap hover for a simple tap or drag, so nothing feels broken on a small screen.",
+          ]}
+        />
       ),
     },
     {
       title: "Buttons",
       content: (
-        <Part label="Press to feel" title="Buttons people want to press." copy="Every press, load and success gets its own small moment.">
-          <div className={GRID}>
-            <Shot slug="comet-button" name="Comet button" dark={dark} />
-            <Shot slug="kitcut-button" name="Kitcut button" dark={dark} />
-            <Shot slug="chip-trace-button" name="Chip Trace button" dark={dark} />
-            <Shot slug="pixel-button" name="Pixel button" dark={dark} />
-          </div>
-        </Part>
+        <Part
+          label="Press to feel"
+          title="Buttons people want to press."
+          paras={[
+            "A button is the moment someone decides. The buttons here give that moment weight: a press you can feel, a calm wait while it loads, and a small lift when it works.",
+            "Every effect comes in slowly and leaves quickly, so it feels considered without ever slowing anyone down.",
+            "They sit next to your own buttons without a fight, and keep their full meaning for keyboards and screen readers.",
+          ]}
+        />
       ),
     },
     {
       title: "Loaders",
       content: (
-        <Part label="While you wait" title="Waiting, made watchable." copy="Loaders calm enough to look at for longer than a second.">
-          <div className={GRID}>
-            <Shot slug="liquid-orbit-loader" name="Liquid Orbit loader" dark={dark} />
-            <Shot slug="tug-of-work-loader" name="Tug of Work loader" dark={dark} />
-          </div>
-        </Part>
+        <Part
+          label="While you wait"
+          title="Waiting, made watchable."
+          paras={[
+            "Nobody likes to wait, but a good loader makes the wait feel shorter. These loaders are calm enough to look at for more than a second, and clear about the fact that something is happening.",
+            "With reduced motion turned on they settle into a quiet version that still says the same thing.",
+          ]}
+        />
       ),
     },
     {
       title: "Get started",
       content: (
-        <Part label="One command" title="Make it yours today." copy="Install any item with one command, or paste a prompt and let your AI fit it to your brand.">
+        <Part
+          label="One command"
+          title="Make it yours today."
+          paras={[
+            "Install any item with one command, or copy its file by hand. Each page also gives you two prompts: Install adds the item exactly as it is, and Blend fits it to your brand after a few short questions.",
+            "Pick one piece, drop it into a page you already have, and watch how it changes the feel of everything around it.",
+          ]}
+        >
           <a href="/components" className={PILL}>
             Browse components
           </a>

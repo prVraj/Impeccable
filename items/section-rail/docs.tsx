@@ -106,14 +106,18 @@ export default async function Docs({ info }: { info: ItemInfo }) {
       </DocSection>
 
       <DocSection id="how-it-moves" title="How it moves">
-        <Lede>Every name has two places: the small gray list at the bottom, and the title at the top.</Lede>
+        <Lede>
+          Every name has two places: the small gray list at the bottom, and the title at the top. Both sit on calm,
+          solid bands, so your own text never runs under them.
+        </Lede>
         <p className="mt-4 max-w-prose text-copy-16 text-[var(--muted)]">
           When a section&apos;s top reaches the top of the view, its name rises from the gray list and grows to the big,
-          full-strength title in 0.9 seconds. It moves at once and then settles with a long, soft landing, and its
-          letters start 18ms apart, left to right, so the word grows like a soft wave. At the same time the title before
-          it eases down to the small gray size in 0.7 seconds and sits above it; two earlier titles stay, older ones fade
-          away. Scroll back up and every move reverses, but quicker, in 0.36 seconds, so it gets out of the way. A gray
-          name you point at turns full strength, and a click glides the page to that section. Every move is a CSS
+          full-strength title in 1.4 seconds. It starts softly, never jumps, and settles with a long, gentle landing, and
+          its letters start 32ms apart, left to right, so the word grows like a soft wave. At the same time the title
+          before it eases down to the small gray size in 1.1 seconds and sits above it; two earlier titles stay, older ones
+          fade away. Scroll back up and every move reverses, a little quicker, in 0.6 seconds. A gray name you point at
+          turns full strength, and a click glides the page to that section in 0.9 to 1.7 seconds, depending on how far
+          it goes; a wheel or touch from you stops the glide at once. Every move is a CSS
           transition on transform and opacity only, so the browser runs it smoothly. With reduced motion nothing moves:
           each name fades out and back in at its new place in 0.22 seconds.
         </p>
