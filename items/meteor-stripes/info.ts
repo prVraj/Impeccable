@@ -9,7 +9,7 @@ export const info: ItemInfo = {
   blurb: "Faint diagonal stripes with tiny shooting stars along the lines.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "Faint diagonal stripes where tiny shooting stars slide down the lines now and then. Put it behind a calm hero with one headline and one button.",
+    "Faint diagonal stripes where tiny shooting stars slide down the lines in short showers. Put it behind a calm hero with one headline and one button.",
   tags: ["Background", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-30 12:10",

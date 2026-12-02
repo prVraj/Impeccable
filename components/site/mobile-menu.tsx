@@ -20,7 +20,7 @@ function groupOf(pathname: string | null): Group | undefined {
 /**
  * Phones and tablets only (the sidebar shows from `lg` up).
  * Three lines in the header open a full-screen menu: logo and a close X on
- * top, then Introduction and one dropdown for each part of the library
+ * top, then Introduction, All components, Blogs and one dropdown for each part of the library
  * (Components, Buttons, Sections, Skills, Animations, Interactions). Only the dropdown
  * holding the current page starts open, so every part is one tap away
  * instead of at the end of a long scroll. Dropdowns someone opens or closes
@@ -115,6 +115,11 @@ export function MobileMenu() {
               <div {...row()} className="mobile-menu-row">
                 <MenuLink href="/components" active={pathname === "/components"} onPick={() => setOpen(false)}>
                   All components
+                </MenuLink>
+              </div>
+              <div {...row()} className="mobile-menu-row">
+                <MenuLink href="/blogs" active={!!pathname?.startsWith("/blogs")} onPick={() => setOpen(false)}>
+                  Blogs
                 </MenuLink>
               </div>
 
