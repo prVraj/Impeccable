@@ -106,6 +106,7 @@ export function DocsLayout({
               <SideLink href="/components" active={page === "/components"}>
                 All components
               </SideLink>
+              <SideLink href="/blogs">Blogs</SideLink>
             </SideGroup>
             {GROUPS.map((g) => {
               const items = sideItems(g.id);

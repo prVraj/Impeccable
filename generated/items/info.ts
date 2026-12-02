@@ -18,6 +18,7 @@ import { info as peekList } from "@/items/peek-list/info";
 import { info as peekIndex } from "@/items/peek-index/info";
 import { info as settleCounter } from "@/items/settle-counter/info";
 import { info as sectionRail } from "@/items/section-rail/info";
+import { info as haloStory } from "@/items/halo-story/info";
 import { info as intentSidebar } from "@/items/intent-sidebar/info";
 import { info as peterTingleButton } from "@/items/peter-tingle-button/info";
 import { info as venomButton } from "@/items/venom-button/info";
@@ -77,6 +78,7 @@ export const INFO: Record<string, ItemInfo> = {
   "peek-index": peekIndex,
   "settle-counter": settleCounter,
   "section-rail": sectionRail,
+  "halo-story": haloStory,
   "intent-sidebar": intentSidebar,
   "peter-tingle-button": peterTingleButton,
   "venom-button": venomButton,

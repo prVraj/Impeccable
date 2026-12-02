@@ -3,10 +3,12 @@
 /**
  * Meteor Stripes, from Impeccable.
  *
- * A very faint background of thin diagonal stripes. Now and then a tiny
- * shooting star runs down one of the stripes: it lights up out of nowhere,
- * slides along that exact stripe in the stripe's own direction with a short
- * fading tail, slows a little and fades away. It never leaves its stripe.
+ * A very faint background of thin diagonal stripes with meteor showers. For
+ * 10 seconds, 3 to 5 tiny shooting stars are on screen at once: they come in
+ * one by one, each on its own stripe and spread out across the box, slide along
+ * that exact stripe in its own direction with a short fading tail for about 3
+ * seconds, slow a little and fade away. Then the stripes rest, empty, for 2
+ * seconds, and the next shower starts. A star never leaves its stripe.
  *
  * It sits behind whatever you put inside it. It is never selectable, never
  * catches a click, and is hidden from screen readers.
@@ -29,17 +31,22 @@ const GLOW_R = 3.5; // px: soft glow around the head, small enough to stay on it
 const GLOW_A = 0.3; // how strong that glow is
 const TAIL_MIN = 56; // px: shortest tail
 const TAIL_MAX = 120; // px: longest tail
-const SPEED_MIN = 220; // px/s: slowest star, at the start of its run
-const SPEED_MAX = 380; // px/s: fastest star
-const RUN_MIN = 150; // px: shortest run along a stripe
-const RUN_MAX = 340; // px: longest run
+const DUR_MIN = 2.6; // s: a star is on screen this long at least
+const DUR_MAX = 3.4; // s: and this long at most, so about 3 seconds each
+const RUN_MIN = 260; // px: shortest run along a stripe
+const RUN_MAX = 480; // px: longest run
 const EASE = 1.6; // how much a star slows toward the end of its run (1 = not at all)
 const FADE_IN = 0.14; // share of the run spent lighting up
-const FADE_OUT = 0.45; // share of the run spent fading away, at the end
-const RATE = 1.2; // stars per second for a 1280 x 720 box at density 1 (it follows the square root of the area, so small boxes stay lively)
-const RATE_MIN = 0.4; // stars per second, however small the box
-const FIRST_MS = 500; // the first star comes this soon after the box appears
-const MAX_STARS = 8; // never more than this many at once
+const FADE_OUT = 0.35; // share of the run spent fading away, at the end
+const SHOWER_MS = 10_000; // a meteor shower lasts this long: the last star has faded by then
+const REST_MS = 2_000; // then the stripes rest, empty, for this long, and the next shower starts
+const COUNT_MIN = 3; // each shower keeps 3 to 5 stars on screen at once (picked per shower)
+const COUNT_MAX = 5;
+const STAGGER_MIN = 450; // ms: stars come in one by one, at least this far apart
+const STAGGER_MAX = 900; // ms: and at most this far apart
+const LEAVE_S = 0.6; // s: a star this close to its end counts as gone, so its replacement starts while it fades
+const PICKS = 16; // spots tried for each new star; the one farthest from the others wins, so they spread out
+const MAX_STARS = 12; // never more than this many at once, whatever the density
 const MAX_PIXELS = 8_000_000; // canvas size budget; a very large box draws a little softer instead of running out of memory
 
 const CSS = `
@@ -123,8 +130,11 @@ export function MeteorStripes({
     let raf = 0,
       last = 0,
       visible = false,
-      ready = false,
-      nextIn = FIRST_MS;
+      ready = false;
+    // The shower clock: ms since this shower started, how many stars it keeps up, and when the next may come.
+    let clock = 0,
+      target = 0,
+      nextAt = 0;
 
     const readColor = () => {
       layer.style.color = opts.current.color ?? "";
@@ -249,47 +259,89 @@ export function MeteorStripes({
       ctx.fill();
     };
 
-    /** A new star on a random stripe, somewhere in the box (a little past the edges too, so some slide in). */
-    const spawn = () => {
-      if (stars.length >= MAX_STARS || w < 8 || h < 8) return;
-      const run = rand(RUN_MIN, RUN_MAX);
-      let x = rand(-0.1 * w, 1.1 * w),
-        y = rand(-0.1 * h, 1.1 * h);
-      // Snap onto the nearest stripe, sliding along x - y so the spot stays where it was picked.
-      const c = c0 + Math.round((x + y - c0) / G) * G;
-      const shift = (c - (x + y)) / 2;
-      x += shift;
-      y += shift;
-      const v = rand(SPEED_MIN, SPEED_MAX);
-      // An eased run of `run` px that starts at v px/s lasts EASE * run / v.
-      stars.push({
-        x0: x,
-        y0: y,
-        run,
-        tail: rand(TAIL_MIN, TAIL_MAX),
-        v,
-        t: 0,
-        dur: (EASE * run) / v,
-      });
+    /** Where a star's run is centred, for keeping stars apart. */
+    const middle = (s) => {
+      const dx = dirX(),
+        half = s.run / 2;
+      return { x: s.x0 + dx * half, y: s.y0 - dx * half };
     };
 
-    const rate = () => {
+    /** A new star on its own stripe, placed so its whole run stays in the box, as far from the other stars as it can be. */
+    const spawn = (dur) => {
+      if (stars.length >= MAX_STARS || w < 8 || h < 8) return;
+      // A run never longer than the longest stripe in the box, so small boxes keep their stars too.
+      const run = Math.min(rand(RUN_MIN, RUN_MAX), 0.9 * Math.min(w, h) * Math.SQRT2);
+      const dx = dirX(),
+        pad = 0.05;
+      const inBox = (px, py) =>
+        px >= -pad * w && px <= (1 + pad) * w && py >= -pad * h && py <= (1 + pad) * h;
+      const others = stars.map((o) => ({ ...middle(o), c: Math.round(o.x0 + o.y0) }));
+      let best = null,
+        bestScore = -Infinity;
+      for (let i = 0; i < PICKS; i++) {
+        let x = rand(-pad * w, (1 + pad) * w),
+          y = rand(-pad * h, (1 + pad) * h);
+        // Snap onto the nearest stripe, sliding along x - y so the spot stays where it was picked.
+        const c = c0 + Math.round((x + y - c0) / G) * G;
+        const shift = (c - (x + y)) / 2;
+        x += shift;
+        y += shift;
+        // The whole run on screen, so every star is seen for its full time.
+        let score = inBox(x, y) && inBox(x + dx * run, y - dx * run) ? 0 : -1e9;
+        // Never on a stripe another star is on, and as far from the others as possible, so they don't gather on one side.
+        const mx = x + (dx * run) / 2,
+          my = y - (dx * run) / 2;
+        let near = Infinity;
+        for (const o of others) {
+          if (Math.abs(o.c - Math.round(x + y)) < G / 2) score -= 1e6;
+          near = Math.min(near, Math.hypot(o.x - mx, o.y - my));
+        }
+        score += others.length ? near : Math.random();
+        if (score > bestScore) {
+          bestScore = score;
+          best = { x, y };
+        }
+      }
+      if (!best) return;
+      stars.push({ x0: best.x, y0: best.y, run, tail: rand(TAIL_MIN, TAIL_MAX), t: 0, dur });
+    };
+
+    /** A fresh shower: how many stars it keeps on screen, and its first star right away. */
+    const newShower = () => {
       const d = opts.current.density;
-      if (d <= 0) return 0;
-      return Math.max(RATE_MIN, RATE * Math.sqrt((w * h) / (1280 * 720))) * d;
+      target =
+        d <= 0
+          ? 0
+          : Math.max(
+              1,
+              Math.min(
+                MAX_STARS,
+                Math.round(
+                  (COUNT_MIN + Math.floor(Math.random() * (COUNT_MAX - COUNT_MIN + 1))) * d,
+                ),
+              ),
+            );
+      nextAt = 0;
     };
 
     const frame = (now) => {
       raf = 0;
       const dt = Math.min(64, last ? now - last : 16) / 1000;
       last = now;
-      // New stars arrive at random, on average `rate` a second.
-      const r = rate();
-      if (r > 0) {
-        nextIn -= dt * 1000;
-        while (nextIn <= 0) {
-          spawn();
-          nextIn += Math.max(120, (-Math.log(1 - Math.random()) / r) * 1000);
+      // Showers: SHOWER_MS of stars coming in one by one, then REST_MS of empty stripes, again and again.
+      clock += dt * 1000;
+      if (clock >= SHOWER_MS + REST_MS) {
+        clock = 0;
+        newShower();
+      }
+      // A star in its last LEAVE_S seconds is already fading, so the next one may start: the count on screen stays steady.
+      const staying = stars.filter((st) => st.t < st.dur - LEAVE_S).length;
+      if (target > 0 && staying < target && clock >= nextAt) {
+        const dur = rand(DUR_MIN, DUR_MAX);
+        // Only stars that will have faded before the shower ends, so the rest is really empty.
+        if (clock + dur * 1000 <= SHOWER_MS) {
+          spawn(dur);
+          nextAt = clock + rand(STAGGER_MIN, STAGGER_MAX);
         }
       }
       for (const s of stars) s.t += dt;
@@ -304,7 +356,11 @@ export function MeteorStripes({
     };
 
     const running = () =>
-      ready && visible && !still && !document.hidden && (rate() > 0 || stars.length > 0);
+      ready &&
+      visible &&
+      !still &&
+      !document.hidden &&
+      (opts.current.density > 0 || stars.length > 0);
 
     const wake = () => {
       if (!raf && running()) {
@@ -319,6 +375,9 @@ export function MeteorStripes({
       last = 0;
       stars = [];
       clearAll();
+      // Coming back starts with a fresh shower.
+      clock = 0;
+      newShower();
     };
 
     const paintAll = () => {
@@ -329,7 +388,7 @@ export function MeteorStripes({
       // Stars already running keep their stripe only if the stripes did not move; simplest is to let them go.
       stars = [];
       clearAll();
-      nextIn = Math.min(nextIn, FIRST_MS);
+      newShower();
       if (still) stop();
       wake();
     };

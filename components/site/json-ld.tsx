@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { FAMILIES, GITHUB, type ItemInfo } from "@/lib/site";
+import type { BlogInfo } from "@/lib/blogs";
 import { SITE, absolute, isoDay } from "@/lib/seo";
 
 /**
@@ -121,6 +122,68 @@ export function ListJsonLd({ items, path, name, description }: { items: ItemInfo
           numberOfItems: items.length,
           itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.name, url: absolute(`/docs/${i.slug}`) })),
         },
+      }}
+    />
+  );
+}
+
+/** A post on /blogs/<slug>: what it is, who wrote it, when, and the trail back to /blogs. */
+export function BlogPostJsonLd({ post }: { post: BlogInfo }) {
+  const url = absolute(`/blogs/${post.slug}`);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            headline: post.title,
+            alternativeHeadline: post.seoTitle.replace(/ \| .*$/, ""),
+            description: post.description,
+            url,
+            mainEntityOfPage: url,
+            datePublished: post.published,
+            dateModified: post.updated ?? post.published,
+            image: absolute(post.cover.light),
+            timeRequired: `PT${post.minutes}M`,
+            inLanguage: "en",
+            author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, alternateName: SITE.author.alternateName, url: SITE.author.url, sameAs: SITE.author.sameAs },
+            publisher: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name },
+            isPartOf: { "@type": "Blog", "@id": `${SITE.url}/blogs#blog`, name: `${SITE.name} Blogs`, url: absolute("/blogs") },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Blogs", item: absolute("/blogs") },
+              { "@type": "ListItem", position: 2, name: post.title },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** The /blogs page: the blog itself and its posts, newest first. */
+export function BlogListJsonLd({ posts, description }: { posts: BlogInfo[]; description: string }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "@id": `${SITE.url}/blogs#blog`,
+        name: `${SITE.name} Blogs`,
+        description,
+        url: absolute("/blogs"),
+        author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, url: SITE.author.url },
+        isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, url: `${SITE.url}/` },
+        blogPost: posts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: absolute(`/blogs/${p.slug}`),
+          datePublished: p.published,
+          author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name },
+        })),
       }}
     />
   );

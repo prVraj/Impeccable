@@ -35,7 +35,7 @@ const PAGE_USAGE = `// Behind a whole page: fixed to the screen, under everythin
 const PROPS: [string, string, string][] = [
   ["direction", '"down"', 'Which way the stars run along the stripes: "down" falls from the top right to the bottom left, "up" rises the other way.'],
   ["gap", "12", "Distance between stripes, in px, measured straight across them (4 to 200). The stripes are centred, so both sides match."],
-  ["density", "1", "How many stars. 2 is twice as many, 0 turns them off and leaves only the stripes. Always scaled to the size of the box, so a small card isn't crowded."],
+  ["density", "1", "How many stars a shower keeps on screen: 1 is 3 to 5 at once, 2 is twice as many, 0 turns them off and leaves only the stripes."],
   ["color", "the text color", "Color of the stripes and the stars. Stripes are drawn at 7% of it and a star's head at 70%, so pass a full color."],
   ["children", "—", "Your content. It sits above the stripes and works as normal: text can be selected and buttons clicked."],
   ["className / style", "—", "On the box. Give it a size (or fill its parent), and a background color if you want one: the stripes have none."],
@@ -66,7 +66,7 @@ export default async function Docs({ info }: { info: ItemInfo }) {
     { id: "props", title: "Props" },
   ];
 
-  const hint = <>Watch the stripes for a moment: a tiny star runs down one of them every second or so.</>;
+  const hint = <>Watch the stripes for a moment: 3 to 5 stars run down them for 10 seconds, then the stripes rest for 2.</>;
 
   return (
     <DocsLayout slug="meteor-stripes" sections={SECTIONS}>
@@ -89,8 +89,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         <Lede>
           Two directions. <strong className="font-medium text-[var(--fg)]">Falling</strong> stars run from the top right
           down to the bottom left, like real shooting stars. <strong className="font-medium text-[var(--fg)]">Rising</strong>{" "}
-          stars run the other way, up along the same stripes. Both previews below run a little busier than the default so
-          you don&apos;t have to wait.
+          stars run the other way, up along the same stripes. Both run in the
+          same showers.
         </Lede>
         <MeteorStripesTypesDemo />
         <div className="mt-4">
@@ -130,10 +130,12 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           there is one stripe, running from the bottom left to the top right.
         </Lede>
         <p className="mt-4 max-w-prose text-copy-16 text-[var(--muted)]">
-          Now and then a star lights up on one stripe, at a random spot. It is exactly as thin as the stripe, with a
-          small bright head and a short tail that fades behind it, so it never leaves its line. It starts quick, slows a
-          little toward the end of its run, and fades out after a few hundred px. Stars come at random, about one a
-          second on a laptop screen, and fewer on a small box, so it stays calm. It never reacts to the pointer and never
+          The stars come in showers. For 10 seconds, 3 to 5 stars are on screen at once. They come in one by one, about
+          half a second to a second apart, each on its own stripe and placed as far from the others as it can be, so they
+          spread across the whole box instead of gathering on one side. Each one is exactly as thin as its stripe, with a
+          small bright head and a short tail that fades behind it, so it never leaves its line. It starts quick, slows
+          toward the end of its run and fades out about 3 seconds after it appeared. Then the stripes rest, empty, for 2
+          seconds, and the next shower starts. It never reacts to the pointer and never
           catches a click or a text selection. It works the same on phones. With reduced motion only the stripes show.
           Nothing runs while it is off screen or the tab is in the background.
         </p>

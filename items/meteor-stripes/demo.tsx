@@ -31,13 +31,13 @@ export const DIRECTIONS: { id: MeteorStripesDirection; label: string }[] = [
   { id: "up", label: "Rising" },
 ];
 
-/** Types: both directions side by side, each one live and a little busier so a star shows up soon. */
+/** Types: both directions side by side, each one live. */
 export function MeteorStripesTypesDemo() {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {DIRECTIONS.map((d) => (
         <div key={d.id} className="card overflow-hidden rounded-2xl">
-          <MeteorStripes direction={d.id} density={2.5} className="flex items-end p-3" style={{ height: 220 }}>
+          <MeteorStripes direction={d.id} className="flex items-end p-3" style={{ height: 220 }}>
             <span className="text-label-13 text-[var(--muted)]">
               {d.label} · <code className="text-code-12">direction=&quot;{d.id}&quot;</code>
             </span>
