@@ -25,6 +25,7 @@ export const TV: Record<string, Channel> = {
   "peek-index": lazy(() => import("@/items/peek-index/tv")),
   "settle-counter": lazy(() => import("@/items/settle-counter/tv")),
   "section-rail": lazy(() => import("@/items/section-rail/tv")),
+  "halo-story": lazy(() => import("@/items/halo-story/tv")),
   "intent-sidebar": lazy(() => import("@/items/intent-sidebar/tv")),
   "peter-tingle-button": lazy(() => import("@/items/peter-tingle-button/tv")),
   "venom-button": lazy(() => import("@/items/venom-button/tv")),

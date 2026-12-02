@@ -27,6 +27,7 @@ export const ORDER = [
   "peek-index",
   "settle-counter",
   "section-rail",
+  "halo-story",
   // Intentional
   "intent-sidebar",
   // Buttons

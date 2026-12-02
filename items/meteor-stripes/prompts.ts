@@ -2,7 +2,7 @@
  * Install: adds the exact background; asks only which section it goes behind.
  * Blend: asks three short questions, then fits it through the component's own props. */
 
-const METEOR_STRIPES_ONE_LINE = `A very faint background of thin diagonal stripes. Now and then a tiny shooting star lights up on one stripe, slides along that exact stripe with a short fading tail, slows a little and fades away. It sits behind the content and never catches a click.`;
+const METEOR_STRIPES_ONE_LINE = `A very faint background of thin diagonal stripes. Meteor showers run on them: for 10 seconds, 3 to 5 tiny shooting stars are on screen at once, coming in one by one, each on its own stripe and spread across the box, sliding along that exact stripe with a short fading tail for about 3 seconds; then the stripes rest, empty, for 2 seconds. It sits behind the content and never catches a click.`;
 
 const METEOR_STRIPES_SHARED_BUILD = `## Fastest path
 
@@ -17,7 +17,7 @@ If the command succeeds, only fix import paths to match this project and skip ah
   - \`components/ui/meteor-stripes.tsx\`
 - Keep these exports and their names: \`MeteorStripes\`, \`MeteorStripesProps\`, \`MeteorStripesDirection\`.
 - Keep \`"use client"\` at the top in Next.js App Router projects. In other setups it is harmless.
-- Keep the tuning values at the top exactly as written: \`LINE_W\`, \`LINE_A\`, \`STAR_A\`, \`HEAD_R\`, \`GLOW_R\`, \`GLOW_A\`, \`TAIL_MIN\`, \`TAIL_MAX\`, \`SPEED_MIN\`, \`SPEED_MAX\`, \`RUN_MIN\`, \`RUN_MAX\`, \`EASE\`, \`FADE_IN\`, \`FADE_OUT\`, \`RATE\`, \`RATE_MIN\`, \`FIRST_MS\`, \`MAX_STARS\`, \`MAX_PIXELS\` and the \`CSS\` block. They are the design.
+- Keep the tuning values at the top exactly as written: \`LINE_W\`, \`LINE_A\`, \`STAR_A\`, \`HEAD_R\`, \`GLOW_R\`, \`GLOW_A\`, \`TAIL_MIN\`, \`TAIL_MAX\`, \`DUR_MIN\`, \`DUR_MAX\`, \`RUN_MIN\`, \`RUN_MAX\`, \`EASE\`, \`FADE_IN\`, \`FADE_OUT\`, \`SHOWER_MS\`, \`REST_MS\`, \`COUNT_MIN\`, \`COUNT_MAX\`, \`STAGGER_MIN\`, \`STAGGER_MAX\`, \`LEAVE_S\`, \`PICKS\`, \`MAX_STARS\`, \`MAX_PIXELS\` and the \`CSS\` block. They are the design.
 - Keep the fallbacks: with \`prefers-reduced-motion: reduce\` only the stripes show, no stars. Off screen and in a background tab nothing runs.
 - Keep the stripes out of the way: \`pointer-events: none\`, \`user-select: none\` and \`aria-hidden\` on their layer. They must never catch a click, a text selection or a screen reader.`;
 
@@ -28,9 +28,10 @@ Read this before you touch anything, so you know what the code does and why it m
 1. **The stripes.** Thin 1px lines at 45 degrees, running from the bottom left to the top right, one every \`gap\` px (12) measured straight across them, centred in the box. They are drawn at 7% of \`color\` (the text color by default), so they are felt more than seen. They have no background of their own.
 2. **The layer.** The box is \`position: relative\` with \`isolation: isolate\`. The two canvases sit in a layer at \`z-index: -1\` inside it, so everything passed as children always paints above the stripes, and the box's own background color paints below them. The layer has \`pointer-events: none\`, so clicks and selection go straight to the content.
 3. **A star.** A star is picked at a random spot and snapped onto the nearest stripe, so it always sits exactly on a line. It is as thin as the stripe (1px), with a small round head (70% of \`color\`, a soft glow only 3.5px wide so it never spills onto the next stripe) and a tail 56 to 120px long that fades to nothing behind it. It runs along its stripe in the stripe's own direction: \`direction="down"\` falls from the top right to the bottom left, \`"up"\` rises the other way.
-4. **Its run.** Each star runs 150 to 340px, starting at 220 to 380px a second and slowing into the end of its run. Its tail grows out of the head as it starts; it lights up over the first 14% of the run and fades out over the last 45%.
-5. **How often.** Stars come at random, about 0.85 a second on a 1280 x 720 box at \`density\` 1, fewer on a smaller box (never fewer than 0.22 a second), and never more than 8 at once. The first one comes half a second after the box appears.
-6. **Drawing.** The stripes are drawn once, and again only on resize, zoom or a theme change. Each frame only the small boxes around the stars are cleared and redrawn. All timing runs on elapsed time, so it moves the same on slow phones and fast screens. The canvases are at most 2x the screen's pixel ratio, and the color is read from the page again when the theme changes, so it follows light and dark mode.`;
+4. **Its run.** Each star is on screen for about 3 seconds (2.6 to 3.4) and runs 260 to 480px in that time, starting quick and slowing into the end of its run. Its tail grows out of the head as it starts; it lights up over the first 14% of the run and fades out over the last 35%.
+5. **Showers.** Stars come in showers: 10 seconds (\`SHOWER_MS\`) of stars, then 2 seconds (\`REST_MS\`) with the stripes empty, again and again. Each shower picks how many stars it keeps on screen at once, 3 to 5 at \`density\` 1 (never more than 12). The first star comes right away; after that they come in one by one, 450 to 900ms apart, whenever one is in its last 0.6 seconds (\`LEAVE_S\`) and fading. Only stars that will have faded before the 10 seconds are up are started, so the rest is really empty.
+6. **Spread.** For each new star 16 spots are tried. A spot only counts if the star's whole run stays on screen and no other star is on that stripe; of those, the one farthest from the other stars wins, so the stars spread across the box instead of gathering on one side.
+7. **Drawing.** The stripes are drawn once, and again only on resize, zoom or a theme change. Each frame only the small boxes around the stars are cleared and redrawn. All timing runs on elapsed time, so it moves the same on slow phones and fast screens. The canvases are at most 2x the screen's pixel ratio, and the color is read from the page again when the theme changes, so it follows light and dark mode.`;
 
 export function installPrompt(tsSource: string) {
   return `# Meteor Stripes
@@ -86,7 +87,7 @@ ${METEOR_STRIPES_HOW}
 ## Check
 
 - It type-checks and the page renders with no console errors.
-- At rest the stripes are thin, faint and diagonal (bottom left to top right), about 12px apart. Within a few seconds a tiny star with a short tail runs down one stripe from the top right toward the bottom left, staying exactly on that stripe, then fades. About one star a second on a laptop screen, never a crowd. Text on top can still be selected and every button and link on top still works.
+- At rest the stripes are thin, faint and diagonal (bottom left to top right), about 12px apart. Tiny stars with short tails run down the stripes from the top right toward the bottom left, each staying exactly on its stripe and fading about 3 seconds after it appeared. For 10 seconds 3 to 5 are on screen at once, coming in one by one, each on a different stripe and spread out (not bunched on one side); then the stripes are empty for 2 seconds, and it starts again. Text on top can still be selected and every button and link on top still works.
 - It looks right in light and dark mode (check both): dark stripes and stars on a light page, light ones on a dark page.
 - On a phone the stripes and stars show the same way, the page scrolls normally, and there is no sideways scroll.
 - With \`prefers-reduced-motion: reduce\`, only the stripes show, with no stars.
@@ -118,7 +119,7 @@ ${METEOR_STRIPES_ONE_LINE} The full source is at the end of this prompt.
 2. Tell me in two or three lines what you found, then ask these questions in **one message**. Give each one options, mark your suggestion and keep its one-line why, so I know what each answer changes. Ask nothing else:
    1. **Where should it go?** Suggest the 1–3 sections it fits best behind (the hero, the sign-up section, an empty state), or the whole page, fixed to the screen.
       *Why: the stripes are faint and the stars are small, so they suit a calm section with a short headline and room around it.*
-   2. **Which way, and how many stars?** Falling (\`direction="down"\`, suggested) or rising (\`"up"\`); and calm at \`density\` 0.5, default at 1 (suggested), or lively at 2.
+   2. **Which way, and how many stars?** Falling (\`direction="down"\`, suggested) or rising (\`"up"\`); and calm at \`density\` 0.6 (2 or 3 stars at once), default at 1 (3 to 5, suggested), or lively at 1.6 (5 to 8).
       *Why: falling reads like a night sky and suits most heroes; rising reads as lift and progress. More stars draw more of the eye away from the headline.*
    3. **The color?** Keep the default (the text color, with stripes at 7% and stars at 70%), or name which of my existing color variables you'd use instead (for example my muted foreground for a softer look, or my brand color for tinted stars).
       *Why: the stripes cover the whole section, so their color sets the mood of everything on top of it.*
@@ -158,7 +159,7 @@ export function Hero() {
   return (
     <MeteorStripes
       direction="up"
-      density={0.5}
+      density={0.6}
       color="var(--muted-foreground)" // my theme's variable, not hex
       className="flex min-h-[560px] flex-col items-center justify-center gap-6 bg-background px-6"
     >
@@ -178,7 +179,7 @@ ${METEOR_STRIPES_HOW}
 ## Check
 
 - It type-checks and the page renders with no console errors.
-- The stripes are thin, faint and diagonal, in my color. Within a few seconds a tiny star with a short tail runs along one stripe in my direction, staying exactly on that stripe, then fades, at my amount. Text on top can still be selected and every button and link on top still works.
+- The stripes are thin, faint and diagonal, in my color. Tiny stars with short tails run along the stripes in my direction, each staying exactly on its stripe for about 3 seconds, in showers of 10 seconds (my amount at once, spread out) with 2 empty seconds between. Text on top can still be selected and every button and link on top still works.
 - It looks right in light and dark mode (check both), with the stripes barely there and the stars quieter than the text in each.
 - On a phone the stripes and stars show the same way, the page scrolls normally, and there is no sideways scroll.
 - With \`prefers-reduced-motion: reduce\`, only the stripes show, with no stars.

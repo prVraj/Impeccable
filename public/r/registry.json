@@ -605,7 +605,7 @@
       "name": "meteor-stripes",
       "type": "registry:component",
       "title": "Meteor Stripes",
-      "description": "Faint diagonal stripes where tiny shooting stars slide down the lines now and then. Put it behind a calm hero with one headline and one button.",
+      "description": "Faint diagonal stripes where tiny shooting stars slide down the lines in short showers. Put it behind a calm hero with one headline and one button.",
       "files": [
         {
           "path": "items/meteor-stripes/meteor-stripes.tsx",
@@ -650,6 +650,19 @@
           "path": "items/section-rail/section-rail.tsx",
           "type": "registry:component",
           "target": "components/ui/section-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halo-story",
+      "type": "registry:component",
+      "title": "Halo Story",
+      "description": "Pictures gather into a turning halo around your words, then open into two rows as you scroll. Use it on a launch or about page with 12 to 28 photos.",
+      "files": [
+        {
+          "path": "items/halo-story/halo-story.tsx",
+          "type": "registry:component",
+          "target": "components/ui/halo-story.tsx"
         }
       ]
     }
