@@ -18,8 +18,9 @@ const GROUP_ICONS: Record<Group, typeof Book02Icon> = {
   interactions: SplinePointerIcon,
 };
 
-export function GroupIcon({ group, size = 16, className }: { group: Group; size?: number; className?: string }) {
+/** strokeWidth: the side panel and phone menu use 2, so the line matches the weight of their semibold labels. */
+export function GroupIcon({ group, size = 16, className, strokeWidth }: { group: Group; size?: number; className?: string; strokeWidth?: number }) {
   // Falls back to the Components icon so a group whose icon is missing (or still being saved) never crashes the page.
   const Icon = GROUP_ICONS[group] ?? DashboardSquare01Icon;
-  return <Icon size={size} className={className ?? "shrink-0"} />;
+  return <Icon size={size} className={className ?? "shrink-0"} strokeWidth={strokeWidth} />;
 }

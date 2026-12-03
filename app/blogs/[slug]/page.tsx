@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/site/header";
+import { BlogShell } from "@/components/site/blog-shell";
+import { BlogBack, BlogToc } from "@/components/site/blog-client";
 import { BLOG_CSS, PostEnd, PostHeader } from "@/components/site/blog-parts";
 import { BlogPostJsonLd } from "@/components/site/json-ld";
 import { BLOGS, blogBySlug, blogMetadata } from "@/lib/blogs";
 import { POSTS } from "@/blogs/posts";
 
 /**
- * /blogs/<slug>: one post. A centred reading column (after the Vercel and Notion blogs the user picked):
- * back link, topic · date · read time, the title, a lead, the byline and share row, then the words.
- * Figures and takeaway notes run a little wider than the text on big screens.
+ * /blogs/<slug>: one post in its own reading layout (2026-12-03): no sidebar and no Search, so the reader
+ * stays with the words. A plain top bar, "All blogs" on the line of the published date, then the title,
+ * the byline and share row, and the words in a centred column. Figures and takeaway notes run a little wider.
+ * The description is not shown on the page; it stays in the meta description for search engines.
  */
 export const dynamicParams = false;
 export const generateStaticParams = () => BLOGS.map((b) => ({ slug: b.slug }));
@@ -25,19 +27,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const Body = POSTS[slug];
   if (!post || !Body) notFound();
   return (
-    <div className="flex min-h-dvh flex-col">
+    <>
       <style>{BLOG_CSS}</style>
-      <Header />
-      <main className="flex-1 px-4 pt-10 pb-24 sm:px-6 sm:pt-16">
-        <article>
-          <PostHeader post={post} />
-          <div className="blog-prose mx-auto mt-12 max-w-[47.5rem] text-copy-18">
-            <Body />
-          </div>
-        </article>
-        <PostEnd post={post} />
-      </main>
+      <BlogShell back={<BlogBack />} toc={<BlogToc />}>
+        <div className="mx-auto max-w-[47.5rem]">
+          <article>
+            <PostHeader post={post} />
+            <div className="blog-prose blog-body">
+              <Body />
+            </div>
+          </article>
+          <PostEnd post={post} />
+        </div>
+      </BlogShell>
       <BlogPostJsonLd post={post} />
-    </div>
+    </>
   );
 }

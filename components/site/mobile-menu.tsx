@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPONENTS, GROUPS, isSideActive, sideItems, type Group } from "@/lib/site";
+import { GROUPS, isSideActive, sideItems, type Group } from "@/lib/site";
 import { cx } from "@/lib/utils";
 import { GroupIcon } from "./group-icon";
 import { NewChip } from "./new-chip";
@@ -123,26 +123,29 @@ export function MobileMenu() {
                 </MenuLink>
               </div>
 
-              <div className="mt-4 flex flex-col">
+              <div className="mt-2 flex flex-col">
                 {GROUPS.map((g) => {
                   const items = sideItems(g.id);
-                  const count = COMPONENTS.filter((c) => c.group === g.id).length;
                   const isOpen = isGroupOpen(g.id);
                   const listId = `mobile-menu-${g.id}`;
                   return (
                     <section key={g.id}>
+                      <div className="side-dots" style={{ marginInline: 0 }} aria-hidden="true" />
                       <button
                         type="button"
                         {...row()}
                         onClick={() => toggleGroup(g.id)}
                         aria-expanded={isOpen}
                         aria-controls={listId}
-                        className="mobile-menu-row flex min-h-12 w-full items-center justify-between gap-3 text-left text-label-18 font-semibold text-[var(--fg)]"
+                        className={cx(
+                          "mobile-menu-row flex min-h-12 w-full items-center justify-between gap-3 text-left text-label-18 font-semibold",
+                          g.id === here ? "text-[var(--fg)]" : "text-[var(--muted)]",
+                        )}
                       >
+                        {/* Gray until the open page is in this group, like the side panel. */}
                         <span className="flex items-center gap-2.5">
-                          <GroupIcon group={g.id} size={18} className="shrink-0 text-[var(--muted)]" />
+                          <GroupIcon group={g.id} size={18} strokeWidth={2} className="shrink-0" />
                           {g.label}
-                          <span className="text-label-11 font-normal text-[var(--muted)] tabular-nums">{count}</span>
                         </span>
                         <svg
                           viewBox="0 0 16 16"
@@ -218,9 +221,10 @@ function MenuLink({
       onClick={onPick}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "flex items-center gap-2 font-medium transition-colors",
-        small ? "min-h-11 text-label-16" : "py-2 text-label-18",
-        active ? "font-semibold text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
+        "flex items-center gap-2 transition-colors",
+        // Items inside a dropdown are regular weight, lighter than the semibold group names above them.
+        small ? "min-h-11 text-label-16 font-normal" : cx("py-2 text-label-18", active ? "font-semibold" : "font-medium"),
+        active ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
       )}
     >
       {active && <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}

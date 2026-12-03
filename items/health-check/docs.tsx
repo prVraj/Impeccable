@@ -95,7 +95,7 @@ export default async function Docs({ info }: { info: ItemInfo }) {
               <span className="text-[var(--faint)] select-none">$ </span>
               {CLAUDE_CODE}
             </code>
-            <CopyButton text={CLAUDE_CODE} />
+            <CopyButton text={CLAUDE_CODE} toast={{ title: "Command copied", line: "Unzip command copied to clipboard." }} />
           </div>
           <p className="mt-6 max-w-prose text-copy-16 text-[var(--muted)]">
             Then say <Code>is this ready to push?</Code> or <Code>run a health check</Code>. It also runs on its own when you ask to push, commit or deploy.

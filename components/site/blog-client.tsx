@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import { cx } from "@/lib/utils";
-import { Link01Icon, Tick02Icon } from "./hugeicons";
+import { ArrowLeft01Icon, Link01Icon, Tick02Icon } from "./hugeicons";
+import { notifyCopy } from "./copy-toast";
+import { Toc } from "./toc";
 
 /**
  * A looping figure video, one file per theme (light shows in light, dark in dark).
@@ -69,7 +73,10 @@ export function CopyLinkButton({ url, className }: { url: string; className?: st
       aria-label={done ? "Link copied" : "Copy link"}
       title={done ? "Link copied" : "Copy link"}
       onClick={() => {
-        navigator.clipboard?.writeText(url).then(() => setDone(true), () => {});
+        navigator.clipboard?.writeText(url).then(() => {
+          setDone(true);
+          notifyCopy("Link copied", "Link to this post copied to clipboard.");
+        }, () => {});
       }}
       className={cx("blog-share relative", className)}
     >
@@ -84,4 +91,48 @@ export function CopyLinkButton({ url, className }: { url: string; className?: st
       </span>
     </button>
   );
+}
+
+/**
+ * "All blogs" at the top left of a post, on the same line as the published date. It goes back one page when
+ * the reader came from this site (so /blogs keeps its scroll place), else it opens /blogs.
+ */
+export function BlogBack({ className }: { className?: string }) {
+  const router = useRouter();
+  return (
+    <NextLink
+      href="/blogs"
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        let fromHere = false;
+        try {
+          fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch {}
+        if (fromHere && history.length > 1) {
+          e.preventDefault();
+          router.back();
+        }
+      }}
+      className={cx(
+        "inline-flex items-center gap-1.5 rounded-md text-label-14 text-[var(--muted)] transition-colors hover:text-[var(--fg)]",
+        className,
+      )}
+    >
+      <ArrowLeft01Icon size={16} />
+      All blogs
+    </NextLink>
+  );
+}
+
+/**
+ * "On this page" for a blog post, on the right like every docs page, hanging from the bulb's wire. It reads
+ * the post's own section headings (every H2 with an id), so a new post needs no list of its own.
+ */
+export function BlogToc() {
+  const [sections, setSections] = useState<{ id: string; title: string }[]>([]);
+  useEffect(() => {
+    const found = [...document.querySelectorAll<HTMLElement>(".blog-prose h2[id]")].map((h) => ({ id: h.id, title: h.textContent?.trim() ?? "" }));
+    setSections(found);
+  }, []);
+  return sections.length ? <Toc sections={sections} /> : null;
 }

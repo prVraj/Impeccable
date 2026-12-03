@@ -30,8 +30,10 @@ export default function NotFound() {
       <main className="flex w-full flex-1 flex-col items-center justify-center py-10 text-center">
         <h1 className="sr-only">Page not found</h1>
         <Liquid404 className="h-auto w-[min(92vw,60rem,max(18rem,calc((100dvh-20rem)*2.5)))] select-none" />
-        <p className="mt-8 max-w-md text-copy-16 text-pretty text-[var(--muted)] sm:mt-10 sm:text-copy-18">
-          This page will lead you towards the Stone Age. Please go home.
+        <p className="mt-8 whitespace-nowrap text-copy-16 text-pretty text-[var(--muted)] sm:mt-10 sm:text-copy-18">
+          This page will lead you towards no where. 
+          <br />
+          Please go home.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button href="/" hierarchy="secondary" size="lg" data-cta-sound>

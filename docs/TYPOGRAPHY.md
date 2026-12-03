@@ -31,8 +31,8 @@ Rules that come with it:
 - **Headings** get `text-balance`, **paragraphs** get `text-pretty`.
 - **Numbers that sit in a column or change** (counts, timers) get `tabular-nums`.
 - **Words:** sentence case for buttons and messages ("Go home", "Browse components"), curly quotes and apostrophes (’) in visible copy.
-- **Letter spacing (2026-11-30, after studying Untitled UI):** Geist is a narrow face, so text sizes (12 to 18) open up a touch (+0.01em) and headings only tighten a little as they grow (0 at 16, -0.03em at 40 and 48). Letters never touch: an easy read beats a dense look.
-- **Weight by job:** words people read are 400. Words people click to move around (sidebar items, tabs, "On this page", menu rows) are 600, or 500 for a long list of section links. Gray and semibold reads calm and clear; colour, not weight, marks where you are.
+- **Letter spacing (2026-11-30):** Geist is a narrow face, so text sizes (12 to 18) open up a touch (+0.01em) and headings only tighten a little as they grow (0 at 16, -0.03em at 40 and 48). Letters never touch: an easy read beats a dense look.
+- **Weight by job:** words people read are 400. Words people click to move around (tabs, "On this page", sidebar and menu group names) are 600, or 500 for a long list of section links. Sidebar and phone menu items are 400, so an item never reads like the group name above it. Gray and semibold reads calm and clear; colour, not weight, marks where you are.
 - **Sidebar:** group headings are `text-label-14` at 600 in `--fg`; items are `text-label-14` at 600 in `--muted`, and the page you are on turns `--fg` on a very light gray pill (`--fg` at 6%). Even 2px gaps between items.
 - **Cards on /components:** small and calm, four a row on wide screens: name `text-label-14` at 600, one `text-copy-13` line in `--muted`. No chips, labels or guide lines on the card: the sidebar and search already show what's new.
 - **Inputs** are 16px or larger, so phones don't zoom in on focus.
