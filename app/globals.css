@@ -14,7 +14,7 @@
      style. Colour stays separate: --fg for what people read and act on, --muted for what
      supports it. Never write a px size by hand on the site; pick the job's token. */
   /* Heading: introduces a page, section or card. 600, a little tighter as it grows, never cramped
-     (letters stay apart so a title reads at a glance; 2026-11-30, after Untitled UI). */
+     (letters stay apart so a title reads at a glance; 2026-11-30). */
   --text-heading-48: 3rem;
   --text-heading-48--line-height: 3.5rem;
   --text-heading-48--letter-spacing: -0.03em;
@@ -757,4 +757,30 @@ html.is-resizing * {
    until the cursors take over. components/site/page-redraw.tsx */
 html.page-redraw body {
   visibility: hidden;
+}
+
+/* ---- Docs chrome refresh (2026-12-03) ---- */
+/* The dotted line between sidebar groups: small round dots, quiet gray, same in the phone menu. */
+.side-dots {
+  height: 3px;
+  margin: 12px 10px;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 22%, transparent) 0.9px, transparent 1.4px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+}
+.dark .side-dots {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 20%, transparent) 0.9px, transparent 1.4px);
+}
+/* The quiet Back on an item page: top left, in the particles' space above the title, which
+   stays where it always was. Phones and tablets only: from lg up the sidebar is always there, so it hides. */
+.docs-back {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  height: 32px;
+}
+@media (min-width: 64rem) {
+  .docs-back {
+    display: none;
+  }
 }

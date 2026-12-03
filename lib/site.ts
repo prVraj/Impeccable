@@ -218,5 +218,7 @@ export const DOC_PAGES = [
 export function neighbours(slug?: string, page?: string) {
   const href = page ?? (slug ? `/docs/${slug}` : "/docs");
   const i = DOC_PAGES.findIndex((p) => p.href === href);
+  // A page outside the docs reading order (like /blogs) gets no Previous / Next cards.
+  if (i < 0) return { prev: undefined, next: undefined };
   return { prev: DOC_PAGES[i - 1], next: DOC_PAGES[i + 1] };
 }

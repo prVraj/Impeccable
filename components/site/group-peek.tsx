@@ -241,7 +241,6 @@ export function GroupPeek({ groups }: { groups: GroupPeekData[] }) {
             <div ref={inner} key={g.id} className="group-peek-in p-2">
               <div className="flex items-baseline gap-1.5 px-2.5 pt-1.5 pb-1">
                 <span className="text-label-14 font-medium text-[var(--fg)]">{g.label}</span>
-                <span className="text-label-12 text-[var(--muted)] tabular-nums">{g.count}</span>
               </div>
               <p className="px-2.5 pb-1.5 text-label-12 text-[var(--muted)]">Recently added</p>
               <ul>

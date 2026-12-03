@@ -10,7 +10,7 @@ const STILL_VERSION = 2;
 
 /**
  * One card on /components: a picture of the item, its name and its short line.
- * Calm and flat (after Untitled UI's grid, 2026-11-30): a bordered card holding a soft gray picture
+ * Calm and flat (2026-11-30): a bordered card holding a soft gray picture
  * well, then the name and one quiet gray line in small type. No shadow, no colour, no chips.
  *
  * Speed first: at rest a card is only a small still picture (public/previews/<slug>-light.webp

@@ -13,7 +13,7 @@ import { SITE } from "@/lib/seo";
  * Each card is a still picture until you hover it; see components/site/library-card.tsx.
  */
 
-const TITLE = "All components";
+const TITLE = "Impeccable components";
 const LEDE = "Everything in the library, newest first. Each one comes with a live preview, its code and two prompts for your AI tool.";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,8 +29,8 @@ const hasStill = (slug: string) =>
 /*
  * Plain CSS rather than new Tailwind classes, so a running pnpm dev picks it up straight away.
  * - Cards rise in once, a few at a time (only the first rows wait; the rest are below the fold).
- * - Calm and flat at rest (after Untitled UI): hairline borders, no shadow, small type, four a row on wide screens.
- * - Hover (mouse only): the whole card turns a soft gray (border stays as is, like Untitled UI), the arrow slides in, and the live preview comes
+ * - Calm and flat at rest: hairline borders, no shadow, small type, four a row on wide screens.
+ * - Hover (mouse only): the whole card turns a soft gray (border stays as is), the arrow slides in, and the live preview comes
  *   into focus (blur to sharp) over the still, which softens behind it. Phones get none of this.
  */
 const CSS = `
@@ -64,7 +64,10 @@ export default function ComponentsPage() {
       <style>{CSS}</style>
       <DocsLayout page="/components" wide sections={[]}>
         <div className="mt-4">
-          <h1 className="text-heading-32 text-balance sm:text-heading-40">{TITLE}</h1>
+
+          <h1 className="text-heading-32 text-balance sm:text-heading-40">
+            Impeccable <span className="text-[var(--muted)]">components</span>
+          </h1>
           <p className="mt-4 max-w-2xl text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{LEDE}</p>
         </div>
 

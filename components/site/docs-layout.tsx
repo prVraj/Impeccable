@@ -1,10 +1,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { Children } from "react";
+import { Children, Fragment } from "react";
 import Link from "next/link";
 import { COMPONENTS, FAMILIES, GITHUB, LIBRARY, TALK, GROUPS, familyMembers, isSideActive, neighbours, sideItems } from "@/lib/site";
 import { cx } from "@/lib/utils";
-import { ArrowUpRight01Icon } from "./hugeicons";
 import { Button } from "./button";
 import { Tooltip } from "./tooltip";
 import { GroupIcon } from "./group-icon";
@@ -20,6 +19,7 @@ import { NewChip } from "./new-chip";
 import { GroupPeek, type GroupPeekData } from "./group-peek";
 import { ItemPeek, type ItemPeekData } from "./item-peek";
 import { HeaderAscii } from "./header-ascii";
+import { BackButton } from "./back-button";
 
 /** Stills (public/previews/<slug>-light/-dark.webp) are checked once, when the site is built. */
 const hasStill = (slug: string) =>
@@ -62,6 +62,12 @@ export function DocsLayout({
   children: React.ReactNode;
 }) {
   const { prev, next } = neighbours(slug, page);
+  // Where Back goes for someone who didn't come from another page of the site: an item's family page
+  // (if it has one) or the full list. Lists and Introduction have no Back (blog posts have their own layout).
+  const family = slug ? COMPONENTS.find((c) => c.slug === slug)?.family : undefined;
+  // The sidebar group the open page belongs to (an item or a family page): only its heading is dark.
+  const currentGroup = slug ? [...COMPONENTS, ...FAMILIES].find((i) => i.slug === slug)?.group : undefined;
+  const back = slug ? (family ? `/docs/${family}` : "/components") : undefined;
   return (
     <div className="min-h-dvh lg:flex lg:bg-[var(--frame)]">
       {/* Phones and tablets: the top bar with the hamburger menu. */}
@@ -70,49 +76,36 @@ export function DocsLayout({
       {/* Desktop: the side panel sits on the frame, next to the page sheet. */}
       <aside aria-label="Sidebar" className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col lg:flex">
         {/* Each part is drawn back by "Redraw this page" on the Agent Draw docs.
-            The logo and the card stay put; only the list under the divider scrolls. */}
-        <div className="shrink-0 px-3 pt-4">
+            The logo stays put; only the list under the divider scrolls. */}
+        <div className="shrink-0 px-3 pt-4 pb-4">
           <Redraw>
             <Link href="/" className="flex items-center gap-2 px-2.5 py-1 text-heading-16">
               <Mark className="h-6 w-[21px] text-[var(--fg)]" />
               Impeccable
             </Link>
-
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="press group mt-4 mb-4 flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-2.5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_35%,var(--line))]"
-            >
-              <span className="btn-brand grid size-8 shrink-0 place-items-center rounded-lg">
-                <Mark className="h-4 w-[14px] text-white" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-label-14 font-medium">Animation-first UI</span>
-                <span className="block truncate text-label-12 text-[var(--muted)]">Open source · MIT</span>
-              </span>
-              <ArrowUpRight01Icon size={14} className="text-[var(--faint)] transition-colors group-hover:text-[var(--accent)]" />
-            </a>
           </Redraw>
         </div>
         <div className="mx-3 h-px shrink-0 bg-[var(--line)]" aria-hidden="true" />
         {/* Keeps its scroll place from page to page (see side-scroll.tsx). */}
         <SideScroll className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
           <Redraw>
-            <SideGroup title="Getting started">
+            <SideGroup title="Getting started" current={!slug && (!page || page === "/components" || page.startsWith("/blogs"))}>
               <SideLink href="/docs" active={!slug && !page}>
                 Introduction
               </SideLink>
               <SideLink href="/components" active={page === "/components"}>
                 All components
               </SideLink>
-              <SideLink href="/blogs">Blogs</SideLink>
+              <SideLink href="/blogs" active={!!page?.startsWith("/blogs")}>
+                Blogs
+              </SideLink>
             </SideGroup>
             {GROUPS.map((g) => {
               const items = sideItems(g.id);
-              const count = COMPONENTS.filter((c) => c.group === g.id).length;
               return (
-                <SideDropdown key={g.id} group={g.id} title={g.label} count={count} icon={<GroupIcon group={g.id} />} particles={g.id === "intentional"}>
+                <Fragment key={g.id}>
+                <SideDots />
+                <SideDropdown group={g.id} title={g.label} icon={<GroupIcon group={g.id} strokeWidth={2} />} current={g.id === currentGroup} particles={g.id === "intentional"}>
                   {items.length ? (
                     items.map((c) => (
                       <SideLink
@@ -129,6 +122,7 @@ export function DocsLayout({
                     <p className="px-2.5 py-1.5 text-label-14 text-[var(--muted)]">Coming soon</p>
                   )}
                 </SideDropdown>
+                </Fragment>
               );
             })}
           </Redraw>
@@ -149,17 +143,21 @@ export function DocsLayout({
             bottom of the title. The row below is "relative" so the page paints over it. */}
         <HeaderAscii />
         <div className="relative flex gap-12 px-4 sm:px-6 lg:px-10">
+          {/* An item page or a blog post: a quiet Back at the top left, in the particles' space, level with the tab. */}
+          {back && <BackButton href={back} />}
           {/* 1024 to 1279px: the title starts lower so a long one clears the hanging bulb. From 1280px the
               bulb sits right of the text, so the title moves up close to the top of the sheet. */}
           <main className={cx("docs-main min-w-0 flex-1 pt-12 pb-24 lg:pt-23", wide ? "max-w-6xl" : "max-w-3xl")}>
             {Children.map(children, (child) => (child ? <Redraw>{child}</Redraw> : child))}
 
-            <Redraw>
-              <nav className="mt-20 grid gap-3 sm:grid-cols-2" aria-label="More pages">
-                {prev ? <PagerCard dir="prev" href={prev.href} name={prev.name} /> : <span className="hidden sm:block" />}
-                {next && <PagerCard dir="next" href={next.href} name={next.name} />}
-              </nav>
-            </Redraw>
+            {(prev || next) && (
+              <Redraw>
+                <nav className="mt-20 grid gap-3 sm:grid-cols-2" aria-label="More pages">
+                  {prev ? <PagerCard dir="prev" href={prev.href} name={prev.name} /> : <span className="hidden sm:block" />}
+                  {next && <PagerCard dir="next" href={next.href} name={next.name} />}
+                </nav>
+              </Redraw>
+            )}
           </main>
 
           {/* Centred top to bottom in the visible sheet while the page scrolls, and its left line sits right
@@ -192,6 +190,7 @@ export function DocsLayout({
 function SheetTab() {
   return (
     <div className="pointer-events-none sticky top-[9px] z-30 hidden h-0 lg:block">
+
       {/* The frame band above the sheet and the sheet's rounded top edge,
           so scrolling text slides under them instead of over the frame. */}
       <div className="absolute inset-x-[-1px] -top-[9px] h-[9px] bg-[var(--frame)]" />
@@ -225,10 +224,11 @@ function SheetTab() {
               target="_blank"
               rel="noopener noreferrer"
               data-cta-sound
+              aria-label="Star Impeccable on GitHub"
               className="flex items-center gap-1.5 self-stretch px-4 transition-colors hover:text-[var(--fg)]"
             >
               <GitHub className="size-4" />
-              GitHub
+              star me
             </a>
           </Tooltip>
           <TabDivider />
@@ -253,10 +253,15 @@ function TabDivider() {
   return <span className="h-4 w-px shrink-0 bg-[var(--line)]" aria-hidden="true" />;
 }
 
-function SideGroup({ title, children }: { title: string; children: React.ReactNode }) {
+/** The dotted line between two sidebar groups: small round dots, quiet gray. */
+function SideDots() {
+  return <div className="side-dots" aria-hidden="true" />;
+}
+
+function SideGroup({ title, current, children }: { title: string; current?: boolean; children: React.ReactNode }) {
   return (
-    <div className="mb-6">
-      <p className="mb-1 px-2.5 py-1.5 text-label-14 font-semibold text-[var(--fg)]">{title}</p>
+    <div className="pb-1">
+      <p className={cx("mb-1 px-2.5 py-1.5 text-label-14 font-semibold", current ? "text-[var(--fg)]" : "text-[var(--muted)]")}>{title}</p>
       <div className="flex flex-col gap-0.5">{children}</div>
     </div>
   );
@@ -284,9 +289,10 @@ function SideLink({
       data-peek-item={peek}
       aria-current={active ? "page" : undefined}
       className={cx(
-        // Sidebar type (docs/TYPOGRAPHY.md): items are label-14 at semibold weight in gray; the page you are on
-        // turns dark on a very light gray pill. Calm and even, like a printed index.
-        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-label-14 font-semibold transition-colors",
+        // Sidebar type (docs/TYPOGRAPHY.md): items are label-14 at regular weight in gray, lighter than the
+        // semibold section headings, so an item never reads as a heading. The page you are on turns dark on a
+        // very light gray pill.
+        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-label-14 font-normal transition-colors",
         active ? "bg-[color-mix(in_srgb,var(--fg)_6%,transparent)] text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
       )}
     >

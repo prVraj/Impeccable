@@ -11,15 +11,16 @@ import { setGroupOpen, useGroupState } from "./group-state";
 export function SideDropdown({
   group,
   title,
-  count,
   icon,
+  current,
   particles,
   children,
 }: {
   group: string;
   title: string;
-  count: number;
   icon?: React.ReactNode;
+  /** The page open right now belongs to this group: its heading turns dark, every other heading stays gray. */
+  current?: boolean;
   /** A strip of faint pixel squares on the right 60% of the heading, fading out to the left (Intentional). */
   particles?: boolean;
   children: React.ReactNode;
@@ -33,20 +34,23 @@ export function SideDropdown({
     return () => cancelAnimationFrame(raf);
   }, []);
   return (
-    <div className="mb-4">
+    <div className="mb-1">
       <button
         type="button"
         onClick={() => setGroupOpen("side", group, !open)}
         data-peek-group={group}
         aria-expanded={open}
         aria-controls={id}
-        className="press relative flex w-full items-center justify-between overflow-hidden rounded-md px-2.5 py-1.5 text-label-14 font-semibold text-[var(--fg)] transition-colors hover:bg-[color-mix(in_srgb,var(--fg)_4%,transparent)]"
+        className={cx(
+          "press relative flex w-full items-center justify-between overflow-hidden rounded-md px-2.5 py-1.5 text-label-14 font-semibold transition-colors hover:bg-[color-mix(in_srgb,var(--fg)_4%,transparent)] hover:text-[var(--fg)]",
+          current ? "text-[var(--fg)]" : "text-[var(--muted)]",
+        )}
       >
         {particles && <Particles />}
+        {/* Gray until the page you are on is in this group; then the label and its icon turn dark together. */}
         <span className="relative flex items-center gap-1.5">
-          {icon && <span className="mr-0.5 flex text-[var(--muted)]">{icon}</span>}
+          {icon && <span className="mr-0.5 flex">{icon}</span>}
           {title}
-          <span className="text-label-11 font-normal text-[var(--muted)] tabular-nums">{count}</span>
         </span>
         <svg
           viewBox="0 0 16 16"

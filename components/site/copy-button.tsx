@@ -2,9 +2,22 @@
 
 import { useState } from "react";
 import { Check, Copy } from "./icons";
+import { notifyCopy } from "./copy-toast";
 
-/** Outlined "Copy" button: label first, then the icon, so it reads as the place to copy from. */
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+/**
+ * Outlined "Copy" button: label first, then the icon, so it reads as the place to copy from.
+ * Every copy also shows a Burning toast at the top center (see copy-toast.tsx): `toast` is its
+ * bold title and the gray line under it, saying what was copied.
+ */
+export function CopyButton({
+  text,
+  label = "Copy",
+  toast = { title: "Copied", line: "Copied to clipboard." },
+}: {
+  text: string;
+  label?: string;
+  toast?: { title: string; line: string };
+}) {
   const [done, setDone] = useState(false);
   return (
     <button
@@ -14,6 +27,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         try {
           await navigator.clipboard.writeText(text);
           setDone(true);
+          notifyCopy(toast.title, toast.line);
           setTimeout(() => setDone(false), 1400);
         } catch {}
       }}
