@@ -665,6 +665,19 @@
           "target": "components/ui/halo-story.tsx"
         }
       ]
+    },
+    {
+      "name": "dot-board-button",
+      "type": "registry:component",
+      "title": "Dot Board button",
+      "description": "A framed button that spells its label in bright dots on a board of dim ones, with a solid square on each corner. Use it for one main action.",
+      "files": [
+        {
+          "path": "items/dot-board-button/dot-board-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/dot-board-button.tsx"
+        }
+      ]
     }
   ]
 }

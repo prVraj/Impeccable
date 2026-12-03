@@ -32,7 +32,7 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
             </button>
           ))}
         </div>
-        <CopyButton text={tab.copy} />
+        <CopyButton text={tab.copy} toast={copyToast(tab.label)} />
       </div>
       {/* tabIndex: keyboard users can focus the box and scroll it with the arrow keys. */}
       <div tabIndex={0} className="overflow-auto p-4 text-code-13" style={{ maxHeight }}>
@@ -40,4 +40,11 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
       </div>
     </div>
   );
+}
+
+/** What the copy toast says for a tab: a prompt, a file of code, or anything else by its name. */
+function copyToast(label: string) {
+  if (/prompt$/i.test(label)) return { title: "Prompt copied", line: `${label} copied to clipboard. Paste it into your AI tool.` };
+  if (/[./]/.test(label)) return { title: "Code copied", line: `${label} copied to clipboard.` };
+  return { title: "Copied", line: `${label} copied to clipboard.` };
 }

@@ -8,6 +8,7 @@ import { InlineScript } from "@/components/site/inline-script";
 import { SiteSearch } from "@/components/site/search";
 import { ClickBurst } from "@/components/site/click-burst";
 import { CtaSound } from "@/components/site/cta-sound";
+import { CopyToaster } from "@/components/site/copy-toast";
 import { SITE } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteSearch />
         <ClickBurst />
         <CtaSound />
+        <CopyToaster />
         <Analytics />
       </body>
     </html>

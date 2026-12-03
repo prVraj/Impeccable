@@ -61,7 +61,7 @@ export function InstallCommand({ url }: { url: string }) {
             </button>
           ))}
         </div>
-        <CopyButton text={cmd} />
+        <CopyButton text={cmd} toast={{ title: "Command copied", line: `Install command for ${pm} copied to clipboard.` }} />
       </div>
       <div className="card overflow-x-auto rounded-xl px-5 py-4">
         <code className="font-mono text-code-13 whitespace-nowrap">{cmd}</code>
