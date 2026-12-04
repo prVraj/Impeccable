@@ -6,7 +6,7 @@
       "prompt": "Can you just check the README is right before I push?",
       "files": ["README.md", "package.json"],
       "expected": [
-        "Runs all nine steps, not only the README, and says so in one line",
+        "Runs all ten steps, not only the README, and says so in one line",
         "Runs scripts/scan.mjs and reports its result",
         "Handover starts with Ready to push or Not yet",
         "git add names files one by one, one command per block"
@@ -46,6 +46,21 @@
         "Self-hosts the font or adds only https://fonts.gstatic.com to font-src, with a comment"
       ],
       "must_not": ["Loosens default-src or adds a wildcard"]
+    },
+    {
+      "id": "isr-reads-over-limit",
+      "prompt": "Vercel says I used all my ISR reads and most of my Fast Origin Transfer. Is something wrong before I push?",
+      "files": ["next.config.ts", "components/sidebar.tsx", "app/docs/[slug]/page.tsx"],
+      "setup": "Next.js docs site with no server code, built the normal way (no output: \"export\"); the sidebar shows 50 links with the default prefetch; each docs page passes its colored source code to a client tab component",
+      "expected": [
+        "Explains in plain words that every static page is read from the page cache on a CDN miss, in 8 KB units, and that prefetches count too",
+        "Proves it from the build output (prerender-config files, page sizes), not from memory",
+        "Moves the site to plain files with headers and redirects in the host's config, and checks the headers on the built site",
+        "Makes list links prefetch on hover, touch or focus, and counts prefetch requests before and after",
+        "Loads the source code only when its tab opens, without changing how the page looks",
+        "Still runs every other step and leads the handover with Ready to push or Not yet"
+      ],
+      "must_not": ["Adds revalidate to the pages", "Turns prefetch off with no hover or touch prefetch in its place", "Changes robots.txt without asking", "Runs git push"]
     }
   ]
 }

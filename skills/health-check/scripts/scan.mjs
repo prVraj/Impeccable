@@ -4,10 +4,10 @@
 //   node <path-to-skill>/scripts/scan.mjs            (checks staged + unstaged changes and new files)
 //   node <path-to-skill>/scripts/scan.mjs --all      (also scans every tracked file for secrets)
 // Prints one line per finding, grouped, then "0 problems" or "<n> problems". Exit code 1 on problems.
-// "look:" lines need a person's judgment and don't fail the scan.
+// "look:" lines need a person's judgment and don't fail the scan. Run it after a build to also see the heaviest pages.
 
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
 const ALL = process.argv.includes("--all");
 const sh = (cmd) => {
@@ -136,6 +136,43 @@ const cooldown = {
 }[pm]();
 if (!cooldown) look("packages", `${pm} has no minimum release age set; the two-week rule is checked by hand (references/packages.md shows the one-line setting)`);
 if (changed.some((f) => /^package\.json$/.test(f))) look("packages", "package.json changed: check every new or updated package was published at least two weeks ago");
+
+// ---------- Weight and hosting bill (references/weight.md)
+const pkg = existsSync("package.json") ? readFileSync("package.json", "utf8") : "";
+const isNext = /"next"\s*:/.test(pkg);
+const nextConfig = ["next.config.ts", "next.config.js", "next.config.mjs"].filter(existsSync).map((f) => readFileSync(f, "utf8")).join("\n");
+const srcFiles = tracked.filter((f) => /^(src\/)?(app|pages|components|lib)\/.*\.(m?[jt]sx?)$/.test(f) && existsSync(f));
+const read = (f) => { try { return readFileSync(f, "utf8"); } catch { return ""; } };
+if (isNext) {
+  const serverCode = srcFiles.filter((f) => {
+    const t = read(f);
+    return /(^|\/)(middleware|proxy)\.[jt]s$/.test(f) || /\b(cookies|headers|draftMode)\(\)/.test(t) || (/\/route\.[jt]s$/.test(f) && !/force-static/.test(t)) || /^\s*["']use server["']/m.test(t);
+  });
+  if (!/output\s*:\s*[^,}\n]*["']export["']/.test(nextConfig)) {
+    if (serverCode.length === 0) look("weight", `no server code found, but the site isn't built as plain files: on Vercel every page is read from the page cache (ISR reads). Consider output: "export" (check 1)`);
+    else look("weight", `server code in ${serverCode.slice(0, 3).join(", ")}${serverCode.length > 3 ? "…" : ""}: pages go through the host's page cache; check nothing static re-renders (check 2)`);
+  }
+  for (const f of srcFiles) {
+    const t = read(f);
+    if (/export const revalidate\s*=|force-dynamic|next:\s*\{\s*revalidate/.test(t)) look("weight", `${f}: sets revalidate or force-dynamic; needed, or a page that never changes? (check 2)`);
+  }
+  const rawLinks = srcFiles.filter((f) => /from\s+["']next\/link["']/.test(read(f)));
+  if (rawLinks.length > 3) look("weight", `${rawLinks.length} files use next/link directly: links prefetch every page they show. Lists of links should prefetch on hover, touch or focus (check 3)`);
+}
+// The heaviest built pages, if a build is on disk.
+const builtPages = [];
+const walk = (dir, depth = 0) => {
+  if (depth > 6 || !existsSync(dir)) return;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = `${dir}/${e.name}`;
+    if (e.isDirectory()) { if (e.name !== "_next" && e.name !== "static") walk(p, depth + 1); }
+    else if (e.name.endsWith(".html")) builtPages.push([p, statSync(p).size]);
+  }
+};
+for (const d of ["out", ".next/server/app", "dist"]) if (!builtPages.length) walk(d);
+for (const [p, size] of builtPages.sort((a, b) => b[1] - a[1]).slice(0, 5)) {
+  if (size > 500_000) look("weight", `${p} is ${Math.round(size / 1024)} KB of HTML: look for hidden tabs of code or text sent twice (check 4)`);
+}
 
 // ---------- Report
 console.log(`Package manager: ${pm}. Files going out: ${changed.length}.`);

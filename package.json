@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/items.mjs && node scripts/build-js.mjs && next dev",
-    "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build",
-    "start": "next start",
+    "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs",
+    "start": "node scripts/serve.mjs",
     "registry:build": "node scripts/items.mjs && node scripts/build-js.mjs && shadcn build",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/items.mjs"

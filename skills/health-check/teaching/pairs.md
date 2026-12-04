@@ -47,7 +47,7 @@ Good:
 
 Why: hijacked releases are new. The cure must not be the next attack.
 
-## 5. The sweeping add (step 9)
+## 5. The sweeping add (step 10)
 
 Bad:
 ```bash
@@ -77,7 +77,7 @@ Good:
 
 Why: production builds fail in ways dev mode hides (missing env values, static export errors, CSP).
 
-## 7. The buried verdict (step 9)
+## 7. The buried verdict (step 10)
 
 Bad:
 > I went through the project carefully. First I looked at the package file... (four paragraphs) ...so I'd hold off until the key is rotated.
