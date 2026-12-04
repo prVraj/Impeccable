@@ -1,12 +1,12 @@
 # Example: a handover that is ready
 
-The bar for step 9. A Next.js portfolio, pnpm, headers set in `next.config.ts`. The work added a contact page and a new project card. Notes in the margin explain each choice; the handover itself is inside the box.
+The bar for step 10. A Next.js portfolio, pnpm, headers set in `next.config.ts`. The work added a contact page and a new project card. Notes in the margin explain each choice; the handover itself is inside the box.
 
 ---
 
 **Ready to push.**
 
-Checked: scan 0 problems. Secrets searches print nothing and `.gitignore` covers `.env*`, `*.pem` and `*.key`. `pnpm audit` has no high or critical. No package changed. The diff has no HTML from strings, and the one new-tab link has `rel="noopener noreferrer"`. All seven headers are on every page (checked in the console on `/` and `/contact`). Built with `pnpm build` (no warnings), served with `pnpm start`, and opened all 5 pages in light and dark at 1280px and 375px: console clean, menu and form work by keyboard.
+Checked: scan 0 problems. Secrets searches print nothing and `.gitignore` covers `.env*`, `*.pem` and `*.key`. `pnpm audit` has no high or critical. No package changed. The diff has no HTML from strings, and the one new-tab link has `rel="noopener noreferrer"`. All seven headers are on every page (checked in the console on `/` and `/contact`). Built with `pnpm build` (no warnings), served with `pnpm start`, and opened all 5 pages in light and dark at 1280px and 375px: console clean, menu and form work by keyboard. Served as plain files (no page-cache reads); 0 prefetch requests on `/projects` before a hover; heaviest page `/projects` at 140 KB.
 Fixed: the README said "Node 18 or newer", but `package.json` needs 20. Changed that one line.
 Left: `pnpm audit` lists one moderate advisory in `eslint`'s dependencies. It's a dev tool and never reaches visitors; no fix is out yet.
 Left out, ask: `notes/ideas.md` is new and isn't part of this work.
