@@ -1,0 +1,15 @@
+// Cloudflare settings, used only if the site is deployed there (Vercel ignores this file).
+// The site is plain files: `pnpm build` writes them to out/, and Cloudflare serves them
+// straight from its network. No server code runs, so requests are free and unlimited.
+// Headers and redirects come from out/_headers and out/_redirects (scripts/host-files.mjs).
+{
+  "name": "impeccable",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    // /docs/agent-draw serves docs/agent-draw.html; /docs/agent-draw.html and a trailing / redirect to it.
+    "html_handling": "auto-trailing-slash",
+    // Anything missing gets the site's own 404 page.
+    "not_found_handling": "404-page"
+  }
+}
