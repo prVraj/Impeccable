@@ -43,13 +43,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/ascii-tide-button/ascii-tide-button.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/ascii-tide-button/ascii-tide-button.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -74,8 +71,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<AsciiTideButtonDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "ascii-tide-button.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "ascii-tide-button.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "ascii-tide-button.tsx", src: "/code/ascii-tide-button.tsx.json" },
+          { id: "js", label: "ascii-tide-button.jsx", src: "/code/ascii-tide-button.jsx.json" },
         ]}
       />
 
@@ -89,8 +86,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

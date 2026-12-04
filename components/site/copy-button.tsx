@@ -14,7 +14,8 @@ export function CopyButton({
   label = "Copy",
   toast = { title: "Copied", line: "Copied to clipboard." },
 }: {
-  text: string;
+  /** What to copy, or a function that reads it at click time (for text that's only on the page). */
+  text: string | (() => string);
   label?: string;
   toast?: { title: string; line: string };
 }) {
@@ -24,8 +25,10 @@ export function CopyButton({
       type="button"
       aria-label={done ? "Copied" : label}
       onClick={async () => {
+        const value = typeof text === "function" ? text() : text;
+        if (!value) return; // nothing to copy yet (a file still loading)
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(value);
           setDone(true);
           notifyCopy(toast.title, toast.line);
           setTimeout(() => setDone(false), 1400);

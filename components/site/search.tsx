@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { useRouter } from "next/navigation";
 import { COMPONENTS, FAMILIES, GROUPS, newestFirst, type Group } from "@/lib/site";
 import { cx } from "@/lib/utils";

@@ -50,13 +50,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/isometric-wall/isometric-wall.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/isometric-wall/isometric-wall.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml, pageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml, pageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
     highlight(PAGE_USAGE, "tsx"),
   ]);
@@ -82,8 +79,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<IsometricWallDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "isometric-wall.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "isometric-wall.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "isometric-wall.tsx", src: "/code/isometric-wall.tsx.json" },
+          { id: "js", label: "isometric-wall.jsx", src: "/code/isometric-wall.jsx.json" },
         ]}
       />
 
@@ -96,8 +93,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

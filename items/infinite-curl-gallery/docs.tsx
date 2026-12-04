@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Code, DocSection, Lede, PageTitle, PropsTable } from "@/components/site/doc-parts";
 import { InfiniteCurlGalleryDemo } from "./demo";
@@ -44,13 +44,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/infinite-curl-gallery/infinite-curl-gallery.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/infinite-curl-gallery/infinite-curl-gallery.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -80,8 +77,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<InfiniteCurlGalleryDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "infinite-curl-gallery.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "infinite-curl-gallery.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "infinite-curl-gallery.tsx", src: "/code/infinite-curl-gallery.tsx.json" },
+          { id: "js", label: "infinite-curl-gallery.jsx", src: "/code/infinite-curl-gallery.jsx.json" },
         ]}
       />
 
@@ -95,8 +92,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

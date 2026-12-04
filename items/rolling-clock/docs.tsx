@@ -32,13 +32,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/rolling-clock/rolling-clock.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/rolling-clock/rolling-clock.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, typesHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [typesHtml, usageHtml] = await Promise.all([
     highlight(TYPES, "tsx"),
     highlight(USAGE, "tsx"),
   ]);
@@ -72,8 +69,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<RollingClockDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "rolling-clock.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "rolling-clock.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "rolling-clock.tsx", src: "/code/rolling-clock.tsx.json" },
+          { id: "js", label: "rolling-clock.jsx", src: "/code/rolling-clock.jsx.json" },
         ]}
       />
 
@@ -98,8 +95,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

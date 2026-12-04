@@ -60,11 +60,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/intent-sidebar/intent-sidebar.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/intent-sidebar/intent-sidebar.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([highlight(ts, "tsx"), highlight(js, "jsx"), highlight(USAGE, "tsx")]);
+  const [usageHtml] = await Promise.all([highlight(USAGE, "tsx")]);
 
   const SECTIONS = [
     { id: "preview", title: "Preview" },
@@ -92,8 +91,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<IntentSidebarDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "intent-sidebar.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "intent-sidebar.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "intent-sidebar.tsx", src: "/code/intent-sidebar.tsx.json" },
+          { id: "js", label: "intent-sidebar.jsx", src: "/code/intent-sidebar.jsx.json" },
         ]}
       />
 
@@ -108,8 +107,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

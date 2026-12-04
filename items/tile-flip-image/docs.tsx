@@ -36,13 +36,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/tile-flip-image/tile-flip-image.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/tile-flip-image/tile-flip-image.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, typesHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [typesHtml, usageHtml] = await Promise.all([
     highlight(TYPES, "tsx"),
     highlight(USAGE, "tsx"),
   ]);
@@ -76,8 +73,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<TileFlipImageDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "tile-flip-image.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "tile-flip-image.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "tile-flip-image.tsx", src: "/code/tile-flip-image.tsx.json" },
+          { id: "js", label: "tile-flip-image.jsx", src: "/code/tile-flip-image.jsx.json" },
         ]}
       />
 
@@ -102,8 +99,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

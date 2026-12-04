@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TV } from "@/generated/items/tv";
 import { Arrow } from "./icons";

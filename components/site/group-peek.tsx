@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { setGroupOpen, useGroupState } from "./group-state";
 
 /** One sidebar group's card: its name, how many items it has, and its 5 newest items. */

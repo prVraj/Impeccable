@@ -44,13 +44,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/glass-shatter-button/glass-shatter-button.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/glass-shatter-button/glass-shatter-button.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -75,8 +72,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<GlassShatterButtonDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "glass-shatter-button.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "glass-shatter-button.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "glass-shatter-button.tsx", src: "/code/glass-shatter-button.tsx.json" },
+          { id: "js", label: "glass-shatter-button.jsx", src: "/code/glass-shatter-button.jsx.json" },
         ]}
       />
 
@@ -90,8 +87,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

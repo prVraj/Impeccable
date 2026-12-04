@@ -42,7 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClickBurst />
         <CtaSound />
         <CopyToaster />
-        <Analytics />
+        {/* Vercel Web Analytics works only on Vercel (it sets VERCEL=1 while building). */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

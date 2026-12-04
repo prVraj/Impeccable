@@ -39,13 +39,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/peek-list/peek-list.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/peek-list/peek-list.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -75,8 +72,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<PeekListDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "peek-list.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "peek-list.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "peek-list.tsx", src: "/code/peek-list.tsx.json" },
+          { id: "js", label: "peek-list.jsx", src: "/code/peek-list.jsx.json" },
         ]}
       />
 
@@ -89,8 +86,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

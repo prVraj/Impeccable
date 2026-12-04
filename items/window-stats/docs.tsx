@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { DocSection, Lede, PageTitle, PropsTable } from "@/components/site/doc-parts";
 import { WindowStatsDemo } from "./demo";
@@ -49,11 +49,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/window-stats/window-stats.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/window-stats/window-stats.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([highlight(ts, "tsx"), highlight(js, "jsx"), highlight(USAGE, "tsx")]);
+  const [usageHtml] = await Promise.all([highlight(USAGE, "tsx")]);
 
   const SECTIONS = [
     { id: "preview", title: "Preview" },
@@ -86,8 +85,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           </>
         }
         files={[
-          { id: "ts", label: "window-stats.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "window-stats.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "window-stats.tsx", src: "/code/window-stats.tsx.json" },
+          { id: "js", label: "window-stats.jsx", src: "/code/window-stats.jsx.json" },
         ]}
       />
 
@@ -100,8 +99,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

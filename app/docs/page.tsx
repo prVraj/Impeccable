@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import type { Metadata } from "next";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { DocSection, Lede } from "@/components/site/doc-parts";

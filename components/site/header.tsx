@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { cx } from "@/lib/utils";
 import { Mark } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
