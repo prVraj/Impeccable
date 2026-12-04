@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { PageTitle } from "@/components/site/doc-parts";
 import { THUMBS } from "@/generated/items/thumbs";

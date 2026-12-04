@@ -3,6 +3,9 @@ import { COMPONENTS, FAMILIES, type ItemInfo } from "@/lib/site";
 import { absolute, isoDay } from "@/lib/seo";
 import { BLOGS } from "@/lib/blogs";
 
+// Built once at build time, like every page (the site is exported as plain files).
+export const dynamic = "force-static";
+
 /** The day a page last changed: its `updated` date, else the day it was added. A family page also changes with its members. */
 const changed = (i: ItemInfo): string =>
   [i, ...COMPONENTS.filter((c) => c.family === i.slug)].map((x) => isoDay(x.updated ?? x.added)).sort().at(-1)!;

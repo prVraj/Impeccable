@@ -87,16 +87,10 @@ export default async function Docs({ info }: { info: ItemInfo }) {
     join(root, "items/black-hole-refresh/black-hole-refresh.tsx"),
     "utf8",
   );
-  const js = await readFile(
-    join(root, "generated/js/black-hole-refresh/black-hole-refresh.jsx"),
-    "utf8",
-  );
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, layoutHtml, buttonHtml, softHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [layoutHtml, buttonHtml, softHtml] = await Promise.all([
     highlight(USAGE_LAYOUT, "tsx"),
     highlight(USAGE_BUTTON, "tsx"),
     highlight(USAGE_SOFT, "tsx"),
@@ -135,14 +129,12 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           {
             id: "ts",
             label: "black-hole-refresh.tsx",
-            copy: ts,
-            body: <Html html={tsHtml} />,
+            src: "/code/black-hole-refresh.tsx.json",
           },
           {
             id: "js",
             label: "black-hole-refresh.jsx",
-            copy: js,
-            body: <Html html={jsHtml} />,
+            src: "/code/black-hole-refresh.jsx.json",
           },
         ]}
       />
@@ -162,13 +154,11 @@ export default async function Docs({ info }: { info: ItemInfo }) {
             {
               id: "install",
               label: "Install prompt",
-              copy: installPrompt,
               body: <PromptBody text={installPrompt} />,
             },
             {
               id: "blend",
               label: "Blend prompt",
-              copy: blendPrompt,
               body: <PromptBody text={blendPrompt} />,
             },
           ]}

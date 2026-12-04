@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { usePathname } from "next/navigation";
 import { GROUPS, isSideActive, sideItems, type Group } from "@/lib/site";
 import { cx } from "@/lib/utils";

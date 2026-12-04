@@ -21,11 +21,12 @@ const STEPS: [string, string][] = [
   ["Security headers", "It checks the headers that keep other sites out of yours, and offers a starter set if you have none."],
   ["The README", "It checks that every claim, command and link in your README is still true, and changes nothing that is."],
   ["Build and look", "It builds the site, then opens every page in light and dark, on desktop and phone, with the console open."],
+  ["Weight and hosting bill", "It checks how your pages are served, that links fetch other pages only when someone hovers or taps, and that no page carries code or text it doesn't show, so a free hosting plan doesn't run out."],
   ["Hand over", "It tells you Ready to push or Not yet, what it fixed, and gives you the commands. It never pushes for you."],
 ];
 
 const TREE = `health-check/
-  SKILL.md            the nine steps, read before every push
+  SKILL.md            the ten steps, read before every push
   references/         one file per step, plus where each rule comes from
     headers.md        starter security headers for Next.js, Vercel, Netlify and Cloudflare
   examples/           a handover that is ready, and one that blocks the push
@@ -104,7 +105,7 @@ export default async function Docs({ info }: { info: ItemInfo }) {
 
         <DocSection id="what-it-checks" title="What it checks">
           <Lede>
-            Nine steps, every time, even when you only asked about one. It fixes what a small edit can fix and tells you the rest.
+            Ten steps, every time, even when you only asked about one. It fixes what a small edit can fix and tells you the rest.
             Made for websites and front ends. If your project has its own server, logins or a database, it says that part needs its own review.
           </Lede>
           <ol className="card divide-y divide-[var(--line)] overflow-hidden rounded-xl">

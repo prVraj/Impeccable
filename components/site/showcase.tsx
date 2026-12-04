@@ -17,7 +17,7 @@ import { scrollToElement } from "@/lib/scroll";
 import { Cancel01Icon, CommandLineIcon, PictureInPictureOnIcon } from "./hugeicons";
 import { Button } from "./button";
 import { InstallCommand } from "./install-command";
-import { Tabs, type Tab } from "./tabs";
+import { preloadCode, Tabs, type Tab } from "./tabs";
 import { TypePicker } from "./type-picker";
 import { useViewport, ViewportStage, ViewportToolbar } from "./viewport";
 
@@ -57,6 +57,10 @@ export function Showcase({
   filePath: string;
 }) {
   const [view, setView] = useState<View>("preview");
+  const warmCode = () => {
+    const first = files[0];
+    if (first && "src" in first) preloadCode(first.src);
+  };
   const previewRef = useRef<HTMLDivElement>(null);
   // The code box takes the preview's height, so the page below doesn't jump.
   const [height, setHeight] = useState(448);
@@ -199,6 +203,9 @@ export function Showcase({
                 aria-selected={view === id}
                 aria-controls={`showcase-${id}`}
                 onClick={() => setView(id)}
+                // The code files load only when Code is opened; hovering it starts that early.
+                onPointerEnter={id === "code" ? warmCode : undefined}
+                onFocus={id === "code" ? warmCode : undefined}
                 className={cx(
                   "press relative z-10 inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-3.5 text-label-13 font-medium transition-colors duration-200",
                   view === id ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
@@ -246,6 +253,7 @@ export function Showcase({
           Run it in a project set up with shadcn. No other packages needed. Or open{" "}
           <button
             type="button"
+            onPointerEnter={warmCode}
             onClick={() => {
               setView("code");
               const el = document.getElementById("preview");

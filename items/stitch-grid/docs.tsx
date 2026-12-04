@@ -43,13 +43,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/stitch-grid/stitch-grid.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/stitch-grid/stitch-grid.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, typesHtml, usageHtml, pageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [typesHtml, usageHtml, pageHtml] = await Promise.all([
     highlight(TYPES_CODE, "tsx"),
     highlight(USAGE, "tsx"),
     highlight(PAGE_USAGE, "tsx"),
@@ -79,8 +76,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<StitchGridDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "stitch-grid.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "stitch-grid.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "stitch-grid.tsx", src: "/code/stitch-grid.tsx.json" },
+          { id: "js", label: "stitch-grid.jsx", src: "/code/stitch-grid.jsx.json" },
         ]}
       />
 
@@ -106,8 +103,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

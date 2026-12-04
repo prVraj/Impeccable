@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import NextLink from "next/link";
+import NextLink from "@/components/site/link";
 import { useRouter } from "next/navigation";
 import { cx } from "@/lib/utils";
 import { ArrowLeft01Icon, Link01Icon, Tick02Icon } from "./hugeicons";
