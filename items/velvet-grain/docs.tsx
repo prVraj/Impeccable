@@ -43,13 +43,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/velvet-grain/velvet-grain.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/velvet-grain/velvet-grain.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml, pageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml, pageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
     highlight(PAGE_USAGE, "tsx"),
   ]);
@@ -75,8 +72,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<VelvetGrainDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "velvet-grain.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "velvet-grain.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "velvet-grain.tsx", src: "/code/velvet-grain.tsx.json" },
+          { id: "js", label: "velvet-grain.jsx", src: "/code/velvet-grain.jsx.json" },
         ]}
       />
 
@@ -89,8 +86,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

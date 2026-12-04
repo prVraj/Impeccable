@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Code, DocSection, Lede, PageTitle, PropsTable } from "@/components/site/doc-parts";
 import { TaskProgressDemo } from "./demo";
@@ -41,13 +41,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/task-progress/task-progress.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/task-progress/task-progress.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -77,8 +74,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<TaskProgressDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "task-progress.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "task-progress.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "task-progress.tsx", src: "/code/task-progress.tsx.json" },
+          { id: "js", label: "task-progress.jsx", src: "/code/task-progress.jsx.json" },
         ]}
       />
 
@@ -92,8 +89,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

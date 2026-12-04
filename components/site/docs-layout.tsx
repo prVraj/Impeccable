@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Children, Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { COMPONENTS, FAMILIES, GITHUB, LIBRARY, TALK, GROUPS, familyMembers, isSideActive, neighbours, sideItems } from "@/lib/site";
 import { cx } from "@/lib/utils";
 import { Button } from "./button";

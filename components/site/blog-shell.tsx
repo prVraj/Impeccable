@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import type { ReactNode } from "react";
 import { GITHUB, TALK } from "@/lib/site";
 import { Button } from "./button";

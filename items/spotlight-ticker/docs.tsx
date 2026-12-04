@@ -44,13 +44,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/spotlight-ticker/spotlight-ticker.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/spotlight-ticker/spotlight-ticker.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -80,8 +77,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<SpotlightTickerDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "spotlight-ticker.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "spotlight-ticker.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "spotlight-ticker.tsx", src: "/code/spotlight-ticker.tsx.json" },
+          { id: "js", label: "spotlight-ticker.jsx", src: "/code/spotlight-ticker.jsx.json" },
         ]}
       />
 
@@ -94,8 +91,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

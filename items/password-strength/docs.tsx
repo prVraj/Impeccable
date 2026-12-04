@@ -41,13 +41,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/password-strength/password-strength.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/password-strength/password-strength.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -74,8 +71,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           </>
         }
         files={[
-          { id: "ts", label: "password-strength.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "password-strength.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "password-strength.tsx", src: "/code/password-strength.tsx.json" },
+          { id: "js", label: "password-strength.jsx", src: "/code/password-strength.jsx.json" },
         ]}
       />
       <p className="mt-3 text-copy-14 text-pretty text-[var(--muted)]">
@@ -92,8 +89,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

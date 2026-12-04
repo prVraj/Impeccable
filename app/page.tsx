@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { Button } from "@/components/site/button";
 import { BrowseButton } from "@/components/site/browse-button";
 import { Header } from "@/components/site/header";

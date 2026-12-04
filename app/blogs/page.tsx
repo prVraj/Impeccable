@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { BlogListJsonLd } from "@/components/site/json-ld";
 import { BLOGS, blogDate, type BlogInfo } from "@/lib/blogs";

@@ -49,13 +49,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/agent-draw/agent-draw.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/agent-draw/agent-draw.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml, sectionsHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml, sectionsHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
     highlight(USAGE_SECTIONS, "tsx"),
   ]);
@@ -84,8 +81,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
             </>
           }
           files={[
-            { id: "ts", label: "agent-draw.tsx", copy: ts, body: <Html html={tsHtml} /> },
-            { id: "js", label: "agent-draw.jsx", copy: js, body: <Html html={jsHtml} /> },
+            { id: "ts", label: "agent-draw.tsx", src: "/code/agent-draw.tsx.json" },
+            { id: "js", label: "agent-draw.jsx", src: "/code/agent-draw.jsx.json" },
           ]}
         />
 
@@ -98,8 +95,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           </Lede>
           <Tabs
             tabs={[
-              { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-              { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+              { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+              { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
             ]}
           />
         </DocSection>

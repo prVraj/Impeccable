@@ -45,13 +45,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/spindle-gallery/spindle-gallery.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/spindle-gallery/spindle-gallery.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
   ]);
 
@@ -81,8 +78,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<SpindleGalleryDemo />}
         hint={hint}
         files={[
-          { id: "ts", label: "spindle-gallery.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "spindle-gallery.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "spindle-gallery.tsx", src: "/code/spindle-gallery.tsx.json" },
+          { id: "js", label: "spindle-gallery.jsx", src: "/code/spindle-gallery.jsx.json" },
         ]}
       />
 
@@ -96,8 +93,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>

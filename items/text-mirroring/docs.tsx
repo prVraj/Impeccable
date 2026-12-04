@@ -38,13 +38,10 @@ const PROPS: [string, string, string][] = [
 export default async function Docs({ info }: { info: ItemInfo }) {
   const root = process.cwd();
   const ts = await readFile(join(root, "items/text-mirroring/text-mirroring.tsx"), "utf8");
-  const js = await readFile(join(root, "generated/js/text-mirroring/text-mirroring.jsx"), "utf8");
   const installPrompt = buildInstallPrompt(ts);
   const blendPrompt = buildBlendPrompt(ts);
 
-  const [tsHtml, jsHtml, usageHtml, sizesHtml] = await Promise.all([
-    highlight(ts, "tsx"),
-    highlight(js, "jsx"),
+  const [usageHtml, sizesHtml] = await Promise.all([
     highlight(USAGE, "tsx"),
     highlight(SIZES, "tsx"),
   ]);
@@ -74,8 +71,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
           </>
         }
         files={[
-          { id: "ts", label: "text-mirroring.tsx", copy: ts, body: <Html html={tsHtml} /> },
-          { id: "js", label: "text-mirroring.jsx", copy: js, body: <Html html={jsHtml} /> },
+          { id: "ts", label: "text-mirroring.tsx", src: "/code/text-mirroring.tsx.json" },
+          { id: "js", label: "text-mirroring.jsx", src: "/code/text-mirroring.jsx.json" },
         ]}
       />
 
@@ -96,8 +93,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            { id: "install", label: "Install prompt", copy: installPrompt, body: <PromptBody text={installPrompt} /> },
-            { id: "blend", label: "Blend prompt", copy: blendPrompt, body: <PromptBody text={blendPrompt} /> },
+            { id: "install", label: "Install prompt", body: <PromptBody text={installPrompt} /> },
+            { id: "blend", label: "Blend prompt", body: <PromptBody text={blendPrompt} /> },
           ]}
         />
       </DocSection>
