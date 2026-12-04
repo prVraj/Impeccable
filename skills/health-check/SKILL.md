@@ -1,14 +1,14 @@
 ---
 name: health-check
-description: Checks a web project before it goes to GitHub or goes live, then hands over the push commands. Covers secrets, packages with known holes or brand-new releases, risky code, security headers, a README that still tells the truth, a clean build, and every page in light and dark on desktop and phone. Use when someone says push, commit, ship, deploy, go live, health check or "is this ready".
+description: Checks a web project before it goes to GitHub or goes live, then hands over the push commands. Covers secrets, packages with known holes or brand-new releases, risky code, security headers, a README that still tells the truth, a clean build, every page in light and dark on desktop and phone, and page weight and prefetching that run up the hosting bill. Use when someone says push, commit, ship, deploy, go live, health check or "is this ready".
 license: MIT
 metadata:
-  version: '2.0.0'
+  version: '2.1.0'
 ---
 
 # Health check
 
-Run this before anything leaves the machine. On a front-end project the real risks are small and specific: a secret file slipping into git, a package with a known hole or a hijacked new release, a page that runs untrusted HTML, an outside resource the security headers block, a page that breaks in dark mode or on a phone, and a README that says something no longer true.
+Run this before anything leaves the machine. On a front-end project the real risks are small and specific: a secret file slipping into git, a package with a known hole or a hijacked new release, a page that runs untrusted HTML, an outside resource the security headers block, a page that breaks in dark mode or on a phone, a README that says something no longer true, and pages so heavy or so eager to prefetch that the host's free plan runs out.
 
 ## The one idea
 
@@ -41,7 +41,7 @@ Why: a step skipped "because they only asked about the README" ships the others 
 
 ## Workflow
 
-1. **Learn the project, then run the scan.** Read `package.json` (scripts), the lockfile (it names the package manager: `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `bun.lock`), the README and the framework config. Then, from the project root, run `node <this skill's folder>/scripts/scan.mjs`: it lists the files going out and flags leftovers, secrets, risky code, missing headers and new outside addresses. Done when you can name the package manager, the build and start commands, where security headers are set (if anywhere) and every page of the site, and you have read every line the scan printed. Use that package manager in every command below. The scan is a first pass; steps 2 to 8 still run in full.
+1. **Learn the project, then run the scan.** Read `package.json` (scripts), the lockfile (it names the package manager: `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `bun.lock`), the README and the framework config. Then, from the project root, run `node <this skill's folder>/scripts/scan.mjs`: it lists the files going out and flags leftovers, secrets, risky code, missing headers and new outside addresses. Done when you can name the package manager, the build and start commands, where security headers are set (if anywhere) and every page of the site, and you have read every line the scan printed. Use that package manager in every command below. The scan is a first pass; steps 2 to 9 still run in full.
 2. **See what is going out** (`references/going-out.md`). Done when you can name every file going out and which work it belongs to.
 3. **Secrets** (`references/secrets.md`). Done when the tracked-files and staged-diff searches print nothing and `.gitignore` covers `.env*`, `*.pem` and `*.key`.
 4. **Packages** (`references/packages.md`). Done when no critical or high advisory remains in a shipped package and every new or updated package is at least two weeks old.
@@ -49,7 +49,8 @@ Why: a step skipped "because they only asked about the README" ships the others 
 6. **Security headers** (`references/headers.md`). Done when every page sends the seven headers, or the person has said no to adding them.
 7. **README still tells the truth** (`references/readme.md`). Done when every claim is checked. Usually that means no change at all.
 8. **Build and look** (`references/build-and-look.md`). Done when the build passes and you have opened every page in both themes at 1280px and 375px on the built site.
-9. **Hand over** with `references/verify.md`: answer its audit, then write the report in the shape of `examples/report.md`.
+9. **Weight and hosting bill** (`references/weight.md`). Done when you know how pages are served (plain files or the host's page cache, and why), the busiest page makes no prefetch requests before a hover, and the heaviest built page is named with its size.
+10. **Hand over** with `references/verify.md`: answer its audit, then write the report in the shape of `examples/report.md`.
 
 ## Faults that come back
 
@@ -60,6 +61,7 @@ Why: a step skipped "because they only asked about the README" ships the others 
 - **`X-XSS-Protection` added** because an old guide said so (`references/headers.md`).
 - **A README that grew a feature list** (`references/readme.md`).
 - **"Looks fine" from the dev server** (`references/build-and-look.md`).
+- **A sidebar or card grid that prefetches every page it shows**, and a static site served through the host's page cache instead of as plain files (`references/weight.md`).
 
 ## Examples
 
@@ -81,6 +83,7 @@ Faults and their fixes, side by side: `teaching/pairs.md`.
 | `references/headers.md` | Step 6: the seven headers, the starter set for Next.js, Vercel, Netlify and Cloudflare Pages |
 | `references/readme.md` | Step 7: which README claims to check |
 | `references/build-and-look.md` | Step 8: building, serving the built site, what to look at |
-| `references/verify.md` | Step 9: the audit, "you see, you do", the handover template |
+| `references/weight.md` | Step 9: how pages are served, prefetching, page weight, what the host's usage meters count |
+| `references/verify.md` | Step 10: the audit, "you see, you do", the handover template |
 | `references/sources.md` | When a rule is questioned: OWASP, the package managers, the attacks |
 | `scripts/scan.mjs` | Step 1 (run it) |

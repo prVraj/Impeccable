@@ -12,7 +12,7 @@ When someone says push, commit, ship, deploy, go live, health check or "is this 
 
 ```
 health-check/
-  SKILL.md                   the one idea, the bar, nine steps, faults that come back
+  SKILL.md                   the one idea, the bar, ten steps, faults that come back
   references/
     going-out.md             step 2: what belongs in the push, leftovers, shared folders
     secrets.md               step 3: the searches, where keys hide, what to do when one was committed
@@ -21,7 +21,8 @@ health-check/
     headers.md               step 6: the seven headers, starter set for Next.js, Vercel, Netlify, Cloudflare
     readme.md                step 7: which README claims to check
     build-and-look.md        step 8: build, serve the built site, what to look at
-    verify.md                step 9: the audit, "you see, you do", the handover template
+    weight.md                step 9: how pages are served, prefetching, page weight, the host's usage meters
+    verify.md                step 10: the audit, "you see, you do", the handover template
     sources.md               OWASP, package manager docs, the attacks behind the rules
   examples/
     report.md                the bar for a handover that is ready
@@ -50,5 +51,6 @@ Add `--all` to search every tracked file for secrets, not only the changes. It n
 
 ## Changelog
 
+- 2.1.0 (2026-12-04): new step 9, weight and hosting bill (`references/weight.md`): serve a static site as plain files instead of through the host's page cache, links that prefetch only on hover, touch or focus, and pages that carry only what they show. What the host's usage meters count, in plain words. The scan flags page-cache settings, framework links and heavy built pages.
 - 2.0.0 (2026-11-19): restructured into references, examples, teaching pairs and a scan script. Kept every step and rule of 1.0. New in this version: `scripts/scan.mjs`; the two-week rule now explains the 2025 attacks and gives the setting for pnpm, npm, Yarn and Bun; install-script approval; more secret patterns; reduced motion in the look step; a "Not yet" example; the "you see, you do" table.
 - 1.0.0 (2026-11-17): first version.

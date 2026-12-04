@@ -1,6 +1,6 @@
 # Verify and hand over
 
-Read this at step 9. Answer every line from a command's output or a page you opened in this session, never from memory.
+Read this at step 10. Answer every line from a command's output or a page you opened in this session, never from memory.
 
 ## Gate
 
@@ -37,6 +37,11 @@ Answer yes or no. The first "no" in this list is the blocker you name in the han
 - [ ] The build passed with no new warnings.
 - [ ] Every page was opened on the built site, in light and dark, at 1280px and 375px, with a clean console.
 
+**Weight and hosting bill**
+- [ ] A site with no server code is served as plain files (no page-cache reads), or the reason it isn't is named.
+- [ ] The page with the most links makes no prefetch requests before a hover or touch.
+- [ ] The heaviest built page is named with its size, and nothing in it is a second copy or a hidden tab's worth of code.
+
 **README**
 - [ ] Every claim was checked against the code; anything untrue was fixed.
 
@@ -47,11 +52,12 @@ Answer yes or no. The first "no" in this list is the blocker you name in the han
 | `[secrets] .env.local is tracked by git` | Not yet. Tell the person to rotate the keys inside first, then `git rm --cached .env.local` and add the line to `.gitignore` |
 | `audit` high in a dev tool only | Update if a fix exists; otherwise note it under "Left" with "dev tool, never reaches visitors" |
 | The only patched version is five days old | Tell the person: wait until it is two weeks old, or take that one version knowingly. Their choice |
+| The host's usage page shows ISR reads or origin transfer near the limit on a static site | Serve plain files (`references/weight.md`, check 1), make links fetch on intent (check 3), then cut the heaviest page (check 4). Give before and after numbers |
 | `Refused to load the font ... because it violates the Content Security Policy` | Serve the font from the project, or add that one host to `font-src` with a comment. Never loosen `default-src` |
 | A page fine on the dev server, broken on the built site | That is the real bug. Fix it and look again on the built site |
 | `look: [going out] hero.png: a picture or video` | Open it. A screenshot stays out; an image the site uses moves to the public folder |
 | A changed file you can't place | Leave it out and list it under "Left out, ask" |
-| The person asked only about the README | Run all nine steps anyway; say so in one line |
+| The person asked only about the README | Run all ten steps anyway; say so in one line |
 
 ## Handover template
 

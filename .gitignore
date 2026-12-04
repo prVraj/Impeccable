@@ -18,3 +18,9 @@ CLAUDE.md
 
 # Docs page files are written by scripts/items.mjs from items/<name>/docs.tsx.
 /app/docs/*/
+
+# Local Vercel build output (npx vercel build).
+.vercel
+
+# Local Cloudflare dev files (npx wrangler dev).
+.wrangler
