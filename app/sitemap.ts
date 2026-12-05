@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPONENTS, FAMILIES, type ItemInfo } from "@/lib/site";
 import { absolute, isoDay } from "@/lib/seo";
 import { BLOGS } from "@/lib/blogs";
+import { TEMPLATES } from "@/lib/templates";
 
 // Built once at build time, like every page (the site is exported as plain files).
 export const dynamic = "force-static";
@@ -24,5 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The blogs: /blogs changes when the newest post does.
     ...(BLOGS.length ? [{ url: absolute("/blogs"), lastModified: BLOGS.map((b) => b.updated ?? b.published).sort().at(-1) }] : []),
     ...BLOGS.map((b) => ({ url: absolute(`/blogs/${b.slug}`), lastModified: b.updated ?? b.published })),
+    // The templates and each template's own page (never their live previews, which are made-up brands).
+    ...(TEMPLATES.length ? [{ url: absolute("/templates"), lastModified: TEMPLATES.map((t) => t.added).sort().at(-1) }] : []),
+    ...TEMPLATES.map((t) => ({ url: absolute(`/templates/${t.slug}`), lastModified: t.added })),
   ];
 }
