@@ -51,12 +51,15 @@ export type DocSection = { id: string; title: string };
 export function DocsLayout({
   slug,
   page,
+  backTo,
   wide,
   sections,
   children,
 }: {
   slug?: string;
   page?: string;
+  /** A page that is not an item but still sits under a list (a template page): where its Back goes. */
+  backTo?: string;
   wide?: boolean;
   sections: DocSection[];
   children: React.ReactNode;
@@ -67,7 +70,7 @@ export function DocsLayout({
   const family = slug ? COMPONENTS.find((c) => c.slug === slug)?.family : undefined;
   // The sidebar group the open page belongs to (an item or a family page): only its heading is dark.
   const currentGroup = slug ? [...COMPONENTS, ...FAMILIES].find((i) => i.slug === slug)?.group : undefined;
-  const back = slug ? (family ? `/docs/${family}` : "/components") : undefined;
+  const back = slug ? (family ? `/docs/${family}` : "/components") : backTo;
   return (
     <div className="min-h-dvh lg:flex lg:bg-[var(--frame)]">
       {/* Phones and tablets: the top bar with the hamburger menu. */}
@@ -89,7 +92,7 @@ export function DocsLayout({
         {/* Keeps its scroll place from page to page (see side-scroll.tsx). */}
         <SideScroll className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
           <Redraw>
-            <SideGroup title="Getting started" current={!slug && (!page || page === "/components" || page.startsWith("/blogs"))}>
+            <SideGroup title="Getting started" current={!slug && (!page || page === "/components" || page.startsWith("/blogs") || page.startsWith("/templates"))}>
               <SideLink href="/docs" active={!slug && !page}>
                 Introduction
               </SideLink>
@@ -98,6 +101,9 @@ export function DocsLayout({
               </SideLink>
               <SideLink href="/blogs" active={!!page?.startsWith("/blogs")}>
                 Blogs
+              </SideLink>
+              <SideLink href="/templates" active={!!page?.startsWith("/templates")}>
+                Templates
               </SideLink>
             </SideGroup>
             {GROUPS.map((g) => {

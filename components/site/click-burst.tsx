@@ -43,7 +43,10 @@ export function ClickBurst() {
       // brand-300 matches the reference on dark; on light it gets a touch of brand-400 so it
       // doesn't wash out on the pale background.
       const dark = document.documentElement.classList.contains("dark");
-      const color = dark ? "var(--brand-300)" : "color-mix(in oklab, var(--brand-300) 75%, var(--brand-400))";
+      // A page can set its own burst color with --click-burst (the Ember template uses ember).
+      const target = e.target instanceof Element ? e.target : null;
+      const own = target ? getComputedStyle(target).getPropertyValue("--click-burst").trim() : "";
+      const color = own || (dark ? "var(--brand-300)" : "color-mix(in oklab, var(--brand-300) 75%, var(--brand-400))");
 
       const burst = document.createElement("div");
       burst.style.cssText = `position:absolute;left:${e.clientX}px;top:${e.clientY}px;width:0;height:0`;

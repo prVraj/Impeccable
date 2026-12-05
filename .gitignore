@@ -14,7 +14,9 @@ next-env.d.ts
 
 # Private: our own working skills and agent notes. Never pushed (2026-11-12).
 .agents/
+.claude/
 CLAUDE.md
+CLAUDE.local.md
 
 # Docs page files are written by scripts/items.mjs from items/<name>/docs.tsx.
 /app/docs/*/
