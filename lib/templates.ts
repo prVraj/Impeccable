@@ -1,0 +1,58 @@
+/**
+ * The templates (2026-12-05). A template is a whole page built from Impeccable UI pieces, free to use.
+ * /templates lists them; each one has its own page at /templates/<slug> (made from this entry) with
+ * real screenshots (WebP, in public/templates/<slug>/), what's inside and the pieces it uses. Its live
+ * preview is a separate page that always opens in a new tab.
+ */
+export type TemplateInfo = {
+  slug: string;
+  name: string;
+  /** One line under the name: what kind of page it is. */
+  tagline: string;
+  /** What it is, in two short lines at most. */
+  description: string;
+  kind: string;
+  /** The day it was published (YYYY-MM-DD), for the sitemap. */
+  added: string;
+  stack: string[];
+  /** The live preview's address (opens in a new tab); empty means "coming soon". */
+  preview?: string;
+  /** Impeccable pieces the template is built from (item slugs). Names come from the library. */
+  pieces: string[];
+  /** What's inside, one short line each. */
+  features: { title: string; text: string }[];
+  /** First = the wide cover; then pairs; the last one wide again. */
+  shots: { src: string; alt: string }[];
+};
+
+export const TEMPLATES: TemplateInfo[] = [
+  {
+    slug: "ember",
+    name: "Ember",
+    tagline: "A dark landing page for an AI product",
+    description: "One long, calm page for a generative AI product: a living globe, headings that write themselves in and a live agent terminal.",
+    kind: "Landing page",
+    added: "2026-12-05",
+    stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    preview: "/templates/ember/preview",
+    pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "chip-trace-button", "settle-counter"],
+    features: [
+      { title: "A globe made of light", text: "Ember points rise from the bottom of the hero and turn toward the pointer." },
+      { title: "Words that arrive calmly", text: "Headings write in letter by letter; buttons wake up dot by dot." },
+      { title: "A live agent terminal", text: "An agent installs a real button from one prompt, right on the page." },
+      { title: "Scenes that play on hover", text: "Small isometric drawings act out each benefit, then glide back." },
+      { title: "Made for phones too", text: "No hover on phones: every part works with tap, and the menu opens full screen." },
+      { title: "Respects reduced motion", text: "With reduced motion on, everything is simply there, still and readable." },
+      { title: "Plain CSS, one color", text: "Every class lives in one file. Change the ember tokens and the page follows." },
+      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+    ],
+    shots: [
+      { src: "/templates/ember/1-hero.webp", alt: "Ember's hero: the headline \"Give your AI agent taste.\" over a glowing globe of red light points, with two dot matrix buttons." },
+      { src: "/templates/ember/2-benefits.webp", alt: "Ember's benefits: four cells, each with a small isometric line drawing above a short title." },
+      { src: "/templates/ember/3-features.webp", alt: "Ember's features: an agent terminal that installs a button from one prompt, beside a short title and text." },
+      { src: "/templates/ember/4-cta.webp", alt: "Ember's closing call to action inside two thin rings, above the footer." },
+    ],
+  },
+];
+
+export const templateBySlug = (slug: string) => TEMPLATES.find((t) => t.slug === slug);

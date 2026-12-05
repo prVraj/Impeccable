@@ -38,3 +38,22 @@ Rules that come with it:
 - **Inputs** are 16px or larger, so phones don't zoom in on focus.
 
 Buttons have their own sizes in the button system (`docs/BUTTONS.md`); don't set type on a `<Button>` by hand.
+
+## Template scale (Ember only, 2026-12-05)
+
+The Ember template (live preview at /templates/ember/preview) has its own scale, as CSS variables on `.lp` in `components/templates/ember/landing.css`. It is used only there; the rest of the site keeps the tokens above. Fonts: Geist, and Geist Mono for badges, eyebrows, step numbers and the terminal.
+
+| Token | Desktop (1024+) | Tablet | Phone | Weight | Tracking | Use |
+|---|---|---|---|---|---|---|
+| display | 64/68 | 52/56 | 40/44 | 500 | -0.03em | Hero H1 only |
+| h2 | 44/48 | 36/40 | 30/36 | 500 | -0.03em (-0.025em phone) | Section titles |
+| statement | 30/40 | 26/36 | 22/30 | 500 | -0.015em | The big statement paragraph |
+| stat | 48/52 | 44/48 | 36/40 | 500 | -0.03em, tabular | Numbers |
+| h3 | 20/28 | 20/28 | 18/26 | 500 | -0.01em | Card and feature titles |
+| lead | 18/28 | 18/28 | 16/24 | 400 | +0.01em | Support text, max 56ch |
+| body | 16/24 | 16/24 | 15/22 | 400 | +0.01em | Card text, answers |
+| small | 14/20 | 14/20 | 14/20 | 400 | +0.01em | Footer, captions |
+| nav | 14/20 | 14/20 | 16/24 | 500 | +0.01em | Nav links |
+| mono-label | 12/16 | 12/16 | 12/16 | 500 | +0.08em, uppercase | Badges, eyebrows, step numbers |
+
+Headings are 500, not 600: white on near-black already looks heavier. The terminal in Features uses 13/20 mono (12/18 on phones) as code text.
