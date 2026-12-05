@@ -41,6 +41,7 @@ export const ORDER = [
   "kitcut-button",
   "chip-trace-button",
   "dot-board-button",
+  "frost-button",
   // Loaders
   "tug-of-work-loader",
   "liquid-orbit-loader",

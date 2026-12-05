@@ -30,6 +30,7 @@ import { info as cometButton } from "@/items/comet-button/info";
 import { info as kitcutButton } from "@/items/kitcut-button/info";
 import { info as chipTraceButton } from "@/items/chip-trace-button/info";
 import { info as dotBoardButton } from "@/items/dot-board-button/info";
+import { info as frostButton } from "@/items/frost-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
 import { info as loupeGrid } from "@/items/loupe-grid/info";
@@ -91,6 +92,7 @@ export const INFO: Record<string, ItemInfo> = {
   "kitcut-button": kitcutButton,
   "chip-trace-button": chipTraceButton,
   "dot-board-button": dotBoardButton,
+  "frost-button": frostButton,
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
   "loupe-grid": loupeGrid,

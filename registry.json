@@ -678,6 +678,19 @@
           "target": "components/ui/dot-board-button.tsx"
         }
       ]
+    },
+    {
+      "name": "frost-button",
+      "type": "registry:component",
+      "title": "Frost button",
+      "description": "A dark button with frost and fine cracks on two corners that spread further in when you press it, then pull back. Use it for one main action.",
+      "files": [
+        {
+          "path": "items/frost-button/frost-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/frost-button.tsx"
+        }
+      ]
     }
   ]
 }
