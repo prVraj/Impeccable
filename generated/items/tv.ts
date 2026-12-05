@@ -37,6 +37,7 @@ export const TV: Record<string, Channel> = {
   "kitcut-button": lazy(() => import("@/items/kitcut-button/tv")),
   "chip-trace-button": lazy(() => import("@/items/chip-trace-button/tv")),
   "dot-board-button": lazy(() => import("@/items/dot-board-button/tv")),
+  "frost-button": lazy(() => import("@/items/frost-button/tv")),
   "tug-of-work-loader": lazy(() => import("@/items/tug-of-work-loader/tv")),
   "liquid-orbit-loader": lazy(() => import("@/items/liquid-orbit-loader/tv")),
   "loupe-grid": lazy(() => import("@/items/loupe-grid/tv")),
