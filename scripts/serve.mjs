@@ -30,8 +30,15 @@ const TYPES = {
 };
 
 // vercel.json sources like "/components/:slug" or "/(.*)" as regular expressions.
+// ":slug((?!__next)[^/]+)" keeps its own pattern for that part (one per source).
 const toRegex = (source) =>
-  new RegExp("^" + source.replace(/\.(?!\*)/g, "\\.").replace(/:(\w+)/g, "(?<$1>[^/]+)") + "$");
+  new RegExp(
+    "^" +
+      source
+        .replace(/\.(?!\*)/g, "\\.")
+        .replace(/:(\w+)(?:\((.*)\))?/g, (_, name, pattern) => `(?<${name}>${pattern ?? "[^/]+"})`) +
+      "$",
+  );
 const headers = vercel.headers.map((r) => [toRegex(r.source), r.headers]);
 const redirects = vercel.redirects.map((r) => [toRegex(r.source), r]);
 

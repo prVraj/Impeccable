@@ -89,8 +89,11 @@ export function DocsLayout({
           </Redraw>
         </div>
         <div className="mx-3 h-px shrink-0 bg-[var(--line)]" aria-hidden="true" />
-        {/* Keeps its scroll place from page to page (see side-scroll.tsx). */}
-        <SideScroll className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
+        {/* Keeps its scroll place from page to page (see side-scroll.tsx).
+            `relative` keeps the hidden screen-reader words inside the list (the "Updated" chips' sr-only
+            text is position: absolute). Without it they escape the list and stretch the whole page,
+            leaving a tall empty space under short pages (2026-12-06). */}
+        <SideScroll className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto px-3 pt-5 pb-6">
           <Redraw>
             <SideGroup title="Getting started" current={!slug && (!page || page === "/components" || page.startsWith("/blogs") || page.startsWith("/templates"))}>
               <SideLink href="/docs" active={!slug && !page}>
