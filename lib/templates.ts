@@ -53,6 +53,33 @@ export const TEMPLATES: TemplateInfo[] = [
       { src: "/templates/ember/4-cta.webp", alt: "Ember's closing call to action inside two thin rings, above the footer." },
     ],
   },
+  {
+    slug: "northfold",
+    name: "Northfold",
+    tagline: "A light landing page for a SaaS agency",
+    description: "A light, calm page for a software agency, with soft color clouds and product screens that play by themselves. Add your own work.",
+    kind: "Landing page",
+    added: "2026-12-05",
+    stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    preview: "/templates/northfold/preview",
+    pieces: ["stitch-grid", "settle-counter"],
+    features: [
+      { title: "A project chat that plays itself", text: "A client asks, the team checks and replies. Every message slides in, nothing snaps." },
+      { title: "Soft color clouds", text: "Our own mesh engine: pastel clouds that breathe slowly, with fine grain and hatching." },
+      { title: "Services that open slowly", text: "Each row unrolls its picture from the top; closing is quick and the rows below glide." },
+      { title: "Cards that stack as you scroll", text: "Four feature cards stick and stack, and each small screen wakes up when it's on top." },
+      { title: "Numbers that settle", text: "Every number and price settles into place, digit by digit, when it comes into view." },
+      { title: "Made for phones too", text: "No hover on phones: every part works with tap, and the stacks become simple cards." },
+      { title: "Respects reduced motion", text: "With reduced motion on, every screen shows its finished frame, still and readable." },
+      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+    ],
+    shots: [
+      { src: "/templates/northfold/1-hero.webp", alt: "Northfold's hero: the serif headline \"We build SaaS that big teams trust.\" above a pastel mesh panel with a project chat window." },
+      { src: "/templates/northfold/2-services.webp", alt: "Northfold's services: four rows split by hairlines, the first one open with a calm lake photo and a short text." },
+      { src: "/templates/northfold/3-features.webp", alt: "Northfold's feature cards stacking as you scroll, beside a sticky index of four numbered pills." },
+      { src: "/templates/northfold/4-cta.webp", alt: "Northfold's closing call to action on a soft green and lilac mesh panel, with a dark Book a call button." },
+    ],
+  },
 ];
 
 export const templateBySlug = (slug: string) => TEMPLATES.find((t) => t.slug === slug);
