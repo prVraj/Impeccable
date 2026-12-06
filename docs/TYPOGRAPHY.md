@@ -57,3 +57,24 @@ The Ember template (live preview at /templates/ember/preview) has its own scale,
 | mono-label | 12/16 | 12/16 | 12/16 | 500 | +0.08em, uppercase | Badges, eyebrows, step numbers |
 
 Headings are 500, not 600: white on near-black already looks heavier. The terminal in Features uses 13/20 mono (12/18 on phones) as code text.
+
+## Template scale (Northfold only, 2026-12-05)
+
+The Northfold template (live preview at /templates/northfold/preview) has its own scale, as CSS variables on `.nf` in `components/templates/northfold/northfold.css`. It is used only there. Fonts: Newsreader (a serif with an optical size axis, loaded only on that page) for headings, numbers and quotes; Geist for everything else; Geist Mono for small labels.
+
+| Token | Desktop (1024+) | Tablet | Phone | Font, weight | Tracking | Use |
+|---|---|---|---|---|---|---|
+| display | 76/80 | 60/64 | 44/48 | Serif 400 | -0.025em | Hero H1 only |
+| h2 | 52/56 | 40/44 | 34/40 | Serif 400 | -0.02em | Section titles, work card client names |
+| service | 56/60 | 44/48 | 34/40 | Serif 400 | -0.02em | The four service rows |
+| stat | 56/60 | 48/52 | 40/44 | Serif 400 | -0.02em, tabular | Numbers and prices |
+| quote | 34/44 | 28/36 | 24/32 | Serif 400 | -0.01em | Testimonial quote |
+| h3 | 20/28 | 20/28 | 18/24 | Sans 500 | -0.01em | Card, step and plan titles |
+| lead | 18/28 | 18/28 | 16/24 | Sans 400 | +0.01em | Support line under a title |
+| body | 16/24 | 16/24 | 16/24 | Sans 400 | +0.01em | Card text, answers |
+| small | 14/20 | 14/20 | 14/20 | Sans 400 | +0.01em | Labels, captions, footer |
+| nav | 14/20 | 14/20 | 18/24 (menu sheet) | Sans 500 | +0.01em | Nav links |
+| button | 14/20 | 14/20 | 14/20 | Sans 500 | +0.01em | Buttons (40px tall in the nav, 44px elsewhere, 48px on phones) |
+| mono | 12/16 | 12/16 | 12/16 | Mono 500 | +0.04em (+0.08em in capitals) | Badges, numbers in pills, "Includes" |
+
+The serif sizes are kept as the brief set them (hand-tuned display sizes, so 52, 76 and 34 are allowed here); their line heights sit on a 4px grid. The sans sizes are snapped to the site scale: no 15 or 17px anywhere. Headings are serif 400 because the serif already carries the weight; card titles in sans use 500.
