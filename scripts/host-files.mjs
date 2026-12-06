@@ -3,7 +3,7 @@
 // vercel.json). vercel.json stays the one place to change them. Cloudflare never serves these two
 // files to visitors; on Vercel they're two harmless text files.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
 
@@ -13,7 +13,20 @@ const path = (source) => (source === "/(.*)" ? "/*" : source);
 const headers = vercel.headers
   .map((r) => [path(r.source), ...r.headers.map((h) => `  ${h.key}: ${h.value}`)].join("\n"))
   .join("\n\n");
-const redirects = vercel.redirects.map((r) => `${r.source} ${r.destination} ${r.permanent ? 308 : 307}`).join("\n");
+
+// Cloudflare can't read a pattern like "/components/:slug((?!__next)[^/]+)", and a plain
+// "/components/:slug" would also catch /components/__next._tree.txt (the data the site loads when
+// you click "Browse components") and send the Introduction page's data instead (2026-12-06).
+// So the old /components/<item> addresses become one plain line per item page that exists.
+const DOC_PAGES = readdirSync("out/docs").filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
+const toLines = (r) => {
+  const code = r.permanent ? 308 : 307;
+  if (!r.source.includes("(")) return [`${r.source} ${r.destination} ${code}`];
+  if (r.source.startsWith("/components/:slug(") && r.destination === "/docs/:slug")
+    return DOC_PAGES.map((slug) => `/components/${slug} /docs/${slug} ${code}`);
+  throw new Error(`host-files: Cloudflare can't read the redirect pattern "${r.source}". Add a rule for it here.`);
+};
+const redirects = vercel.redirects.flatMap(toLines).join("\n");
 
 writeFileSync("out/_headers", headers + "\n");
 writeFileSync("out/_redirects", redirects + "\n");

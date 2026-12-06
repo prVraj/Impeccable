@@ -18,7 +18,7 @@
     }
   ],
   "redirects": [
-    { "source": "/components/:slug", "destination": "/docs/:slug", "permanent": true },
+    { "source": "/components/:slug((?!__next)[^/]+)", "destination": "/docs/:slug", "permanent": true },
     { "source": "/docs/brain-map", "destination": "/docs/brain-txt", "permanent": true },
     { "source": "/docs/pixel-tremor-button", "destination": "/docs/pixel-button", "permanent": true },
     { "source": "/r/pixel-tremor-button.json", "destination": "/r/pixel-button.json", "permanent": true }
