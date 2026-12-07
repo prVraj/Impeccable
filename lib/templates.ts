@@ -35,7 +35,7 @@ export const TEMPLATES: TemplateInfo[] = [
     added: "2026-12-05",
     stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
     preview: "/templates/ember/preview",
-    pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "chip-trace-button", "settle-counter"],
+    pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "ascii-tide-button", "settle-counter", "click-pop"],
     features: [
       { title: "A globe made of light", text: "Ember points rise from the bottom of the hero and turn toward the pointer." },
       { title: "Words that arrive calmly", text: "Headings write in letter by letter; buttons wake up dot by dot." },

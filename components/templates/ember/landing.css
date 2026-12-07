@@ -18,7 +18,7 @@
   --lp-faint: #595453; /* icons and decoration only, never readable text */
   --lp-muted: #969190;
   --lp-soft: #c7c3c2;
-  --lp-fg: #f7f4f4;
+  --lp-fg: hsl(0 0% 92%); /* #ebebeb: soft off-white, never pure white or #fafafa, too bright on this black (user, 2026-12-07) */
   --lp-ember-200: #ffc3b3;
   --lp-ember-300: #ff9e85;
   --lp-ember-400: #ff7657;
@@ -26,8 +26,6 @@
   --lp-ember-600: #d63e1a;
   --lp-ember-800: #80240f;
   --lp-ember-950: #2b0c05;
-  /* The site's click burst reads this, so clicks here burst in ember instead of the site's purple. */
-  --click-burst: var(--lp-ember-300);
 
   /* ---------- motion: slow in, fast out ---------- */
   --lp-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,16 +50,19 @@
   --lp-cell-pad: 32px;
   --lp-icon-gap: 32px; /* icon or number chip to the title below it, in every cell */
 
-  /* ---------- type (landing page scale, docs/TYPOGRAPHY.md) ---------- */
-  --lp-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* ---------- type (Ember scale, docs/TYPOGRAPHY.md) ---------- */
+  /* Headings, numbers and wordmarks in Geist; everything people read in Inter (loaded only on this page). */
+  --lp-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --lp-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --lp-mono: var(--font-geist-mono), ui-monospace, monospace;
   --lp-display-size: 64px;
   --lp-display-lh: 68px;
-  --lp-h2-size: 44px;
-  --lp-h2-lh: 48px;
-  --lp-h2-track: -0.03em;
-  --lp-statement-size: 30px;
+  --lp-h2-size: 48px;
+  --lp-h2-lh: 52px;
+  --lp-h2-track: -0.025em;
+  --lp-statement-size: 32px;
   --lp-statement-lh: 40px;
+  --lp-statement-track: -0.015em;
   --lp-stat-size: 48px;
   --lp-stat-lh: 52px;
   --lp-h3-size: 20px;
@@ -81,7 +82,8 @@
   font-family: var(--lp-sans);
   font-size: var(--lp-body-size);
   line-height: var(--lp-body-lh);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -90,14 +92,14 @@
 @media (max-width: 1023px) {
   .lp {
     --lp-g: 24px;
-    --lp-display-size: 52px;
-    --lp-display-lh: 56px;
-    --lp-h2-size: 36px;
-    --lp-h2-lh: 40px;
-    --lp-statement-size: 26px;
-    --lp-statement-lh: 36px;
-    --lp-stat-size: 44px;
-    --lp-stat-lh: 48px;
+    --lp-display-size: 56px;
+    --lp-display-lh: 60px;
+    --lp-h2-size: 40px;
+    --lp-h2-lh: 44px;
+    --lp-statement-size: 24px;
+    --lp-statement-lh: 32px;
+    --lp-stat-size: 40px;
+    --lp-stat-lh: 44px;
   }
 }
 @media (max-width: 639px) {
@@ -108,19 +110,20 @@
     --lp-cta-zoom: 0.72;
     --lp-display-size: 40px;
     --lp-display-lh: 44px;
-    --lp-h2-size: 30px;
+    --lp-h2-size: 32px;
     --lp-h2-lh: 36px;
-    --lp-h2-track: -0.025em;
-    --lp-statement-size: 22px;
-    --lp-statement-lh: 30px;
-    --lp-stat-size: 36px;
-    --lp-stat-lh: 40px;
+    --lp-h2-track: -0.02em;
+    --lp-statement-size: 20px;
+    --lp-statement-lh: 28px;
+    --lp-statement-track: -0.01em;
+    --lp-stat-size: 32px;
+    --lp-stat-lh: 36px;
     --lp-h3-size: 18px;
-    --lp-h3-lh: 26px;
+    --lp-h3-lh: 24px;
     --lp-lead-size: 16px;
     --lp-lead-lh: 24px;
-    --lp-body-size: 15px;
-    --lp-body-lh: 22px;
+    --lp-body-size: 16px;
+    --lp-body-lh: 24px;
     --lp-nav-size: 16px;
     --lp-nav-lh: 24px;
   }
@@ -166,14 +169,16 @@ html:has(.lp) {
 /* ---------- type ---------- */
 
 .lp-display {
+  font-family: var(--lp-heading);
   font-size: var(--lp-display-size);
   line-height: var(--lp-display-lh);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   color: var(--lp-fg);
 }
 .lp-h2 {
+  font-family: var(--lp-heading);
   font-size: var(--lp-h2-size);
   line-height: var(--lp-h2-lh);
   font-weight: 500;
@@ -182,21 +187,24 @@ html:has(.lp) {
   color: var(--lp-fg);
 }
 .lp-statement {
+  font-family: var(--lp-heading);
   font-size: var(--lp-statement-size);
   line-height: var(--lp-statement-lh);
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--lp-statement-track);
   text-wrap: pretty;
 }
 .lp-stat {
+  font-family: var(--lp-heading);
   font-size: var(--lp-stat-size);
   line-height: var(--lp-stat-lh);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--lp-fg);
 }
 .lp-h3 {
+  font-family: var(--lp-heading);
   font-size: var(--lp-h3-size);
   line-height: var(--lp-h3-lh);
   font-weight: 500;
@@ -208,7 +216,7 @@ html:has(.lp) {
   font-size: var(--lp-lead-size);
   line-height: var(--lp-lead-lh);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-wrap: pretty;
   color: var(--lp-soft);
   max-width: 56ch;
@@ -217,7 +225,7 @@ html:has(.lp) {
   font-size: var(--lp-body-size);
   line-height: var(--lp-body-lh);
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-wrap: pretty;
   color: var(--lp-muted);
 }
@@ -225,14 +233,14 @@ html:has(.lp) {
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--lp-muted);
 }
 .lp-navtext {
   font-size: var(--lp-nav-size);
   line-height: var(--lp-nav-lh);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .lp-mono {
   font-family: var(--lp-mono);
@@ -276,23 +284,25 @@ html:has(.lp) {
   margin-inline: var(--lp-L);
 }
 
-/* A section: full width, ends with a full-width hairline, a square where it crosses each rail. */
+/* A section: full width, ends with a full-width hairline, a square where it crosses each rail.
+   That end line is the only divider on the page: a section's parts (hero + logos, a badge intro +
+   its grid) are never split by one. It runs rail to rail and never past the side rails, so the
+   frame always reads as one column of content (user, 2026-12-07). */
 .lp-sec {
   position: relative;
 }
 .lp-sec::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(var(--lp-L) - 1px);
+  right: var(--lp-L);
   bottom: 0;
   height: 1px;
   background: var(--lp-line);
   pointer-events: none;
   z-index: 3;
 }
-.lp-sec > .lp-railx,
-.lp-band > .lp-railx {
+.lp-sec > .lp-railx {
   position: absolute;
   left: 0;
   right: 0;
@@ -303,8 +313,9 @@ html:has(.lp) {
 .lp-sec > .lp-railx {
   bottom: -2px;
 }
-.lp-band > .lp-railx {
-  top: -3px;
+/* The hero and the logo row under it are one section: no line between them. */
+.lp-hero::after {
+  content: none;
 }
 .lp-railx::before,
 .lp-railx::after {
@@ -322,20 +333,9 @@ html:has(.lp) {
   left: calc(100% - var(--lp-L) - 3px);
 }
 
-/* A full-width hairline on top of a grid. */
+/* The grid under a section's intro. No divider of its own: only the grid's top edge, rail to rail. */
 .lp-band {
   position: relative;
-}
-.lp-band::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 1px;
-  background: var(--lp-line);
-  pointer-events: none;
-  z-index: 3;
 }
 
 /* Grids of cells divided by hairlines: no gaps, no shadows, no rounded cards. */
@@ -360,16 +360,17 @@ html:has(.lp) {
     linear-gradient(var(--lp-cross), var(--lp-cross)) right bottom / 5px 5px no-repeat;
 }
 
-/* Every section opens with an intro that alone fills about three quarters of the screen. */
+/* Every section opens with an intro of about half the screen: room to breathe, not a long scroll
+   (user, 2026-12-07: three quarters of the screen felt like too much scroll for so little text). */
 .lp-intro {
-  min-height: 76svh;
+  min-height: 52svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 20px;
-  padding: 96px 0;
+  padding: 80px 0;
 }
 .lp-intro .lp-lead {
   margin-inline: auto;
@@ -395,6 +396,20 @@ html:has(.lp) {
   background: var(--lp-raised);
   transform-origin: left center;
 }
+/* A solid square on each of the four corners, like the Dot Board CTA's frame (user, 2026-12-07).
+   5px, centred on the 1px border; they fade in once the frame has drawn. */
+.lp-badge::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  --c: var(--lp-faint);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 5px 5px no-repeat;
+}
 .lp-badge-part {
   position: relative;
   display: inline-flex;
@@ -405,11 +420,16 @@ html:has(.lp) {
 .lp-badge-part + .lp-badge-part {
   box-shadow: -1px 0 0 0 var(--lp-line);
 }
-.lp-badge-dot {
+/* Joined (the hero's "NEW  newest item"): one run of text, no divider; "New" bright, the item muted, 14px apart. */
+.lp-badge-joined .lp-badge-part + .lp-badge-part {
+  box-shadow: none;
+  padding-left: 4px;
+  color: var(--lp-muted);
+}
+/* The Ember flame in front of a badge, in the CTA's ember (the lit Dot Board button). */
+.lp-badge-mark {
   flex: none;
-  width: 6px;
-  height: 6px;
-  background: var(--lp-ember-400);
+  color: var(--lp-ember-400);
 }
 .lp-badge-chev {
   flex: none;
@@ -458,9 +478,20 @@ a.lp-badge {
   .lp-type:not([data-in]) .lp-badge-frame {
     scale: 0 1;
   }
+  .lp-type.lp-badge:not([data-in])::after {
+    opacity: 0;
+  }
 }
 .lp-type[data-in] .lp-badge-frame {
   animation: lp-frame-draw 400ms var(--lp-ease-in) both;
+}
+.lp-type.lp-badge[data-in]::after {
+  animation: lp-corners-in 500ms var(--lp-ease-in) calc(var(--lp-frame-delay, 0ms) + 300ms) both;
+}
+@keyframes lp-corners-in {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes lp-frame-draw {
   from {
@@ -563,6 +594,9 @@ a.lp-badge {
   }
   .lp .lp-type:not([data-in]) .lp-badge-frame {
     scale: 1 1;
+  }
+  .lp .lp-type.lp-badge:not([data-in])::after {
+    opacity: 1;
   }
   .lp .lp-caret {
     display: none;
@@ -835,13 +869,10 @@ a.lp-badge {
 }
 .lp-globe canvas {
   display: block;
-  touch-action: pan-y;
-  cursor: grab;
+  /* Nothing to grab: the globe only follows the pointer, which the hero tracks. */
+  pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
-}
-.lp-globe[data-drag] canvas {
-  cursor: grabbing;
 }
 
 .lp-hero-content {
@@ -894,23 +925,51 @@ a.lp-badge {
 
 /* ---------- 3.3 logos ---------- */
 
+/* One line: caption left, a slow ticker of logos right (stacked under 640px). */
+.lp-logos-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 0 40px var(--lp-cell-pad);
+}
 .lp-logos-cap {
-  padding: 56px 0 32px;
-  text-align: center;
+  flex: none;
+  white-space: nowrap;
 }
-.lp-logos-grid {
-  grid-template-columns: repeat(3, 1fr);
+.lp-ticker {
+  --lp-ticker-fade: 64px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* Edges fade with a mask, never a hard cut. Vertical room so nothing is clipped. */
+  padding-block: 8px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--lp-ticker-fade), #000 calc(100% - var(--lp-ticker-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--lp-ticker-fade), #000 calc(100% - var(--lp-ticker-fade)), transparent);
 }
-.lp-logo-cell {
-  display: grid;
-  place-items: center;
-  min-height: 128px;
+.lp-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: lp-ticker 48s linear infinite;
+}
+@keyframes lp-ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-ticker-track {
+    animation: none;
+  }
 }
 .lp-logo-item {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  /* Even spacing on both sides of every logo, so the loop's seam has the same gap. */
+  padding-inline: 32px;
   color: var(--lp-faint);
+  font-family: var(--lp-heading);
   font-size: var(--lp-h3-size);
   line-height: var(--lp-h3-lh);
   font-weight: 600;
@@ -918,17 +977,26 @@ a.lp-badge {
   transition: color 150ms var(--lp-ease-out);
 }
 @media (hover: hover) {
-  .lp-logo-cell:hover .lp-logo-item {
+  .lp-logo-item:hover {
     color: var(--lp-soft);
     transition: color 300ms var(--lp-ease-in);
   }
 }
 @media (max-width: 639px) {
-  .lp-logos-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .lp-logos-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 32px 0 24px;
   }
-  .lp-logo-cell {
-    min-height: 104px;
+  .lp-logos-cap {
+    padding-inline: var(--lp-cell-pad);
+  }
+  .lp-ticker {
+    --lp-ticker-fade: 40px;
+  }
+  .lp-logo-item {
+    padding-inline: 24px;
   }
 }
 
@@ -942,12 +1010,9 @@ a.lp-badge {
   text-align: left;
   color: var(--lp-fg);
 }
-.lp-ws-word {
-  color: color-mix(in srgb, var(--lp-muted) 55%, transparent);
-  transition: color 300ms var(--lp-ease-in);
-}
-.lp-ws-word[data-on] {
-  color: var(--lp-fg);
+/* The problem is muted, the answer is white (user, 2026-12-07). */
+.lp-ws-lead {
+  color: var(--lp-muted);
 }
 .lp-stats {
   grid-template-columns: repeat(4, 1fr);
@@ -1056,14 +1121,21 @@ a.lp-badge {
   align-items: center;
   justify-content: center;
 }
-/* Grainy ember gradient art: dark to ember-600 to ember-950, fine grain on top. No image files. */
+/* Grainy ember gradient art, subtle (user, 2026-12-07): black at the top, black and ember blended in
+   the middle, a soft orange glow at the bottom, with no visible seams. Fine grain on top. No image files. */
 .lp-art {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(70% 90% at 85% 110%, var(--lp-ember-600), transparent 70%),
-    radial-gradient(60% 70% at 10% 120%, var(--lp-ember-800), transparent 70%),
-    linear-gradient(to bottom, var(--lp-bg), var(--lp-ember-950));
+    radial-gradient(90% 55% at 50% 100%, color-mix(in srgb, var(--lp-ember-600) 32%, transparent), transparent),
+    linear-gradient(
+      to bottom,
+      var(--lp-bg) 0%,
+      var(--lp-bg) 18%,
+      color-mix(in srgb, var(--lp-ember-950) 60%, var(--lp-bg)) 52%,
+      var(--lp-ember-950) 78%,
+      color-mix(in srgb, var(--lp-ember-800) 55%, var(--lp-ember-950)) 100%
+    );
 }
 .lp-art::after {
   content: "";
@@ -1119,10 +1191,17 @@ a.lp-badge {
   box-shadow: 0 1px 0 0 var(--lp-line);
   color: var(--lp-muted);
 }
+/* Close, minimize, full size: the familiar red, yellow, green, toned down for the dark page. No icons. */
 .lp-win-bar i {
   width: 7px;
   height: 7px;
-  background: var(--lp-line);
+  background: color-mix(in srgb, #ff5f57 70%, var(--lp-raised));
+}
+.lp-win-bar i:nth-of-type(2) {
+  background: color-mix(in srgb, #febc2e 70%, var(--lp-raised));
+}
+.lp-win-bar i:nth-of-type(3) {
+  background: color-mix(in srgb, #28c840 70%, var(--lp-raised));
 }
 .lp-win-bar .lp-mono {
   margin-left: 8px;
@@ -1170,28 +1249,46 @@ a.lp-badge {
   vertical-align: -2px;
   background: var(--lp-ember-400);
 }
+/* The strip under the steps: closed (no height) until the steps are done, then it opens softly
+   (800ms, slow in) and the button fades in. Between loops it folds shut smoothly, faster than it opened. */
+.lp-term-open {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 480ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+.lp-term-open[data-open] {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 800ms var(--lp-ease-in);
+}
+.lp-term-open > .lp-term-preview {
+  min-height: 0;
+  overflow: hidden;
+}
 .lp-term-preview {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 98px;
-  padding: 0 16px;
+  justify-content: center;
   background: var(--lp-surface);
-  box-shadow: 0 -1px 0 0 var(--lp-line);
-}
-.lp-term-label {
-  color: var(--lp-muted);
-  opacity: 0.6;
-  transition: opacity 500ms var(--lp-ease-in);
-}
-.lp-term-preview[data-on] .lp-term-label {
-  opacity: 1;
+  box-shadow: inset 0 1px 0 0 var(--lp-line);
 }
 .lp-term-slot {
   min-height: 50px;
+  margin-block: 24px;
   display: flex;
   align-items: center;
+  opacity: 0;
+}
+.lp-term-slot[data-on] {
+  opacity: 1;
+  transition: opacity 600ms var(--lp-ease-in);
+}
+/* Between loops: the finished story fades out fast, then the empty window comes back calmly. */
+.lp-term-body {
+  transition: opacity 500ms var(--lp-ease-in);
+}
+.lp-term[data-leaving] :is(.lp-term-body, .lp-term-slot) {
+  opacity: 0;
+  transition: opacity var(--lp-out-3) var(--lp-ease-out);
 }
 @media (max-width: 639px) {
   .lp-term-body {
@@ -1199,11 +1296,8 @@ a.lp-badge {
     line-height: 18px;
     min-height: 0;
   }
-  .lp-term-preview {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px 16px 16px;
-    gap: 12px;
+  .lp-term-slot {
+    margin-block: 16px;
   }
 }
 
@@ -1215,6 +1309,28 @@ a.lp-badge {
   padding: 48px 24px;
   background: var(--lp-bg);
 }
+/* The ASCII Tide button in Ember's own shape (user, 2026-12-07): square corners and a 5px square on
+   each corner, like the badges. The corners sit on a wrapper because the button clips its own inside. */
+.lp-live-btn {
+  position: relative;
+  display: inline-flex;
+}
+.lp-live-btn .iat {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--lp-line);
+}
+.lp-live-btn::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  --c: var(--lp-faint);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 5px 5px no-repeat;
+}
 
 /* Row 3: blending. */
 .lp-blend {
@@ -1225,43 +1341,53 @@ a.lp-badge {
 .lp-blend-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 24px;
   justify-content: center;
 }
+/* The token chips look like the page's badges (user, 2026-12-07): muted text on the raised fill, a
+   hairline frame and a 5px square on each corner. No dot, no ember border. A lit chip only turns its
+   text white; letting go is faster than lighting up. */
 .lp-blend-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid var(--lp-line);
   background: var(--lp-raised);
   color: var(--lp-muted);
-  transition: color 500ms var(--lp-ease-in), border-color 500ms var(--lp-ease-in);
+  transition: color var(--lp-out-2) var(--lp-ease-out);
 }
-.lp-blend-chip i {
-  width: 6px;
-  height: 6px;
-  background: var(--lp-faint);
-  transition: background-color 500ms var(--lp-ease-in), box-shadow 500ms var(--lp-ease-in);
+.lp-blend-chip::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  --c: var(--lp-faint);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 5px 5px no-repeat;
 }
 .lp-blend-chip[data-on] {
   color: var(--lp-fg);
-  border-color: color-mix(in srgb, var(--lp-ember-500) 45%, var(--lp-line));
-}
-.lp-blend-chip[data-on] i {
-  background: var(--lp-ember-400);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--lp-ember-500) 70%, transparent);
-}
-.lp-blend-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  transition: color 500ms var(--lp-ease-in);
 }
 .lp-blend-side {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 24px;
+}
+/* Before and after stacked in one place, so the transition can morph one into the other. */
+.lp-blend-slot {
+  display: grid;
+  width: 100%;
+  max-width: 340px;
+}
+.lp-blend-slot > * {
+  grid-area: 1 / 1;
 }
 .lp-blend-tag {
   color: var(--lp-muted);
@@ -1274,7 +1400,9 @@ a.lp-badge {
   border-radius: 6px;
   font-family: ui-serif, Georgia, serif;
   box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7);
-  transition: background-color 700ms var(--lp-ease-in), color 700ms var(--lp-ease-in), border-radius 700ms var(--lp-ease-in);
+  /* Each token eases in slowly enough to watch it land (user, 2026-12-07): 1.4s, gentle both ends. */
+  --lp-blend-t: 1400ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--lp-blend-t), color var(--lp-blend-t), border-radius var(--lp-blend-t);
 }
 .lp-blend-card img {
   display: block;
@@ -1285,26 +1413,20 @@ a.lp-badge {
   border-radius: 2px;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
-  transition: border-radius 700ms var(--lp-ease-in);
+  transition: border-radius var(--lp-blend-t), outline-color var(--lp-blend-t);
 }
 .lp-blend-card figcaption {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  padding: 12px 4px 4px;
+  padding: 14px 6px 6px;
   font-size: 14px;
   line-height: 20px;
 }
 .lp-blend-title {
   font-weight: 600;
   white-space: nowrap;
-}
-.lp-blend-bar {
-  flex: 1;
-  height: 6px;
-  min-width: 12px;
-  background: currentColor;
-  opacity: 0.15;
 }
 .lp-blend-btn {
   padding: 4px 10px;
@@ -1314,7 +1436,7 @@ a.lp-badge {
   background: #18181b;
   color: #f4f4f5;
   border-radius: 4px;
-  transition: background-color 700ms var(--lp-ease-in), color 700ms var(--lp-ease-in), border-radius 700ms var(--lp-ease-in), box-shadow 700ms var(--lp-ease-in);
+  transition: background-color var(--lp-blend-t), color var(--lp-blend-t), border-radius var(--lp-blend-t), box-shadow var(--lp-blend-t);
 }
 /* After the Blend prompt: the project's color, square corners and font. */
 .lp-blend-card[data-color] {
@@ -1338,13 +1460,60 @@ a.lp-badge {
 .lp-blend-card[data-font] {
   font-family: var(--lp-sans);
 }
-@media (max-width: 639px) {
-  .lp-blend-pair {
-    grid-template-columns: 1fr;
-  }
-  .lp-blend-side:first-child {
-    display: none;
-  }
+/* The font can't blend: the caption dims and blurs a little, the font changes over, and it comes back. */
+.lp-blend-card figcaption {
+  transition: opacity 600ms var(--lp-ease-in), filter 600ms var(--lp-ease-in);
+}
+.lp-blend-card[data-swap] figcaption {
+  opacity: 0.15;
+  filter: blur(2px);
+  transition: opacity 360ms cubic-bezier(0.45, 0, 0.55, 1), filter 360ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+/* Between loops, unseen, the card drops its tokens at once. */
+.lp-blend-card[data-instant],
+.lp-blend-card[data-instant] * {
+  transition: none !important;
+}
+
+/* The agent's scan over the card (scan.ts): one canvas and a readout, in Ember's warm grays.
+   In slowly, out fast. */
+.lp-blend-slot {
+  position: relative;
+}
+.lp-scan {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms var(--lp-ease-out);
+}
+.lp-scan[data-on] {
+  opacity: 1;
+  transition: opacity 420ms var(--lp-ease-in);
+}
+.lp-scan canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: difference;
+}
+.lp-scan-read {
+  position: absolute;
+  left: 28px;
+  top: 3px;
+  color: #6b6564;
+  font: 9px/11px var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+.lp-scan-pos {
+  left: 0;
+  top: 17px;
+  color: #c7c3c2;
+  font-size: 7.5px;
+  line-height: 9px;
 }
 
 /* ---------- 3.7 library ---------- */
@@ -1403,46 +1572,30 @@ a.lp-badge {
   margin: 0;
   padding: 72px var(--lp-cell-pad) 80px;
   list-style: none;
-  --lp-step-dot: 7px;
+  --lp-step-pad: 24px;
 }
-/* The track: a hairline through the squares, drawn left to right when seen. */
-.lp-steps::before {
-  content: "";
-  position: absolute;
-  left: var(--lp-cell-pad);
-  right: var(--lp-cell-pad);
-  top: calc(72px + var(--lp-step-dot) / 2);
-  height: 1px;
-  background: var(--lp-line);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-.lp-steps[data-in]::before {
-  transform: scaleX(1);
-  transition: transform 1400ms var(--lp-ease-in) 150ms;
-}
+/* Each step sits in a box like the page's badges (user, 2026-12-07): a hairline frame on the page
+   color, a 5px square on each corner. No ember dot and no track between them (user, 2026-12-07). */
 .lp-step {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: calc(var(--lp-step-dot) + 32px);
+  padding: var(--lp-step-pad);
+  border: 1px solid var(--lp-line);
+  background: var(--lp-bg);
 }
-.lp-step-dot {
+.lp-step::after {
+  content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--lp-step-dot);
-  height: var(--lp-step-dot);
-  background: var(--lp-cross);
-}
-.lp-steps[data-in] .lp-step-dot {
-  background: var(--lp-ember-500);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--lp-ember-500) 60%, transparent);
-  transition:
-    background var(--lp-in-1) var(--lp-ease-in),
-    box-shadow var(--lp-in-2) var(--lp-ease-in);
-  transition-delay: calc(250ms + var(--i) * 450ms);
+  inset: -3px;
+  pointer-events: none;
+  --c: var(--lp-faint);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 5px 5px no-repeat;
 }
 .lp-step-num {
   color: var(--lp-muted);
@@ -1451,11 +1604,11 @@ a.lp-badge {
 .lp-step .lp-body {
   max-width: 34ch;
 }
-.lp-step > :not(.lp-step-dot) {
+.lp-step > * {
   opacity: 0;
   translate: 0 8px;
 }
-.lp-steps[data-in] .lp-step > :not(.lp-step-dot) {
+.lp-steps[data-in] .lp-step > * {
   opacity: 1;
   translate: 0 0;
   transition:
@@ -1466,37 +1619,14 @@ a.lp-badge {
 @media (max-width: 639px) {
   .lp-steps {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 24px;
     padding-block: 56px 64px;
-  }
-  .lp-steps::before {
-    left: calc(var(--lp-cell-pad) + var(--lp-step-dot) / 2);
-    right: auto;
-    top: 65px;
-    bottom: 64px;
-    width: 1px;
-    height: auto;
-    transform: scaleY(0);
-    transform-origin: center top;
-  }
-  .lp-steps[data-in]::before {
-    transform: scaleY(1);
-  }
-  .lp-step {
-    padding-top: 0;
-    padding-left: calc(var(--lp-step-dot) + 24px);
-  }
-  .lp-step-dot {
-    top: 6px;
+    --lp-step-pad: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-steps::before,
-  .lp-steps[data-in]::before,
   .lp-steps .lp-step > *,
-  .lp-steps[data-in] .lp-step > *,
-  .lp-steps[data-in] .lp-step-dot {
-    transform: none;
+  .lp-steps[data-in] .lp-step > * {
     opacity: 1;
     translate: none;
     transition: none;
@@ -1556,7 +1686,7 @@ a.lp-badge {
 .lp-quote-name {
   font-size: var(--lp-body-size);
   line-height: var(--lp-body-lh);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--lp-fg);
 }
 .lp-quote-num {
@@ -1613,7 +1743,7 @@ a.lp-badge {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: 64px;
-  padding: 120px var(--lp-cell-pad);
+  padding: 96px var(--lp-cell-pad);
 }
 .lp-faq-head {
   position: sticky;
@@ -1821,11 +1951,11 @@ a.lp-badge {
 .lp-footer-title {
   /* Column titles are the bright layer; the links under them stay muted and smaller. */
   color: var(--lp-fg);
-  font-family: var(--lp-sans);
+  font-family: var(--lp-heading);
   font-size: var(--lp-body-size);
   line-height: var(--lp-body-lh);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.005em;
   text-transform: none;
   margin-bottom: 12px;
 }
@@ -1910,9 +2040,11 @@ a.lp-badge {
 }
 
 /* ---------- Benefits: isometric scenes (iso-art.tsx) ----------
-   Still at rest. Desktop hover plays the scene once: slow in (900ms, staggered by --iso-d). When the
+   Still at rest. Desktop hover plays the scene: slow in (900ms, staggered by --iso-d). When the
    pointer leaves, everything glides back together in 650ms with a soft ease, never a snap
-   (user, 2026-12-05: the 220ms way back felt snappy). */
+   (user, 2026-12-05: the 220ms way back felt snappy).
+   While the pointer stays, nothing freezes (user, 2026-12-07): the landed blocks float softly in
+   place (.iso-idle), and the skill file loops: lines load one by one, then the checks tick. */
 .lp-iso {
   display: block;
   width: 100%;
@@ -1988,7 +2120,7 @@ a.lp-badge {
 .iso-type {
   fill: var(--lp-soft);
   stroke: none;
-  font-family: var(--lp-sans);
+  font-family: var(--lp-heading);
   font-size: 30px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -2029,16 +2161,13 @@ a.lp-badge {
 .iso-scanline {
   stroke: var(--lp-ember-400);
   stroke-width: 1.5;
-  opacity: 0;
 }
 
 /* What changes, at rest, with its fast way back. */
 .iso-move,
 .iso-slot,
 .iso-btn,
-.iso-run,
-.iso-tick,
-.iso-scanline {
+.iso-run {
   --iso-back: 650ms;
   --iso-back-ease: cubic-bezier(0.45, 0, 0.2, 1);
   transition:
@@ -2073,8 +2202,150 @@ a.lp-badge {
   stroke-linejoin: round;
 }
 
+/* The float in place: up by --bob and back, a slow sine, starting once the scene has landed.
+   The float is always attached but paused at rest; hover runs it and eases its strength (--bob-k)
+   up, and leaving eases the strength back to 0 in 650ms, so the blocks glide home instead of
+   snapping (removing an animation would jump). */
+@property --bob-k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.iso-idle {
+  transform-box: view-box;
+  --bob-k: 0;
+  animation: iso-bob 1600ms cubic-bezier(0.37, 0, 0.63, 1) infinite alternate paused;
+  transition: --bob-k 650ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+@keyframes iso-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--bob) * var(--bob-k)));
+  }
+}
+
+/* The skill loop (5.2s): seven lines load left to right as the scan line passes (0.3-2.5s), the
+   three checks tick one by one (2.8-3.9s), a hold, then all of it leaves fast (4.6-4.9s) and it
+   starts again. Each part has its own keyframes so they all leave together. At rest it is hidden;
+   when the pointer leaves it fades out quickly. */
+.iso-load {
+  stroke: var(--lp-fg);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.iso-load,
+.iso-tick,
+.iso-scan {
+  animation-duration: 5200ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+/* The loop's parts keep their animation (paused at rest) and sit in .iso-loop, which fades: so
+   leaving fades the loop out from the frame it was on, never a jump, on the scenes' soft 650ms way back. */
+.iso-loop {
+  opacity: 0;
+  transition: opacity 650ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+.iso-scan { animation-name: iso-scan; }
+.iso-load-0 { animation-name: iso-load-0; }
+.iso-load-1 { animation-name: iso-load-1; }
+.iso-load-2 { animation-name: iso-load-2; }
+.iso-load-3 { animation-name: iso-load-3; }
+.iso-load-4 { animation-name: iso-load-4; }
+.iso-load-5 { animation-name: iso-load-5; }
+.iso-load-6 { animation-name: iso-load-6; }
+.iso-tick-0 { animation-name: iso-tick-0; }
+.iso-tick-1 { animation-name: iso-tick-1; }
+.iso-tick-2 { animation-name: iso-tick-2; }
+@keyframes iso-load-0 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  5.77% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  16.54% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-1 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  11.15% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  21.92% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-2 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  16.54% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  27.31% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-3 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  21.92% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  32.69% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-4 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  27.31% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  38.08% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-5 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  32.69% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  43.46% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-load-6 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  38.08% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  48.85% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-tick-0 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  53.85% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  62.31% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-tick-1 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  60.38% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  68.85% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-tick-2 {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  66.92% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  75.38% { stroke-dashoffset: 0; }
+  88.46% { opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  94.23%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes iso-scan {
+  0% { opacity: 0; transform: translateY(6px); }
+  5.77% { opacity: 1; transform: translateY(6px); }
+  11.15% { transform: translateY(20px); }
+  16.54% { transform: translateY(30px); }
+  21.92% { transform: translateY(40px); }
+  27.31% { transform: translateY(56px); }
+  32.69% { transform: translateY(66px); }
+  38.08% { transform: translateY(76px); }
+  48.85% { opacity: 1; transform: translateY(82px); animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  53.85%, 100% { opacity: 0; transform: translateY(82px); }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lp-benefit:hover :is(.iso-move, .iso-slot, .iso-btn, .iso-run, .iso-tick, .iso-scanline) {
+  .lp-benefit:hover :is(.iso-move, .iso-slot, .iso-btn, .iso-run) {
     transition-duration: 900ms;
     transition-timing-function: var(--lp-ease-in);
     transition-delay: var(--iso-d, 0ms);
@@ -2100,17 +2371,19 @@ a.lp-badge {
     fill: color-mix(in srgb, var(--lp-ember-500) 40%, var(--lp-raised));
     stroke: var(--lp-ember-400);
   }
-  /* Skills: a line reads the file top to bottom, the checks tick one by one. */
-  .lp-benefit:hover .iso-scan {
-    transform: translateY(84px);
-    transition-duration: 1400ms;
-  }
-  .lp-benefit:hover .iso-scanline {
+  /* Skills: the file loads line by line, the checks tick one by one, and again (see the loop above). */
+  .lp-benefit:hover .iso-loop {
     opacity: 1;
-    transition-duration: 300ms;
+    transition: opacity var(--lp-in-1) var(--lp-ease-in);
   }
-  .lp-benefit:hover .iso-tick {
-    stroke-dashoffset: 0;
+  .lp-benefit:hover :is(.iso-load, .iso-tick, .iso-scan) {
+    animation-play-state: running;
+  }
+  /* Install, Blend, Plain React: once landed, the blocks float softly in place. */
+  .lp-benefit:hover .iso-idle {
+    --bob-k: 1;
+    animation-play-state: running;
+    transition: --bob-k 650ms cubic-bezier(0.45, 0, 0.2, 1) var(--idle-d, 0ms);
   }
   /* Plain React: the extra packages sink and fade, the React block lifts a little. */
   .lp-benefit:hover .iso-away {

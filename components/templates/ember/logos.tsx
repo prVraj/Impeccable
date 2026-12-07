@@ -6,7 +6,6 @@
  */
 
 import type { CSSProperties, ReactNode } from "react";
-import { Cell } from "./parts";
 import { Reveal } from "./reveal";
 
 const LOGOS: { name: string; mark: ReactNode }[] = [
@@ -58,23 +57,31 @@ const LOGOS: { name: string; mark: ReactNode }[] = [
   },
 ];
 
+/**
+ * One line: the caption on the left, the logos on the right running as a slow ticker, evenly spaced,
+ * edges faded with a mask (user, 2026-12-07: no boxes). The list is drawn twice and slides by one
+ * copy's width, so the loop never shows a seam. Reduced motion: it stands still.
+ */
 export function Logos() {
+  const row = (copy: boolean) =>
+    LOGOS.map((l) => (
+      <li key={(copy ? "b-" : "a-") + l.name} className="lp-logo-item" aria-hidden={copy || undefined}>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          {l.mark}
+        </svg>
+        <span>{l.name}</span>
+      </li>
+    ));
   return (
     <section className="lp-sec lp-logos" aria-label="Teams using Ember">
-      <Reveal className="lp-frame">
-        <p className="lp-body lp-logos-cap lp-rise">Loved by 100k+ humans at teams like these</p>
-        <ul className="lp-grid lp-logos-grid">
-          {LOGOS.map((l, i) => (
-            <Cell as="li" key={l.name} className="lp-logo-cell" style={{ "--d": `${150 + i * 80}ms` } as CSSProperties}>
-              <span className="lp-logo-item lp-rise" style={{ "--lp-rise": "8px" } as CSSProperties}>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-                  {l.mark}
-                </svg>
-                <span>{l.name}</span>
-              </span>
-            </Cell>
-          ))}
-        </ul>
+      <Reveal className="lp-frame lp-logos-row">
+        <p className="lp-body lp-logos-cap lp-rise">Trusted by teams at</p>
+        <div className="lp-ticker lp-rise" style={{ "--d": "150ms" } as CSSProperties}>
+          <ul className="lp-ticker-track">
+            {row(false)}
+            {row(true)}
+          </ul>
+        </div>
       </Reveal>
       <i className="lp-railx" aria-hidden="true" />
     </section>

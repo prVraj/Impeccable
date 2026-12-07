@@ -31,7 +31,7 @@ export default function NotFound() {
         <h1 className="sr-only">Page not found</h1>
         <Liquid404 className="h-auto w-[min(92vw,60rem,max(18rem,calc((100dvh-20rem)*2.5)))] select-none" />
         <p className="mt-8 whitespace-nowrap text-copy-16 text-pretty text-[var(--muted)] sm:mt-10 sm:text-copy-18">
-          This page will lead you towards no where. 
+          This page will lead you towards nowhere.
           <br />
           Please go home.
         </p>
@@ -41,7 +41,7 @@ export default function NotFound() {
           </Button>
           <BrowseButton />
         </div>
-      </main>f
+      </main>
     </div>
   );
 }

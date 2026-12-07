@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { COMPONENTS, GITHUB, GROUPS, LIBRARY, TALK, pageMetadata, sideItems } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 import { Nav } from "@/components/templates/ember/nav";
@@ -13,6 +14,7 @@ import { Testimonials } from "@/components/templates/ember/testimonials";
 import { Faq } from "@/components/templates/ember/faq";
 import { FinalCta } from "@/components/templates/ember/final-cta";
 import { Footer } from "@/components/templates/ember/footer";
+import { ClickPop } from "@/items/click-pop/click-pop";
 import "@/components/templates/ember/landing.css";
 
 /*
@@ -21,6 +23,10 @@ import "@/components/templates/ember/landing.css";
  * The live preview at /templates/ember/preview, opened in a new tab from its page /templates/ember.
  * Kept out of search (noindex): the template page is the one people should find.
  */
+
+/* Body text font, loaded only on this page: variable, with the optical size axis. Headings stay Geist (site-wide). */
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], style: ["normal"], variable: "--font-inter", display: "swap" });
+
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Ember: Give your AI agent taste",
@@ -43,7 +49,9 @@ export default function EmberTemplate() {
   const groups = GROUPS.map((g) => ({ id: g.id, label: g.label, count: COMPONENTS.filter((c) => c.group === g.id).length, href: firstOf(g.id) })).filter((g) => g.count > 0);
 
   return (
-    <div className="lp">
+    // Clicks here get a small, soft Wavy pop in ember instead of the site's burst (user, 2026-12-07).
+    // The pop draws outside .lp, so its color is a plain value: ember-300 at 60%.
+    <ClickPop type="wavy" size={0.65} color="rgb(255 158 133 / 0.6)" touch={false} className={`lp ${inter.variable}`}>
       <Nav
         links={[
           { label: "Components", href: "/components" },
@@ -99,6 +107,6 @@ export default function EmberTemplate() {
           ]}
         />
       </div>
-    </div>
+    </ClickPop>
   );
 }
