@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { FAMILIES, GITHUB, type ItemInfo } from "@/lib/site";
 import type { BlogInfo } from "@/lib/blogs";
+import type { TemplateInfo } from "@/lib/templates";
 import { SITE, absolute, isoDay } from "@/lib/seo";
 
 /**
@@ -184,6 +185,65 @@ export function BlogListJsonLd({ posts, description }: { posts: BlogInfo[]; desc
           datePublished: p.published,
           author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name },
         })),
+      }}
+    />
+  );
+}
+
+/** A template's own page (/templates/<slug>): the free source code it is, its cover, and the trail back to /templates. */
+export function TemplateJsonLd({ t }: { t: TemplateInfo }) {
+  const url = absolute(`/templates/${t.slug}`);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            name: `${t.name} template`,
+            alternateName: `${t.name}: ${t.tagline}`,
+            description: t.description,
+            url,
+            image: absolute(t.shots[0].src),
+            datePublished: t.added,
+            codeRepository: `${GITHUB}/tree/main/components/templates/${t.slug}`,
+            programmingLanguage: ["TypeScript", "CSS"],
+            runtimePlatform: "React",
+            license: "https://opensource.org/licenses/MIT",
+            isAccessibleForFree: true,
+            keywords: [`${t.kind.toLowerCase()} template`, ...t.stack].join(", "),
+            author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, url: SITE.author.url },
+            isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, url: `${SITE.url}/` },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Templates", item: absolute("/templates") },
+              { "@type": "ListItem", position: 2, name: t.name },
+            ],
+          },
+        ],
+      }}
+    />
+  );
+}
+
+/** The /templates page: every template, in the order it shows. */
+export function TemplateListJsonLd({ templates, description }: { templates: TemplateInfo[]; description: string }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `${SITE.name} templates`,
+        description,
+        url: absolute("/templates"),
+        isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, url: `${SITE.url}/` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: templates.length,
+          itemListElement: templates.map((t, n) => ({ "@type": "ListItem", position: n + 1, name: `${t.name} template`, url: absolute(`/templates/${t.slug}`) })),
+        },
       }}
     />
   );

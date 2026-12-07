@@ -10,8 +10,8 @@ const t = templateBySlug("ember");
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: `Ember: Free Dark Landing Page Template for AI Products | ${SITE.name}`,
-    description: "A free, dark landing page template for an AI product, built with animated React pieces: a living globe, letter reveals and a live agent terminal.",
+    title: `Ember: Free AI Landing Page Template in React | ${SITE.name}`,
+    description: "Free dark landing page template for AI products, made with Next.js and React. A glowing globe, a live agent terminal and calm motion. MIT, no sign up.",
     path: "/templates/ember",
   }),
 };

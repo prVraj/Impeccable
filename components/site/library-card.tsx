@@ -27,6 +27,7 @@ export function LibraryCard({
   blurb,
   still,
   index,
+  heading = "h2",
 }: {
   slug: string;
   name: string;
@@ -35,7 +36,10 @@ export function LibraryCard({
   still: boolean;
   /** Its place in the list, for the short stagger when the page opens. */
   index: number;
+  /** The name's heading level: h2 on /components, h3 where the cards sit under a section's own h2. */
+  heading?: "h2" | "h3";
 }) {
+  const Name = heading;
   const Show = TV[slug];
   // The first row is on screen when the page opens, so its pictures load right away
   // (a lazy picture there is the page's largest paint and holds it back on phones).
@@ -139,7 +143,7 @@ export function LibraryCard({
 
       <div className="px-2.5 pt-2.5 pb-2">
         <div className="flex items-center gap-2">
-          <h2 className="truncate text-label-14 font-semibold text-[var(--fg)]">{name}</h2>
+          <Name className="truncate text-label-14 font-semibold text-[var(--fg)]">{name}</Name>
           <Arrow className="lib-arrow size-3 shrink-0 text-[var(--muted)]" />
         </div>
         <p className="mt-0.5 line-clamp-2 text-copy-13 text-pretty text-[var(--muted)]">{blurb}</p>

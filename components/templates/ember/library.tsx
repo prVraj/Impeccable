@@ -9,7 +9,7 @@ import { Reveal } from "./reveal";
 
 export type LibraryGroup = { id: Group; label: string; count: number; href: string };
 
-/** One cell per group. There are no group pages yet, so each cell opens the group's first item. */
+/** One cell per group. There are no group pages yet, so each cell opens the group's first item, in a new tab. */
 export function Library({ groups }: { groups: LibraryGroup[] }) {
   return (
     <section className="lp-sec" aria-labelledby="lp-library">
@@ -19,7 +19,7 @@ export function Library({ groups }: { groups: LibraryGroup[] }) {
           {groups.map((g, i) => (
             <li key={g.id} className="lp-cell lp-lib-cell">
               <i className="lp-x" aria-hidden="true" />
-              <Link href={g.href} className="lp-lib-link">
+              <Link href={g.href} className="lp-lib-link" target="_blank" rel="noopener noreferrer">
                 <span className="lp-lib-icon lp-rise" style={{ "--d": `${i * 60}ms` } as CSSProperties}>
                   <GroupIcon group={g.id} size={24} className="lp-lib-svg" />
                 </span>
