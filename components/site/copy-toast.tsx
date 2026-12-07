@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { BurningToaster, toast } from "@/items/burning-toast/burning-toast";
 
 /**
@@ -13,6 +14,9 @@ import { BurningToaster, toast } from "@/items/burning-toast/burning-toast";
  *
  * Call notifyCopy(title, line) from any copy button. A plain Cmd+C / Ctrl+C on selected text says
  * "Text copied" on its own.
+ *
+ * Not on template previews (/templates/<name>/preview): those are someone else's landing page,
+ * so copying there stays silent (user, 2026-12-07).
  */
 
 const ID = "copy";
@@ -30,8 +34,11 @@ function snippet(text: string) {
 }
 
 export function CopyToaster() {
+  const template = /^\/templates\/[^/]+\/preview\/?$/.test(usePathname() ?? "");
+
   // Copying selected text with the keyboard or the right-click menu.
   useEffect(() => {
+    if (template) return;
     const onCopy = () => {
       const text = window.getSelection()?.toString() ?? "";
       if (!text.trim()) return;
@@ -39,8 +46,9 @@ export function CopyToaster() {
     };
     document.addEventListener("copy", onCopy);
     return () => document.removeEventListener("copy", onCopy);
-  }, []);
+  }, [template]);
 
+  if (template) return null;
   return (
     <>
       <style>{CSS}</style>

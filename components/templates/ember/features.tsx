@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { DotBoardButton } from "@/items/dot-board-button/dot-board-button";
-import { ChipTraceButton } from "@/items/chip-trace-button/chip-trace-button";
+import { AsciiTideButton } from "@/items/ascii-tide-button/ascii-tide-button";
 import { Band, Intro, TextLink } from "./parts";
 import { Reveal, useInView, useReducedMotion } from "./reveal";
+import { scan } from "./scan";
 
 /* ---------- row 1: the agent terminal ----------
- * One story, played once when seen: the Install prompt is pasted (typed), the agent works through
- * three steps (each line's spinner turns into a tick in the same 1ch cell), then the real Dot Board
- * button appears in the preview strip. The finished state holds; it is also the reduced-motion frame.
+ * One story, on a loop once seen: the Install prompt is pasted (typed), the agent works through
+ * three steps (each line's spinner turns into a tick in the same 1ch cell), then a strip opens softly
+ * under them and the real Dot Board button appears in it (user, 2026-12-07: the strip is not there
+ * until the steps are done). The finished state holds a while, fades out fast and the story
+ * starts again (user, 2026-12-07: never stop after one play). Reduced motion: the finished frame.
  */
 
 // The real first lines of the Dot Board button's Install prompt (items/dot-board-button/prompts.ts).
@@ -21,6 +24,8 @@ const STEPS = ["Added items/dot-board-button", "Added styles", "Added demo"];
 const SPIN = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 const TYPE_MS = 16; // per letter of the prompt
 const STEP_MS = 760; // each step's work before its tick
+const HOLD_MS = 3600; // the finished state, before the loop starts again
+const OUT_MS = 260; // the fast fade out between loops
 
 function Terminal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,7 +36,10 @@ function Terminal() {
   const [done, setDone] = useState(0); // steps finished
   const [working, setWorking] = useState(-1); // the step with a spinner
   const [spin, setSpin] = useState(0);
+  const [open, setOpen] = useState(false); // the strip under the steps
   const [button, setButton] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [round, setRound] = useState(0);
 
   useEffect(() => {
     if (!seen) return;
@@ -39,6 +47,7 @@ function Terminal() {
       setTyped(total);
       setDone(STEPS.length);
       setWorking(-1);
+      setOpen(true);
       setButton(true);
       return;
     }
@@ -62,12 +71,28 @@ function Terminal() {
       });
     });
     t += STEPS.length * STEP_MS + 300;
+    at(t, () => setOpen(true));
+    t += 800; // the strip has opened
     at(t, () => setButton(true));
+    t += HOLD_MS;
+    at(t, () => setLeaving(true));
+    at(t + OUT_MS, () => {
+      setTyped(0);
+      setDone(0);
+      setWorking(-1);
+      setButton(false);
+      setOpen(false);
+    });
+    // The empty window shows again only once the steps have finished hiding, then the story restarts.
+    at(t + OUT_MS + 550, () => {
+      setLeaving(false);
+      setRound((r) => r + 1);
+    });
     return () => {
       window.clearInterval(typer);
       timers.forEach(window.clearTimeout);
     };
-  }, [seen, still, total]);
+  }, [seen, still, total, round]);
 
   // The spinner only runs while a step is working.
   useEffect(() => {
@@ -78,7 +103,7 @@ function Terminal() {
 
   let left = typed;
   return (
-    <div ref={ref} className="lp-win lp-term" aria-label="An agent installing the Dot Board button from its Install prompt" role="img">
+    <div ref={ref} className="lp-win lp-term" data-leaving={leaving ? "" : undefined} aria-label="An agent installing the Dot Board button from its Install prompt" role="img">
       <div className="lp-win-bar" aria-hidden="true">
         <i />
         <i />
@@ -115,89 +140,65 @@ function Terminal() {
           );
         })}
       </div>
-      <div className="lp-term-preview" data-on={button ? "" : undefined}>
-        <span className="lp-mono lp-term-label" aria-hidden="true">
-          Preview
-        </span>
-        <div className="lp-term-slot">{button ? <DotBoardButton color="var(--lp-soft)" background="transparent" tabIndex={-1}>Hello human</DotBoardButton> : null}</div>
+      <div className="lp-term-open" data-open={open ? "" : undefined}>
+        <div className="lp-term-preview">
+          <div className="lp-term-slot" data-on={button ? "" : undefined}>
+            {button ? <DotBoardButton color="var(--lp-soft)" background="transparent" tabIndex={-1}>Hello human</DotBoardButton> : null}
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
 /* ---------- row 2: one live item ----------
- * Chip Trace button, pressed on its own every few seconds while it is on screen: its traces draw
- * out slowly and leave fast, the page's motion rule in one piece. People can press it too.
+ * ASCII Tide button in Ember's shape: square, with a pixel on each corner. It waits for the visitor:
+ * hover to raise the drifting ASCII field, press for the ember tide. It never presses itself
+ * (user, 2026-12-07).
  */
 function LiveItem() {
-  const box = useRef<HTMLDivElement>(null);
-  const btn = useRef<HTMLButtonElement>(null);
-  const still = useReducedMotion();
-  useEffect(() => {
-    const el = box.current;
-    if (!el || still) return;
-    let on = false;
-    let id = 0;
-    let first = 0;
-    const press = () => {
-      const b = btn.current;
-      if (!b || document.hidden) return;
-      const r = b.getBoundingClientRect();
-      b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1, clientX: r.left + r.width * (0.25 + Math.random() * 0.5), clientY: r.top + r.height / 2 }));
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !on) {
-        on = true;
-        first = window.setTimeout(press, 900);
-        id = window.setInterval(press, 3200);
-      } else if (!e.isIntersecting && on) {
-        on = false;
-        window.clearTimeout(first);
-        window.clearInterval(id);
-      }
-    }, { threshold: 0.5 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.clearTimeout(first);
-      window.clearInterval(id);
-    };
-  }, [still]);
   return (
-    <div ref={box} className="lp-win lp-live">
+    <div className="lp-win lp-live">
       <div className="lp-win-bar" aria-hidden="true">
         <i />
         <i />
         <i />
-        <span className="lp-mono">Chip Trace button</span>
+        <span className="lp-mono">ASCII Tide button</span>
       </div>
       <div className="lp-live-stage">
-        <ChipTraceButton ref={btn} color="var(--lp-bg)" textColor="var(--lp-fg)" glowColor="var(--lp-ember-300)" onClick={(e) => e.preventDefault()}>
-          Press me
-        </ChipTraceButton>
+        <span className="lp-live-btn">
+          <AsciiTideButton color="var(--lp-raised)" textColor="var(--lp-fg)" charColor="var(--lp-muted)" tideColor="var(--lp-ember-300)" onClick={(e) => e.preventDefault()}>
+            Press me
+          </AsciiTideButton>
+        </span>
       </div>
     </div>
   );
 }
 
 /* ---------- row 3: blending ----------
- * The same card twice. The token chips light one by one; as each lights, the "after" card takes
- * that token: color, then radius, then font. Real item stills from /previews.
+ * One card, before and after (user, 2026-12-07). It shows the plain card an agent makes on its own.
+ * Then the agent goes to work on it: our scan band (scan.ts, inspired by jakubantalik's agent scan)
+ * sweeps over it the whole time, and the card takes Ember's tokens one at a time, slowly enough to
+ * see each: the color, then the radius, then the font, each chip lighting as its token lands. The
+ * result holds, then dissolves softly back into the plain card, and it plays again.
+ * Reduced motion: the finished card. Real item stills from /previews.
  */
 const TOKENS = [
   { key: "color", label: "Color" },
   { key: "radius", label: "Radius" },
   { key: "font", label: "Font" },
 ] as const;
+const READ_MS = 1800; // the agent reads the card before it changes anything
+const TOKEN_MS = 2000; // each token: about 1.4s to land, then a breath before the next
 
-function BlendCard({ after, on }: { after?: boolean; on: number }) {
+function BlendCard({ step = 0, swap, ref }: { step?: number; swap?: boolean; ref?: Ref<HTMLElement> }) {
   return (
-    <figure className="lp-blend-card" data-color={after && on > 0 ? "" : undefined} data-radius={after && on > 1 ? "" : undefined} data-font={after && on > 2 ? "" : undefined}>
+    <figure ref={ref} className="lp-blend-card" data-color={step > 0 ? "" : undefined} data-radius={step > 1 ? "" : undefined} data-font={step > 2 ? "" : undefined} data-swap={swap ? "" : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/previews/velvet-grain-dark.webp" alt="" width={976} height={652} loading="lazy" decoding="async" />
       <figcaption>
         <span className="lp-blend-title">Velvet Grain</span>
-        <span className="lp-blend-bar" />
         <span className="lp-blend-btn">Install</span>
       </figcaption>
     </figure>
@@ -206,36 +207,98 @@ function BlendCard({ after, on }: { after?: boolean; on: number }) {
 
 function Blend() {
   const ref = useRef<HTMLDivElement>(null);
+  const work = useRef<HTMLElement>(null); // the card the agent changes, over a plain copy of itself
   const seen = useInView(ref);
   const still = useReducedMotion();
-  const [on, setOn] = useState(0);
+  const [step, setStep] = useState(0);
+  const [swap, setSwap] = useState(false); // the caption dims while the font changes over
+  const [phase, setPhase] = useState<"before" | "blend" | "after">("before");
+
   useEffect(() => {
-    if (!seen) return;
+    const el = ref.current, w = work.current;
+    if (!seen || !el || !w) return;
     if (still) {
-      setOn(TOKENS.length);
+      setStep(TOKENS.length);
+      setPhase("after");
       return;
     }
-    const ts = TOKENS.map((_, i) => window.setTimeout(() => setOn(i + 1), 1300 + i * 900));
-    return () => ts.forEach(window.clearTimeout);
+    let alive = true;
+    let visible = true;
+    let run: { cancel: () => void } | null = null;
+    const timers: number[] = [];
+    const wait = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    const ready = () => alive && visible && !document.hidden;
+
+    (async () => {
+      await document.fonts.ready;
+      await w.querySelector("img")?.decode().catch(() => undefined);
+      while (alive) {
+        await wait(1600); // the plain card, as an agent makes it
+        if (!ready()) continue;
+        setPhase("blend");
+        run = scan(w);
+        await wait(READ_MS);
+        // color, then radius: each eases in on its own
+        for (let i = 1; i <= 2 && alive; i++) {
+          setStep(i);
+          await wait(TOKEN_MS);
+        }
+        if (!alive) return;
+        // the font can't blend, so the caption dims, the font changes over, and it comes back
+        setSwap(true);
+        await wait(380);
+        setStep(3);
+        await wait(80);
+        setSwap(false);
+        await wait(TOKEN_MS);
+        run?.cancel();
+        run = null;
+        if (!alive) return;
+        setPhase("after");
+        await wait(3600); // the blended card holds
+        if (!alive) return;
+        // Back to the start, softly: the result fades and blurs away, showing the plain copy under it.
+        w.style.transition = "opacity 900ms cubic-bezier(0.45, 0, 0.55, 1), filter 900ms cubic-bezier(0.45, 0, 0.55, 1)";
+        w.style.opacity = "0";
+        w.style.filter = "blur(6px)";
+        setPhase("before");
+        await wait(940);
+        // unseen, the card drops its tokens at once and is back on top, matching the copy exactly
+        w.setAttribute("data-instant", "");
+        setStep(0);
+        await wait(60);
+        w.style.transition = "none";
+        w.style.opacity = "";
+        w.style.filter = "";
+        await wait(60);
+        w.style.transition = "";
+        w.removeAttribute("data-instant");
+      }
+    })();
+    return () => {
+      alive = false;
+      io.disconnect();
+      timers.forEach(window.clearTimeout);
+      run?.cancel();
+    };
   }, [seen, still]);
+
   return (
-    <div ref={ref} className="lp-blend" role="img" aria-label="The same card before and after the Blend prompt: it takes the project's color, corner radius and font">
+    <div ref={ref} className="lp-blend" role="img" aria-label="A plain card takes the project's color, then its corner radius, then its font, as the Blend prompt works on it">
       <div className="lp-blend-chips" aria-hidden="true">
         {TOKENS.map((t, i) => (
-          <span key={t.key} className="lp-blend-chip lp-mono" data-on={on > i ? "" : undefined}>
-            <i />
+          <span key={t.key} className="lp-blend-chip lp-mono" data-on={step > i ? "" : undefined}>
             {t.label}
           </span>
         ))}
       </div>
-      <div className="lp-blend-pair" aria-hidden="true">
-        <div className="lp-blend-side">
-          <span className="lp-mono lp-blend-tag">Before</span>
-          <BlendCard on={on} />
-        </div>
-        <div className="lp-blend-side">
-          <span className="lp-mono lp-blend-tag">After</span>
-          <BlendCard after on={on} />
+      <div className="lp-blend-side" aria-hidden="true">
+        <span className="lp-mono lp-blend-tag">{phase === "before" ? "Before" : phase === "blend" ? "Blending" : "After"}</span>
+        <div className="lp-blend-slot">
+          <BlendCard />
+          <BlendCard ref={work} step={step} swap={swap} />
         </div>
       </div>
     </div>

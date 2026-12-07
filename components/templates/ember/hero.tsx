@@ -43,7 +43,7 @@ export function Hero({ latest }: { latest: { name: string; slug: string } }) {
         </div>
 
         <div className="lp-hero-content">
-          <LinkBadge href={`/docs/${latest.slug}`} parts={[{ text: "New", dot: true }, { text: latest.name, chevron: <Chevron /> }]} start={300} now />
+          <LinkBadge href={`/docs/${latest.slug}`} parts={[{ text: "New" }, { text: latest.name, chevron: <Chevron /> }]} start={300} now joined />
           <Letters as="h1" id="lp-h1" text="Give your AI agent taste." className="lp-display lp-hero-h1" start={450} now />
           <LineRise
             className="lp-lead lp-hero-lead"
@@ -63,7 +63,6 @@ export function Hero({ latest }: { latest: { name: string; slug: string } }) {
           </div>
         </div>
       </div>
-      <i className="lp-railx" aria-hidden="true" />
     </section>
   );
 }

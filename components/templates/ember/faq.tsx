@@ -11,7 +11,7 @@ const FAQS = [
   { q: "What is a Blend prompt?", a: "A prompt that reads your colors, type and spacing, and fits the piece to them." },
   { q: "Do I need any animation package?", a: "No. Each piece imports only React, with its motion written inside." },
   { q: "Does it work on phones?", a: "Yes. Phones skip hover effects; every piece works with tap or drag." },
-  { q: "Does it follow light and dark mode?", a: "Yes. Every piece follows your site's theme, light and dark." },
+  { q: "Does each piece follow light and dark mode?", a: "Yes. Every piece follows your site's theme, light and dark." },
 ];
 
 /** Opens slow (height and fade, 450ms), closes fast (200ms). One open at a time. */
