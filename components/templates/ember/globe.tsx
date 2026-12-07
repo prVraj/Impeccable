@@ -9,10 +9,11 @@
  * - Calm life: it turns once about every 90 seconds.
  * - Pointer (mouse only): the globe tilts toward the pointer on a heavy spring and follows late;
  *   points near the pointer grow and brighten like a lens (in 400ms, out 150ms).
- * - Drag: spins it with momentum that slowly dies away; a new press stops it at once. On touch
- *   only sideways drags spin it, so scrolling always works.
- * - Agents: at most 3 thin ember arcs at a time between two front points, each drawn slowly along
- *   its curve, held, then gone fast.
+ * - It can't be grabbed or dragged (user, 2026-12-07): it only follows the pointer's direction.
+ * - Agents: at most 3 thin ember arcs at a time between two front points, each one a transfer: the
+ *   line draws from the first dot to the second (gentle start, soft landing), rests, then lets go of
+ *   the first dot and gathers into the second, which glows as it takes it in and settles back.
+ *   Nothing just fades away (user, 2026-12-07).
  * - Entrance: points start gathered at the centre and spread out to their places, then the turn
  *   speeds up from nothing.
  * - Reduced motion: a still sphere. Off screen or in a hidden tab, nothing runs.
@@ -36,13 +37,15 @@ const LENS_R = 120; // px around the pointer that act like a lens
 const LENS_GROW = 0.6; // lensed points are 1.6x
 const LENS_IN_MS = 400;
 const LENS_OUT_MS = 150;
-const DRAG_FRICTION_MS = 1100; // spin left after a drag fades by e every this long
 const ENTER_MS = 1600; // points spreading out from the centre
 const SPIN_UP_MS = 1200; // then the turn speeds up from 0
 const ARCS = 3; // never more at once
-const ARC_DRAW_MS = 900;
-const ARC_HOLD_MS = 600;
-const ARC_OUT_MS = 220;
+const ARC_IN_MS = 500; // the arc's opacity comes up while it starts drawing
+const ARC_DRAW_MS = 1800; // the head travels from the first dot to the second
+const ARC_HOLD_MS = 600; // a short rest, the line joining both dots
+const ARC_LEAVE_MS = 1300; // the tail lets go of the first dot and follows the head in
+const ARC_LAND_MS = 500; // the second dot's glow settles back
+const ARC_LIFE_MS = ARC_DRAW_MS + ARC_HOLD_MS + ARC_LEAVE_MS + ARC_LAND_MS;
 const ARC_LIFT = 0.06; // how far an arc rises above the surface at its middle
 const ARC_STEPS = 28;
 const BUCKETS = 16; // depth shades, each a ready-made soft dot
@@ -65,7 +68,9 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
   };
 }
 const easeIn = bezier(0.16, 1, 0.3, 1);
-const easeOut = bezier(0.7, 0, 0.84, 0);
+/** The arcs: a gentle start and a soft landing, for drawing and fading alike. */
+const easeSoft = bezier(0.4, 0, 0.2, 1);
+const easeFade = bezier(0.45, 0, 0.55, 1);
 
 function rgbOf(host: Element, cssVar: string, fallback: [number, number, number]): [number, number, number] {
   const probe = document.createElement("span");
@@ -157,12 +162,10 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let still = reduce.matches;
     let born = -1; // when the entrance began
-    let yaw = 0; // the calm turn plus drags
-    let spin = 0; // rad/ms left over from a drag
+    let yaw = 0; // the calm turn
     let tiltYaw = 0, tiltYawV = 0, tiltPitch = 0, tiltPitchV = 0;
     let aimYaw = 0, aimPitch = 0;
     let px = -1e4, py = -1e4; // pointer in canvas px (far away when none)
-    let dragging = false, dragId = -1, lastX = 0, lastT = 0, dragV = 0;
     const arcs: Arc[] = [];
     let nextArc = 0;
     let last = 0;
@@ -218,11 +221,7 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
       const spinUp = still ? 0 : age < ENTER_MS ? 0 : easeIn(Math.min(1, (age - ENTER_MS) / SPIN_UP_MS));
 
       if (!still) {
-        // Calm turn, plus whatever a drag left behind, slowly dying away.
-        if (!dragging) {
-          yaw += spin * dt;
-          spin *= Math.exp(-dt / DRAG_FRICTION_MS);
-        }
+        // Calm turn.
         yaw += ((Math.PI * 2) / TURN_MS) * dt * spinUp;
         // Heavy spring toward the pointer's tilt.
         const s = dt / 1000;
@@ -270,55 +269,76 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
       if (!still && spinUp > 0.5) {
         if (arcs.length < ARCS && now > nextArc) {
           spawnArc(now);
-          nextArc = now + 700 + rand() * 900;
+          nextArc = now + 900 + rand() * 1100;
         }
+        // A point part way along an arc: u runs 0 (the first dot) to ARC_STEPS (the second).
+        const along = (arc: Arc, u: number) => {
+          const i = Math.min(ARC_STEPS - 1, Math.floor(u));
+          const f = u - i;
+          const p = i * 3;
+          const o = p + 3;
+          project(
+            arc.pts[p] + (arc.pts[o] - arc.pts[p]) * f,
+            arc.pts[p + 1] + (arc.pts[o + 1] - arc.pts[p + 1]) * f,
+            arc.pts[p + 2] + (arc.pts[o + 2] - arc.pts[p + 2]) * f,
+            cy, sy, cp, sp, arcPt, 0, 1,
+          );
+        };
         for (let k = arcs.length - 1; k >= 0; k--) {
           const arc = arcs[k];
           const t = now - arc.t0;
-          if (t > ARC_DRAW_MS + ARC_HOLD_MS + ARC_OUT_MS) {
+          if (t > ARC_LIFE_MS) {
             arcs.splice(k, 1);
             continue;
           }
-          const grow = easeIn(Math.min(1, t / ARC_DRAW_MS));
-          const fade = t > ARC_DRAW_MS + ARC_HOLD_MS ? 1 - easeOut((t - ARC_DRAW_MS - ARC_HOLD_MS) / ARC_OUT_MS) : 1;
-          const upto = grow * ARC_STEPS;
-          const whole = Math.floor(upto);
-          ctx.beginPath();
-          let hx = 0, hy = 0, hz = 0;
-          for (let i = 0; i <= whole + 1 && i <= ARC_STEPS; i++) {
-            let f = 1;
-            if (i === whole + 1) f = upto - whole;
-            const o = i * 3;
-            if (f < 1) {
-              const p = (i - 1) * 3;
-              project(
-                arc.pts[p] + (arc.pts[o] - arc.pts[p]) * f,
-                arc.pts[p + 1] + (arc.pts[o + 1] - arc.pts[p + 1]) * f,
-                arc.pts[p + 2] + (arc.pts[o + 2] - arc.pts[p + 2]) * f,
-                cy, sy, cp, sp, arcPt, 0, 1,
-              );
-            } else project(arc.pts[o], arc.pts[o + 1], arc.pts[o + 2], cy, sy, cp, sp, arcPt, 0, 1);
-            if (i === 0) ctx.moveTo(arcPt[0], arcPt[1]);
-            else ctx.lineTo(arcPt[0], arcPt[1]);
-            hx = arcPt[0];
-            hy = arcPt[1];
-            hz = arcPt[2];
+          // The head travels from the first dot to the second; after a short rest the tail lets go of the
+          // first dot and follows it in, so the whole line ends up gathered on the second dot.
+          const head = easeSoft(Math.min(1, t / ARC_DRAW_MS)) * ARC_STEPS;
+          const tLeave = t - ARC_DRAW_MS - ARC_HOLD_MS;
+          const tail = tLeave > 0 ? easeSoft(Math.min(1, tLeave / ARC_LEAVE_MS)) * ARC_STEPS : 0;
+          const appear = easeFade(Math.min(1, t / ARC_IN_MS));
+          const tLand = tLeave - ARC_LEAVE_MS;
+          if (head - tail > 0.02) {
+            ctx.beginPath();
+            along(arc, tail);
+            ctx.moveTo(arcPt[0], arcPt[1]);
+            for (let i = Math.floor(tail) + 1; i < head; i++) {
+              along(arc, i);
+              ctx.lineTo(arcPt[0], arcPt[1]);
+            }
+            along(arc, head);
+            ctx.lineTo(arcPt[0], arcPt[1]);
+            const depth = Math.max(0.25, Math.min(1, (arcPt[2] + 1) / 2 + 0.2));
+            // as the line shrinks into the second dot it also thins out, so its end is never a pop
+            const shrink = Math.min(1, (head - tail) / (ARC_STEPS * 0.25));
+            ctx.lineCap = "round";
+            ctx.strokeStyle = `rgb(${arcRgb[0]},${arcRgb[1]},${arcRgb[2]})`;
+            ctx.globalAlpha = 0.14 * appear * depth * shrink;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.globalAlpha = 0.85 * appear * depth * (0.35 + 0.65 * shrink);
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
-          const depth = Math.max(0.25, Math.min(1, (hz + 1) / 2 + 0.2));
-          ctx.lineCap = "round";
-          ctx.strokeStyle = `rgb(${arcRgb[0]},${arcRgb[1]},${arcRgb[2]})`;
-          ctx.globalAlpha = 0.14 * fade * depth;
-          ctx.lineWidth = 3;
-          ctx.stroke();
-          ctx.globalAlpha = 0.85 * fade * depth;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          // A small hot head while the arc is still travelling.
-          if (grow < 1) {
-            ctx.globalAlpha = (1 - grow) * 0.9 * fade;
-            ctx.fillStyle = `rgb(${hot[0]},${hot[1]},${hot[2]})`;
+          // A small hot head on the moving front while it travels.
+          along(arc, head);
+          const hx = arcPt[0], hy = arcPt[1];
+          ctx.fillStyle = `rgb(${hot[0]},${hot[1]},${hot[2]})`;
+          if (head < ARC_STEPS) {
+            ctx.globalAlpha = 0.9 * appear;
             ctx.beginPath();
             ctx.arc(hx, hy, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // The second dot takes what arrived: it glows from the moment the head lands, brightest as the
+          // tail comes in, then settles back into the globe.
+          if (t > ARC_DRAW_MS * 0.85) {
+            const rise = easeFade(Math.min(1, (t - ARC_DRAW_MS * 0.85) / 400));
+            const settle = tLand > 0 ? 1 - easeFade(Math.min(1, tLand / ARC_LAND_MS)) : 1;
+            const swell = tLeave > 0 ? 0.4 + 0.6 * easeFade(Math.min(1, tLeave / ARC_LEAVE_MS)) : 0.4;
+            ctx.globalAlpha = 0.9 * rise * settle * swell;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 1.2 + 1.2 * swell * settle, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -365,45 +385,8 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
       aimYaw = aimPitch = 0;
     };
 
-    /* ---------- drag: spin with momentum ---------- */
-    const onDown = (e: PointerEvent) => {
-      if (still || (e.pointerType === "mouse" && e.button !== 0)) return;
-      dragging = true;
-      dragId = e.pointerId;
-      lastX = e.clientX;
-      lastT = performance.now();
-      dragV = 0;
-      spin = 0; // a new press stops the old spin at once
-      cv.setPointerCapture?.(e.pointerId);
-      box.dataset.drag = "";
-    };
-    const onDrag = (e: PointerEvent) => {
-      if (!dragging || e.pointerId !== dragId) return;
-      const now = performance.now();
-      const r = cv.getBoundingClientRect();
-      const scale = r.width / W || 1;
-      const d = (e.clientX - lastX) / scale / R;
-      yaw += d;
-      const dtm = Math.max(1, now - lastT);
-      dragV = dragV * 0.6 + (d / dtm) * 0.4;
-      lastX = e.clientX;
-      lastT = now;
-    };
-    const onUp = (e: PointerEvent) => {
-      if (!dragging || e.pointerId !== dragId) return;
-      dragging = false;
-      // Only keep momentum if the finger was still moving when it lifted.
-      spin = performance.now() - lastT < 80 ? Math.max(-0.004, Math.min(0.004, dragV)) : 0;
-      delete box.dataset.drag;
-    };
-
     hero.addEventListener("pointermove", onMove, { passive: true });
     hero.addEventListener("pointerleave", onLeave, { passive: true });
-    cv.addEventListener("pointerdown", onDown);
-    cv.addEventListener("pointermove", onDrag, { passive: true });
-    cv.addEventListener("pointerup", onUp);
-    cv.addEventListener("pointercancel", onUp);
-    cv.addEventListener("lostpointercapture", onUp);
 
     /* ---------- only while it can be seen ---------- */
     const io = new IntersectionObserver(([e]) => {
@@ -421,7 +404,7 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
       if (still) {
         arcs.length = 0;
         L.fill(0);
-        tiltYaw = tiltPitch = tiltYawV = tiltPitchV = spin = 0;
+        tiltYaw = tiltPitch = tiltYawV = tiltPitchV = 0;
         paintOnce();
       } else wake();
     };
@@ -441,11 +424,6 @@ export function Globe({ host, start = 600 }: { host: RefObject<HTMLElement | nul
       reduce.removeEventListener("change", onReduce);
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
-      cv.removeEventListener("pointerdown", onDown);
-      cv.removeEventListener("pointermove", onDrag);
-      cv.removeEventListener("pointerup", onUp);
-      cv.removeEventListener("pointercancel", onUp);
-      cv.removeEventListener("lostpointercapture", onUp);
     };
   }, [host, start]);
 

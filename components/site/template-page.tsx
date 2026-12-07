@@ -7,6 +7,7 @@ import { LibraryCard } from "@/components/site/library-card";
 import { ArrowUpRight01Icon, CodeIcon } from "@/components/site/hugeicons";
 import { COMPONENTS, GITHUB } from "@/lib/site";
 import type { TemplateInfo } from "@/lib/templates";
+import { TemplateJsonLd } from "@/components/site/json-ld";
 
 /**
  * One template's own page (/templates/<slug>, 2026-12-05). Everything comes from its entry in
@@ -93,6 +94,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
   return (
     <>
       <style>{CSS}</style>
+      <TemplateJsonLd t={t} />
       <DocsLayout page={`/templates/${t.slug}`} backTo="/templates" wide sections={[]}>
         <header className="tpd-in tpd-head mt-4">
           <div className="max-w-2xl">
@@ -119,11 +121,13 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
           {[cover, ...rest].map((s, i) => (
             <li key={s.src} className={`tpd-in ${i === 0 || i === t.shots.length - 1 ? "tpd-wide" : ""}`} style={{ "--i": i + 1 } as CSSProperties}>
               {t.preview ? (
-                <a href={t.preview} target="_blank" rel="noopener noreferrer" className="tpd-shot" aria-label={`${s.alt} Opens the live preview in a new tab.`}>
+                <a href={t.preview} target="_blank" rel="noopener noreferrer" className="tpd-shot">
+                  {/* The picture's own alt text, so search engines can read it too; the link adds where it goes. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  <img src={s.src} alt={s.alt} width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                   <span className="tpd-open text-label-13">
                     Live preview <ArrowUpRight01Icon size={14} />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </span>
                 </a>
               ) : (
@@ -163,7 +167,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {pieces.map((p, n) => (
                 <li key={p.slug} className="flex">
-                  <LibraryCard slug={p.slug} name={p.name} blurb={p.blurb} still={hasStill(p.slug)} index={n} />
+                  <LibraryCard slug={p.slug} name={p.name} blurb={p.blurb} still={hasStill(p.slug)} index={n} heading="h3" />
                 </li>
               ))}
             </ul>

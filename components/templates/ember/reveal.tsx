@@ -6,6 +6,7 @@
  * filled by it, for blocks taller than the screen). With reduced motion everything is simply there.
  */
 
+import { FireIcon } from "@/components/site/hugeicons";
 import {
   createElement,
   useEffect,
@@ -123,7 +124,8 @@ export function Letters({ as = "h2", text, className, start = 0, now, id }: Lett
   );
 }
 
-export type BadgePart = { text: string; dot?: boolean; chevron?: ReactNode };
+/** `mark`: the Ember flame in front of the text, in the CTA ember. */
+export type BadgePart = { text: string; mark?: boolean; chevron?: ReactNode };
 
 /**
  * Type-on for badges and mono labels: the chip frame draws from the left (400ms), then the text
@@ -201,7 +203,7 @@ export function TypeOn({
           playing && phase !== "done" && (phase === "blink" ? pi === parts.length - 1 : shown >= from && (shown < before || pi === parts.length - 1));
         return (
           <span key={pi} className="lp-badge-part" aria-hidden="true">
-            {p.dot ? <span className="lp-badge-dot" /> : null}
+            {p.mark ? <FireIcon size={14} strokeWidth={1.75} className="lp-badge-mark" /> : null}
             <span>
               <span className="lp-type-ch" style={!seen ? { opacity: 0 } : undefined}>
                 {p.text.slice(0, visible)}
@@ -254,57 +256,13 @@ export function LineRise({ text, className, start = 0, now }: { text: string; cl
 }
 
 /**
- * Scroll word reveal: the `lead` sentences are white from the start; the `rest` starts gray and
- * each word turns white as you scroll through the block, tied to scroll position, not to a timer.
- * Reduced motion: all white.
+ * Two-tone statement: the `lead` (the problem) in muted gray, the `rest` (the answer) in white.
+ * Plain text, no motion of its own; the Reveal around it brings it in.
  */
 export function WordScroll({ lead, rest, className }: { lead: string; rest: string; className?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const still = useReducedMotion();
-  const words = rest.split(" ");
-  const [lit, setLit] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (still) {
-      setLit(words.length);
-      return;
-    }
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // Starts when the paragraph's top reaches 80% of the screen, done when its bottom reaches 45%.
-      const from = vh * 0.8;
-      const to = vh * 0.45;
-      const span = r.height + (from - to);
-      const p = Math.min(1, Math.max(0, (from - r.top) / span));
-      setLit(Math.round(p * words.length));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [still, words.length]);
-
   return (
-    <p ref={ref} className={className}>
-      <span className="lp-ws-lead">{lead} </span>
-      {words.map((w, i) => (
-        <span key={i} className="lp-ws-word" data-on={i < lit ? "" : undefined}>
-          {w}
-          {i < words.length - 1 ? " " : null}
-        </span>
-      ))}
+    <p className={className}>
+      <span className="lp-ws-lead">{lead}</span> {rest}
     </p>
   );
 }

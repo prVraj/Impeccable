@@ -18,11 +18,10 @@ export function Section({ id, className, children, label }: { id?: string; class
   );
 }
 
-/** A full-width hairline with the content below it inside the frame (for grids under an intro). */
+/** The grid under an intro, inside the frame. No divider: it belongs to the same section as the intro. */
 export function Band({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={className ? `lp-band ${className}` : "lp-band"}>
-      <i className="lp-railx" aria-hidden="true" />
       <div className="lp-frame">{children}</div>
     </div>
   );
@@ -38,16 +37,16 @@ export function Cell({ as: As = "div", className, children, style, ...rest }: { 
   );
 }
 
-/** The square badge: a 6px ember dot, mono capitals, typed on when seen. */
+/** The square badge: the Ember flame in the CTA ember, mono capitals, typed on when seen (user, 2026-12-07: the logo, not a dot). */
 export function Badge({ text, start, now }: { text: string; start?: number; now?: boolean }) {
-  return <TypeOn className="lp-badge lp-mono" parts={[{ text, dot: true }]} start={start} now={now} />;
+  return <TypeOn className="lp-badge lp-mono" parts={[{ text, mark: true }]} start={start} now={now} />;
 }
 
-/** A badge with two parts that links somewhere (the hero's "NEW | newest item"). */
-export function LinkBadge({ href, parts, start, now }: { href: string; parts: BadgePart[]; start?: number; now?: boolean }) {
+/** A badge with two parts that links somewhere (the hero's "NEW  newest item"). `joined`: no divider between the parts, the second one muted. */
+export function LinkBadge({ href, parts, start, now, joined }: { href: string; parts: BadgePart[]; start?: number; now?: boolean; joined?: boolean }) {
   return (
-    <Link href={href} className="lp-badge-link">
-      <TypeOn className="lp-badge lp-mono" parts={parts} start={start} now={now} />
+    <Link href={href} className="lp-badge-link" target="_blank" rel="noopener noreferrer">
+      <TypeOn className={joined ? "lp-badge lp-badge-joined lp-mono" : "lp-badge lp-mono"} parts={parts} start={start} now={now} />
     </Link>
   );
 }
@@ -101,7 +100,7 @@ export function Cta({ href, children, short, sound = true, quiet, className }: C
 /** A quiet text link with a chevron. */
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="lp-textlink lp-navtext">
+    <Link href={href} className="lp-textlink lp-navtext" target="_blank" rel="noopener noreferrer">
       {children}
       <ArrowRight01Icon size={16} strokeWidth={1.5} className="lp-textlink-chev" />
     </Link>

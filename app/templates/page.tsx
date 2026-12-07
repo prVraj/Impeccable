@@ -6,6 +6,7 @@ import { TEMPLATES, type TemplateInfo } from "@/lib/templates";
 import { pageMetadata } from "@/lib/site";
 import Link from "@/components/site/link";
 import { SITE } from "@/lib/seo";
+import { TemplateListJsonLd } from "@/components/site/json-ld";
 
 /**
  * /templates (2026-12-05): whole pages built from Impeccable UI pieces, free to use. Each card shows the
@@ -15,9 +16,11 @@ import { SITE } from "@/lib/seo";
  */
 const LEDE = "Whole pages built from Impeccable UI pieces, free to use. See each one before you open it.";
 
+const DESCRIPTION = `Free pages built from ${SITE.name} pieces, starting with Ember, a dark landing page template for AI products, with a live preview of each.`;
+
 export const metadata: Metadata = pageMetadata({
   title: `Templates: Free Animated React Page Templates | ${SITE.name}`,
-  description: `Free pages built from ${SITE.name} pieces, starting with Ember, a dark landing page template for AI products, with a live preview of each.`,
+  description: DESCRIPTION,
   path: "/templates",
 });
 
@@ -40,6 +43,7 @@ export default function TemplatesPage() {
   return (
     <>
       <style>{CSS}</style>
+      <TemplateListJsonLd templates={TEMPLATES} description={DESCRIPTION} />
       <DocsLayout page="/templates" wide sections={[]}>
         <div className="mt-4">
           <h1 className="text-heading-32 text-balance sm:text-heading-40">
@@ -89,9 +93,9 @@ function TemplateCard({ t }: { t: TemplateInfo }) {
       <ul className="tpl-shots mt-8">
         {t.shots.slice(0, 3).map((s, i) => (
           <li key={s.src}>
-            <Link href={page} className="tpl-shot" aria-label={`${s.alt} Opens the ${t.name} template page.`}>
+            <Link href={page} className="tpl-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.src} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+              <img src={s.src} alt={s.alt} width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
             </Link>
           </li>
         ))}

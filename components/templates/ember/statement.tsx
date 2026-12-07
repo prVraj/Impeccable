@@ -39,11 +39,10 @@ export function Statement({ count }: { count: number }) {
         <WordScroll
           className="lp-statement lp-statement-text"
           lead="AI can write a button in seconds. It still can't make it feel right."
-          rest="Ember gives your agent motion with taste, one prompt at a time."
+          rest="Ember gives your agent motion with taste, in one prompt."
         />
       </Reveal>
       <div className="lp-band">
-        <i className="lp-railx" aria-hidden="true" />
         <div className="lp-frame">
           <div className="lp-grid lp-stats">
             {stats.map((s, i) => (

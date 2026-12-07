@@ -19,7 +19,7 @@ export function Footer({ columns, talk }: { columns: FooterColumn[]; talk: strin
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="lp-footer-link lp-small" {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <Link href={l.href} className="lp-footer-link lp-small" target="_blank" rel="noopener noreferrer">
                         {l.label}
                       </Link>
                     </li>

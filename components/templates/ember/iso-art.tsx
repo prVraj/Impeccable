@@ -1,8 +1,9 @@
 /**
  * Small isometric line drawings for the Benefits cells: one quiet scene per benefit, thin lines on
  * the dark cell, one ember accent each. They stay still. On desktop hover the scene acts out its
- * benefit once (slow in), and settles back fast when the pointer leaves. Phones and reduced motion
- * get the still drawing. Pure SVG + CSS, no packages.
+ * benefit (slow in), then keeps a quiet loop while the pointer stays: the blocks float a little in
+ * place, the skill file reads and ticks again and again. It settles back when the pointer leaves.
+ * Phones and reduced motion get the still drawing. Pure SVG + CSS, no packages.
  */
 
 import type { CSSProperties, ReactNode } from "react";
@@ -71,6 +72,15 @@ function Art({ label, children, cy }: { label: string; children: ReactNode; cy: 
 
 const d = (ms: number) => ({ "--iso-d": `${ms}ms` }) as CSSProperties;
 
+/** After the hover scene lands, a soft float in place: `lift` px up and back, starting at `at` ms. */
+function Idle({ lift, at, children }: { lift: number; at: number; children: ReactNode }) {
+  return (
+    <g className="iso-idle" style={{ "--bob": `${-lift}px`, "--idle-d": `${at}ms` } as CSSProperties}>
+      {children}
+    </g>
+  );
+}
+
 /* ---------- 1. Install prompt: the prompt runs, the piece drops into its slot in the project ---------- */
 
 export function InstallArt() {
@@ -88,7 +98,9 @@ export function InstallArt() {
       ))}
       {/* the piece */}
       <g className="iso-move iso-drop" style={d(260)}>
-        <Box x={-3} y={5} w={26} d={26} z={40} h={6} className="iso-piece" />
+        <Idle lift={3} at={1200}>
+          <Box x={-3} y={5} w={26} d={26} z={40} h={6} className="iso-piece" />
+        </Idle>
       </g>
       {/* the terminal */}
       <polygon className="iso-panel" points={flat(-40, -40, 80, 50, 78)} />
@@ -108,35 +120,53 @@ export function InstallArt() {
 export function BlendArt() {
   return (
     <Art label="Color and type layers settle onto a card" cy={36}>
-      {/* the card */}
-      <polygon className="iso-plate" points={flat(-50, -35, 100, 70)} />
-      <polygon className="iso-hint-fill" points={flat(-42, -27, 40, 54)} />
-      <line className="iso-hint" {...seg(6, -25, 40, -25)} />
-      <line className="iso-hint" {...seg(6, -15, 30, -15)} />
-      <polygon className="iso-btn" points={flat(8, 14, 32, 12)} style={d(780)} />
-      <Nodes x={-50} y={-35} w={100} d={70} />
+      {/* the card. Once settled, the three layers breathe apart a little: card 2px, type 4px, color 6px,
+          so the gaps between them only ever grow, never close. */}
+      <Idle lift={2} at={1700}>
+        <polygon className="iso-plate" points={flat(-50, -35, 100, 70)} />
+        <polygon className="iso-hint-fill" points={flat(-42, -27, 40, 54)} />
+        <line className="iso-hint" {...seg(6, -25, 40, -25)} />
+        <line className="iso-hint" {...seg(6, -15, 30, -15)} />
+        <polygon className="iso-btn" points={flat(8, 14, 32, 12)} style={d(780)} />
+        <Nodes x={-50} y={-35} w={100} d={70} />
+      </Idle>
       {/* type */}
       <g className="iso-move iso-sink-1" style={d(120)}>
-        <polygon className="iso-layer" points={flat(-50, -35, 100, 70, 38)} />
-        <g transform={plane(-50, -35, 38)}>
-          <text className="iso-type" x={50} y={44} textAnchor="middle">
-            Aa
-          </text>
-        </g>
+        <Idle lift={4} at={1820}>
+          <polygon className="iso-layer" points={flat(-50, -35, 100, 70, 38)} />
+          <g transform={plane(-50, -35, 38)}>
+            <text className="iso-type" x={50} y={44} textAnchor="middle">
+              Aa
+            </text>
+          </g>
+        </Idle>
       </g>
       {/* color */}
       <g className="iso-move iso-sink-2" style={d(0)}>
-        <polygon className="iso-layer" points={flat(-50, -35, 100, 70, 78)} />
-        <polygon className="iso-swatch" points={flat(-38, -22, 18, 18, 78)} />
-        <polygon className="iso-swatch" points={flat(-14, -22, 18, 18, 78)} />
-        <polygon className="iso-swatch iso-swatch-on" points={flat(10, -22, 18, 18, 78)} />
-        <Nodes x={-50} y={-35} w={100} d={70} z={78} />
+        <Idle lift={6} at={1940}>
+          <polygon className="iso-layer" points={flat(-50, -35, 100, 70, 78)} />
+          <polygon className="iso-swatch" points={flat(-38, -22, 18, 18, 78)} />
+          <polygon className="iso-swatch" points={flat(-14, -22, 18, 18, 78)} />
+          <polygon className="iso-swatch iso-swatch-on" points={flat(10, -22, 18, 18, 78)} />
+          <Nodes x={-50} y={-35} w={100} d={70} z={78} />
+        </Idle>
       </g>
     </Art>
   );
 }
 
-/* ---------- 3. Skills: the page is read top to bottom, the checks tick one by one ---------- */
+/* ---------- 3. Skills: the page is read line by line, then the checks tick one by one, on a loop ---------- */
+
+/** The skill file's lines: [y, end x]. The first is the title. */
+const SKILL_LINES: [number, number][] = [
+  [12, 44],
+  [26, 66],
+  [36, 66],
+  [46, 40],
+  [62, 66],
+  [72, 66],
+  [82, 40],
+];
 
 export function SkillsArt() {
   return (
@@ -144,12 +174,18 @@ export function SkillsArt() {
       {/* the skill file */}
       <polygon className="iso-plate" points={flat(-70, -50, 80, 100)} />
       <g transform={plane(-70, -50)}>
-        <line className="iso-ink" x1={10} y1={12} x2={44} y2={12} />
-        {[26, 36, 46, 62, 72, 82].map((y, i) => (
-          <line key={y} className="iso-hint" x1={10} y1={y} x2={i % 3 === 2 ? 40 : 66} y2={y} />
+        {SKILL_LINES.map(([y, x2], i) => (
+          <line key={y} className={i === 0 ? "iso-ink" : "iso-hint"} x1={10} y1={y} x2={x2} y2={y} />
         ))}
-        <g className="iso-move iso-scan" style={d(0)}>
-          <line className="iso-scanline" x1={4} y1={6} x2={76} y2={6} />
+        {/* hover loop: each line loads left to right as the scan line passes it */}
+        {/* .iso-loop fades the whole loop out when the pointer leaves, from wherever it was (no snap) */}
+        <g className="iso-loop">
+          {SKILL_LINES.map(([y, x2], i) => (
+            <line key={`l${y}`} className={`iso-load iso-load-${i}`} x1={10} y1={y} x2={x2} y2={y} pathLength={1} />
+          ))}
+          <g className="iso-scan">
+            <line className="iso-scanline" x1={4} y1={6} x2={76} y2={6} />
+          </g>
         </g>
       </g>
       <Nodes x={-70} y={-50} w={80} d={100} />
@@ -161,7 +197,9 @@ export function SkillsArt() {
         {[0, 1, 2].map((i) => (
           <g key={i} transform={`translate(0 ${12 + i * 20})`}>
             <rect className="iso-check" x={8} y={0} width={9} height={9} />
-            <path className="iso-tick" d="M10 4.5 l2 2 l3.5 -4" pathLength={1} style={d(420 + i * 260)} />
+            <g className="iso-loop">
+              <path className={`iso-tick iso-tick-${i}`} d="M10 4.5 l2 2 l3.5 -4" pathLength={1} />
+            </g>
             <line className="iso-hint" x1={22} y1={4.5} x2={i === 1 ? 32 : 38} y2={4.5} />
           </g>
         ))}
@@ -187,14 +225,16 @@ export function ReactArt() {
         </g>
       ))}
       <g className="iso-move iso-rise" style={d(300)}>
-        <Box x={-22} y={-22} w={44} d={44} h={40} className="iso-core" />
-        <g transform={plane(0, 0, 40)}>
-          {[0, 60, 120].map((r) => (
-            <ellipse key={r} className="iso-atom" cx={0} cy={0} rx={15} ry={5.5} transform={`rotate(${r})`} />
-          ))}
-          <circle className="iso-atom-dot" cx={0} cy={0} r={2} />
-        </g>
-        <Nodes x={-22} y={-22} w={44} d={44} z={40} />
+        <Idle lift={5} at={1250}>
+          <Box x={-22} y={-22} w={44} d={44} h={40} className="iso-core" />
+          <g transform={plane(0, 0, 40)}>
+            {[0, 60, 120].map((r) => (
+              <ellipse key={r} className="iso-atom" cx={0} cy={0} rx={15} ry={5.5} transform={`rotate(${r})`} />
+            ))}
+            <circle className="iso-atom-dot" cx={0} cy={0} r={2} />
+          </g>
+          <Nodes x={-22} y={-22} w={44} d={44} z={40} />
+        </Idle>
       </g>
     </Art>
   );

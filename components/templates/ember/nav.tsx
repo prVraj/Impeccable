@@ -60,7 +60,7 @@ export function Nav({ links }: { links: NavLink[] }) {
           <EmberLogo className="lp-rise" style={{ "--d": "150ms" } as CSSProperties} />
           <nav aria-label="Main" className="lp-nav-links">
             {links.map((l, i) => (
-              <Link key={l.href + l.label} href={l.href} className="lp-nav-link lp-navtext lp-rise" style={{ "--d": `${210 + i * 60}ms` } as CSSProperties}>
+              <Link key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="lp-nav-link lp-navtext lp-rise" style={{ "--d": `${210 + i * 60}ms` } as CSSProperties}>
                 {l.label}
               </Link>
             ))}
@@ -96,7 +96,7 @@ export function Nav({ links }: { links: NavLink[] }) {
       >
         <nav aria-label="Menu" className="lp-sheet-links">
           {links.map((l, i) => (
-            <Link key={l.href + l.label} href={l.href} className="lp-sheet-link lp-h2" style={{ "--i": i } as CSSProperties} onClick={() => setOpen(false)}>
+            <Link key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="lp-sheet-link lp-h2" style={{ "--i": i } as CSSProperties} onClick={() => setOpen(false)}>
               {l.label}
             </Link>
           ))}
