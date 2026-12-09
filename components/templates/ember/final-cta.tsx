@@ -10,7 +10,7 @@ const POINTS = ["Install prompt with every item", "Blend prompt for your design 
 
 export function FinalCta() {
   return (
-    <section className="lp-sec" aria-labelledby="lp-final">
+    <section className="lp-sec lp-sec-joined" aria-labelledby="lp-final">
       <Reveal className="lp-frame lp-final">
         <div className="lp-final-bg" aria-hidden="true">
           <StitchGrid type="full" color="var(--lp-fg)" className="lp-fill lp-final-grid" />
