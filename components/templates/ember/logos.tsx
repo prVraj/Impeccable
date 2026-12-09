@@ -6,7 +6,7 @@
  */
 
 import type { CSSProperties, ReactNode } from "react";
-import { Reveal } from "./reveal";
+import { LiveBox, Reveal } from "./reveal";
 
 const LOGOS: { name: string; mark: ReactNode }[] = [
   {
@@ -76,12 +76,13 @@ export function Logos() {
     <section className="lp-sec lp-logos" aria-label="Teams using Ember">
       <Reveal className="lp-frame lp-logos-row">
         <p className="lp-body lp-logos-cap lp-rise">Trusted by teams at</p>
-        <div className="lp-ticker lp-rise" style={{ "--d": "150ms" } as CSSProperties}>
+        {/* The ticker only runs while it is on screen. */}
+        <LiveBox className="lp-ticker lp-rise" style={{ "--d": "150ms" } as CSSProperties}>
           <ul className="lp-ticker-track">
             {row(false)}
             {row(true)}
           </ul>
-        </div>
+        </LiveBox>
       </Reveal>
       <i className="lp-railx" aria-hidden="true" />
     </section>
