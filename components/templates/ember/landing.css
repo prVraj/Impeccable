@@ -284,18 +284,18 @@ html:has(.lp) {
   margin-inline: var(--lp-L);
 }
 
-/* A section: full width, ends with a full-width hairline, a square where it crosses each rail.
-   That end line is the only divider on the page: a section's parts (hero + logos, a badge intro +
-   its grid) are never split by one. It runs rail to rail and never past the side rails, so the
-   frame always reads as one column of content (user, 2026-12-07). */
+/* A section ends with one hairline across the whole screen, edge to edge, with a square where it
+   crosses each rail (user, 2026-12-09: was rail to rail, read as a line in the middle). Eight sections:
+   hero + logos, why Ember, benefits, features, library, how it works, testimonials + FAQ, closing CTA
+   + footer. A section's own parts (hero + logos, a badge intro + its grid) are never split by it. */
 .lp-sec {
   position: relative;
 }
 .lp-sec::after {
   content: "";
   position: absolute;
-  left: calc(var(--lp-L) - 1px);
-  right: var(--lp-L);
+  left: 0;
+  right: 0;
   bottom: 0;
   height: 1px;
   background: var(--lp-line);
@@ -316,6 +316,12 @@ html:has(.lp) {
 /* The hero and the logo row under it are one section: no line between them. */
 .lp-hero::after {
   content: none;
+}
+/* Testimonials + FAQ, and the closing CTA + footer, are one section each: where the first part ends, its
+   grid only gets its own bottom edge, rail to rail like every grid edge, not a full-width section line. */
+.lp-sec-joined::after {
+  left: calc(var(--lp-L) - 1px);
+  right: var(--lp-L);
 }
 .lp-railx::before,
 .lp-railx::after {
@@ -956,6 +962,10 @@ a.lp-badge {
     translate: -50% 0;
   }
 }
+/* Off screen (or in a background tab) the ticker stands still. */
+.lp-ticker:not([data-live]) .lp-ticker-track {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
   .lp-ticker-track {
     animation: none;
@@ -989,8 +999,10 @@ a.lp-badge {
     gap: 16px;
     padding: 32px 0 24px;
   }
+  /* Centered, like the hero above it. */
   .lp-logos-cap {
     padding-inline: var(--lp-cell-pad);
+    text-align: center;
   }
   .lp-ticker {
     --lp-ticker-fade: 40px;
@@ -1205,6 +1217,15 @@ a.lp-badge {
 }
 .lp-win-bar .lp-mono {
   margin-left: 8px;
+}
+
+/* The terminal's box keeps the room of the finished terminal (min-height set from features.tsx), and the
+   window sits in its middle: the strip opening grows the window inside it, never the page. */
+.lp-term-room {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
 }
 
 /* Row 1: the agent terminal. A character grid: the mark column is 2ch, each line owns its mark. */

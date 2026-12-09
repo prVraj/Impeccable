@@ -62,6 +62,51 @@ export function useInView(ref: RefObject<Element | null>, now = false) {
   return seen;
 }
 
+/**
+ * True only while the element is on screen and the tab is in front (universal rule, user 2026-12-09:
+ * motion runs only while someone can see it, never in the background). It turns on when a quarter of
+ * the element is in view (or it fills half the screen) and off once it has fully left, so a loop never
+ * stops or restarts while any of it is still visible.
+ */
+export function useOnScreen(ref: RefObject<Element | null>) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let inView = false;
+    const update = () => setOn(inView && !document.hidden);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const tall = e.intersectionRect.height >= window.innerHeight * 0.5;
+          if (e.isIntersecting && (e.intersectionRatio >= 0.25 || tall)) inView = true;
+          else if (!e.isIntersecting) inView = false;
+        }
+        update();
+      },
+      { threshold: [0, 0.1, 0.25, 0.5] },
+    );
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [ref]);
+  return on;
+}
+
+/** A block that carries data-live while it is on screen, so its CSS loops can pause off screen (`:not([data-live])`). */
+export function LiveBox({ className, style, children }: { className?: string; style?: CSSProperties; children?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const live = useOnScreen(ref);
+  return (
+    <div ref={ref} className={className} style={style} data-live={live ? "" : undefined}>
+      {children}
+    </div>
+  );
+}
+
 type RevealProps = {
   as?: ElementType;
   className?: string;
