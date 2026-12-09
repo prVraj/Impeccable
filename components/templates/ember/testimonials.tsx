@@ -23,7 +23,7 @@ const QUOTES = [
  */
 export function Testimonials() {
   return (
-    <section className="lp-sec" aria-labelledby="lp-quotes">
+    <section className="lp-sec lp-sec-joined" aria-labelledby="lp-quotes">
       <Intro id="lp-quotes" badge="Testimonials" title="What humans are saying" />
       <Band>
         <Reveal as="ul" className="lp-grid lp-quotes">

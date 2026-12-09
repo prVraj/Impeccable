@@ -6,7 +6,8 @@ export type FooterColumn = { title: string; links: { label: string; href: string
 export function Footer({ columns, talk }: { columns: FooterColumn[]; talk: string }) {
   return (
     <footer className="lp-footer">
-      <div className="lp-sec">
+      {/* One section with the closing CTA: the line over the copyright row stays rail to rail. */}
+      <div className="lp-sec lp-sec-joined">
         <div className="lp-frame lp-footer-top">
           <div className="lp-footer-brand">
             <EmberLogo />
