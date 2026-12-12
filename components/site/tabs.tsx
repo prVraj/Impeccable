@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
-import { Html } from "./html";
+import { Html, PromptBody } from "./html";
 
 /**
  * One tab of a code panel. Either:
@@ -14,8 +14,15 @@ import { Html } from "./html";
  *   is opened. Used for component source files: they're the heaviest part of a docs page
  *   and most visitors never open Code, so they don't ride along with every page and
  *   every prefetch (2026-12-04).
+ * - `prompt`: an Install or Blend prompt (make it with `promptTab` from ./html). The page shows
+ *   only its first lines in a short box; the whole text loads from `src` only when someone
+ *   clicks Copy or "Show full prompt" (2026-12-11).
  */
-export type Tab = { id: string; label: string } & ({ body: ReactNode; copy?: string } | { src: string });
+export type Tab = { id: string; label: string } & (
+  | { body: ReactNode; copy?: string }
+  | { src: string }
+  | { prompt: { src: string; preview: string } }
+);
 
 type CodeFile = { html: string; code: string };
 const files = new Map<string, Promise<CodeFile>>();
@@ -29,6 +36,35 @@ export function preloadCode(src: string) {
     files.set(src, p);
   }
   return p;
+}
+
+const texts = new Map<string, Promise<string>>();
+
+/** Fetch a whole prompt (once; later calls share the same download). */
+export function loadText(src: string) {
+  let p = texts.get(src);
+  if (!p) {
+    p = fetch(src).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+    p.catch(() => texts.delete(src));
+    texts.set(src, p);
+  }
+  return p;
+}
+
+function useText(src: string | undefined, attempt: number) {
+  const [state, setState] = useState<{ src: string; text?: string; failed?: boolean } | null>(null);
+  useEffect(() => {
+    if (!src) return;
+    let live = true;
+    loadText(src).then(
+      (text) => live && setState({ src, text }),
+      () => live && setState({ src, failed: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [src, attempt]);
+  return state?.src === src ? state : null;
 }
 
 function useCode(src: string | undefined) {
@@ -55,10 +91,19 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
   const loaded = useCode(src);
   const bodyRef = useRef<HTMLDivElement>(null);
 
+  // Prompts: a short look until someone asks for the whole text.
+  const prompt = "prompt" in tab ? tab.prompt : undefined;
+  const [opened, setOpened] = useState<string[]>([]);
+  const [attempt, setAttempt] = useState(0); // "Show full prompt" again after a failed load retries
+  const full = useText(prompt && opened.includes(tab.id) ? prompt.src : undefined, attempt);
+  const promptOpen = !!full?.text;
+
   // Hovering another file's tab starts its download, so the switch feels instant.
   const warm = (t: Tab) => "src" in t && preloadCode(t.src);
 
-  const copy = src
+  const copy = prompt
+    ? () => loadText(prompt.src)
+    : src
     ? (loaded?.file?.code ?? "")
     : "copy" in tab && tab.copy !== undefined
       ? tab.copy
@@ -95,17 +140,63 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
       <div
         ref={bodyRef}
         tabIndex={0}
-        aria-busy={src && !loaded ? true : undefined}
-        className="overflow-auto p-4 text-code-13"
+        aria-busy={(src && !loaded) || (prompt && opened.includes(tab.id) && !full) ? true : undefined}
+        className={cx("p-4 text-code-13", prompt && !promptOpen ? "overflow-hidden" : "overflow-auto")}
         style={{ maxHeight, minHeight: src && !loaded?.file ? maxHeight : undefined }}
       >
-        {"body" in tab ? (
+        {prompt ? (
+          promptOpen ? (
+            <PromptBody text={full.text!} />
+          ) : (
+            <PromptPreview
+              text={prompt.preview}
+              loading={opened.includes(tab.id) && !full}
+              failed={!!full?.failed}
+              onOpen={() => {
+                setOpened((o) => (o.includes(tab.id) ? o : [...o, tab.id]));
+                setAttempt((a) => a + 1);
+              }}
+            />
+          )
+        ) : "body" in tab ? (
           tab.body
         ) : loaded?.file ? (
           <Html html={loaded.file.html} />
         ) : loaded?.failed ? (
           <p className="text-copy-14 text-[var(--muted)]">This file didn&apos;t load. Check your connection and open Code again.</p>
         ) : null}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The short look at a prompt: its first lines, fading out, and a button that loads the rest.
+ * The fade is a mask, so it works on any background in light and dark.
+ */
+function PromptPreview({ text, loading, failed, onOpen }: { text: string; loading: boolean; failed: boolean; onOpen: () => void }) {
+  return (
+    <div>
+      <div
+        className="overflow-hidden"
+        style={{ maxHeight: "10rem", maskImage: "linear-gradient(to bottom, #000 35%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 35%, transparent)" }}
+        aria-hidden="true"
+      >
+        <PromptBody text={text} />
+      </div>
+      <p className="sr-only">This is the start of the prompt. Copy puts the whole prompt on your clipboard.</p>
+      {/* Plain text, centered under the faded lines. */}
+      <div className="flex flex-col items-center gap-1 text-center" style={{ marginTop: "0.25rem" }}>
+        <button
+          type="button"
+          onClick={onOpen}
+          disabled={loading}
+          className="press rounded-md px-2 py-1 text-label-12 font-medium text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
+          style={loading ? { opacity: 0.6 } : undefined}
+        >
+          {loading ? "Loading…" : "Show full prompt"}
+        </button>
+        {failed && <span className="text-copy-14 text-[var(--muted)]">It didn&apos;t load. Check your connection and try again.</span>}
       </div>
     </div>
   );
