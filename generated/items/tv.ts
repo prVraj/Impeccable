@@ -40,6 +40,7 @@ export const TV: Record<string, Channel> = {
   "frost-button": lazy(() => import("@/items/frost-button/tv")),
   "tug-of-work-loader": lazy(() => import("@/items/tug-of-work-loader/tv")),
   "liquid-orbit-loader": lazy(() => import("@/items/liquid-orbit-loader/tv")),
+  "stardust-loader": lazy(() => import("@/items/stardust-loader/tv")),
   "loupe-grid": lazy(() => import("@/items/loupe-grid/tv")),
   "isometric-wall": lazy(() => import("@/items/isometric-wall/tv")),
   "velvet-grain": lazy(() => import("@/items/velvet-grain/tv")),

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chip-trace-button",
   "title": "Chip Trace button",
-  "description": "A black button on a hidden circuit board, like a chip: press it and traces draw out from your finger, fading at their ends, until you let go.",
+  "description": "A black button on a hidden circuit board, where traces draw out from your finger while you press and fade when you let go. Use it for one main action.",
   "files": [
     {
       "path": "items/chip-trace-button/chip-trace-button.tsx",

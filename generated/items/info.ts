@@ -33,6 +33,7 @@ import { info as dotBoardButton } from "@/items/dot-board-button/info";
 import { info as frostButton } from "@/items/frost-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
+import { info as stardustLoader } from "@/items/stardust-loader/info";
 import { info as loupeGrid } from "@/items/loupe-grid/info";
 import { info as isometricWall } from "@/items/isometric-wall/info";
 import { info as velvetGrain } from "@/items/velvet-grain/info";
@@ -98,6 +99,7 @@ export const INFO: Record<string, ItemInfo> = {
   "frost-button": frostButton,
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
+  "stardust-loader": stardustLoader,
   "loupe-grid": loupeGrid,
   "isometric-wall": isometricWall,
   "velvet-grain": velvetGrain,
