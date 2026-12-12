@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "peek-list",
   "title": "Peek List",
-  "description": "Point at a row and its picture follows your pointer; a click opens the row like a pop up. Use it for 3 to 8 products, services or features.",
+  "description": "Rows whose picture follows your pointer, and a click opens the row like a pop up. Use it for 3 to 8 products, services or features.",
   "files": [
     {
       "path": "items/peek-list/peek-list.tsx",

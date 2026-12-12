@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chain-testimonials",
   "title": "Chain Testimonials",
-  "description": "Picture cards joined like a chain, and the middle one opens into a review. The chain shifts on its own. Use it on a landing page with 5 to 9 reviews.",
+  "description": "Picture cards joined like a chain, and the middle one opens into a review as the chain moves on its own. Use it on a landing page with 5 to 9 reviews.",
   "files": [
     {
       "path": "items/chain-testimonials/chain-testimonials.tsx",

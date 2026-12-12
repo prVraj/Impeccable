@@ -6,7 +6,7 @@ export const info: ItemInfo = {
   group: "buttons",
   category: "Button",
   // Short line for the docs home, search and family cards.
-  blurb: "A button with twinkling pixels behind its label, a light circling its edge and a click wave.",
+  blurb: "A button with twinkling pixels behind its label and a click wave.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
     "A button with twinkling pixels behind its label, on hover or always on, a light circling its edge and a click wave. Use it for one main action.",

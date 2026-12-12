@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "intent-sidebar",
   "title": "Intent sidebar",
-  "description": "A chat sidebar that reads intent: hover cards that follow you from chat to chat, every file one click away, and submenus that stay open on a diagonal.",
+  "description": "A chat sidebar with hover cards that follow you from chat to chat and submenus that stay open on a diagonal. Use it in an AI chat app with many chats.",
   "files": [
     {
       "path": "items/intent-sidebar/intent-sidebar.tsx",
