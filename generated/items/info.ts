@@ -38,6 +38,9 @@ import { info as isometricWall } from "@/items/isometric-wall/info";
 import { info as velvetGrain } from "@/items/velvet-grain/info";
 import { info as meteorStripes } from "@/items/meteor-stripes/info";
 import { info as stitchGrid } from "@/items/stitch-grid/info";
+import { info as burningGlass } from "@/items/burning-glass/info";
+import { info as heroSections } from "@/items/hero-sections/info";
+import { info as emojiHero } from "@/items/emoji-hero/info";
 import { info as loginPages } from "@/items/login-pages/info";
 import { info as hexLogin } from "@/items/hex-login/info";
 import { info as faqSections } from "@/items/faq-sections/info";
@@ -100,6 +103,9 @@ export const INFO: Record<string, ItemInfo> = {
   "velvet-grain": velvetGrain,
   "meteor-stripes": meteorStripes,
   "stitch-grid": stitchGrid,
+  "burning-glass": burningGlass,
+  "hero-sections": heroSections,
+  "emoji-hero": emojiHero,
   "login-pages": loginPages,
   "hex-login": hexLogin,
   "faq-sections": faqSections,
