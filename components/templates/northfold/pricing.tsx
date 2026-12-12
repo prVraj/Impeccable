@@ -8,7 +8,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Coins01Icon, CheckmarkCircle02Icon } from "./icons";
 import { SettleCounter } from "@/items/settle-counter/settle-counter";
-import { Btn, Intro, Section, jump } from "./parts";
+import { BOOK, Btn, Intro, Section } from "./parts";
 import { Reveal } from "./reveal";
 
 type Mode = "project" | "ongoing";
@@ -124,7 +124,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <Btn href="#contact" variant={p.primary ? "primary" : "secondary"} full className="nf-plan-btn" onClick={(e) => jump(e, "#contact")}>
+              <Btn href={BOOK} variant={p.primary ? "primary" : "secondary"} full className="nf-plan-btn">
                 {p.cta}
               </Btn>
             </div>

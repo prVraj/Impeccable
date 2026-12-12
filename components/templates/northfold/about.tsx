@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { Building03Icon } from "./icons";
-import { Btn, Intro, Section } from "./parts";
+import { BOOK, Btn, Intro, Section } from "./parts";
 import { Reveal } from "./reveal";
 import { Count } from "./count";
 
@@ -24,7 +24,7 @@ export function About() {
         icon={<Building03Icon size={14} />}
         title="Built to ship software that lasts."
         side={
-          <Btn href="#contact" variant="secondary">
+          <Btn href={BOOK} variant="secondary">
             Book a call
           </Btn>
         }

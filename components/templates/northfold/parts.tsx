@@ -8,6 +8,12 @@ import Link from "@/components/site/link";
 import { ArrowRight02Icon } from "./icons";
 import { Reveal, Words } from "./reveal";
 
+/* Every "Book a call" (and the pricing plans' buttons) opens Vraj's booking page in a new tab, so a
+   visitor can schedule a meeting (user, 2026-12-12). The footer's Contact opens an email instead.
+   The email is Vraj's own (user rule, 2026-12-06): every template that shows a contact email uses it. */
+export const EMAIL = "vrajsensei@gmail.com";
+export const BOOK = "https://cal.com/vraj-sensei/talk-to-vraj?overlayCalendar=true";
+
 /**
  * In-page links ("#process") glide to their section (instantly with reduced motion) without
  * adding the hash to the address, so a reload always opens at the top.
@@ -39,10 +45,21 @@ export function Section({ id, className, children, label }: { id?: string; class
 }
 
 /** The pill badge: a 14px icon in faint (or the hero's breathing moss dot) and a small label. */
-export function Badge({ icon, dot, children, className, style }: { icon?: ReactNode; dot?: boolean; children: ReactNode; className?: string; style?: CSSProperties }) {
+/**
+ * A pill label. `beam`: no icon, and a soft line of light glides along its bottom edge (the hero's).
+ * `live`: a green "live" dot at the start, with a soft ring that keeps growing out of it and fading.
+ */
+export function Badge({ icon, beam, live, children, className, style }: { icon?: ReactNode; beam?: boolean; live?: boolean; children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
     <span className={className ? `nf-badge ${className}` : "nf-badge"} style={style}>
-      {dot ? <i className="nf-badge-dot" aria-hidden="true" /> : <span className="nf-badge-icon">{icon}</span>}
+      {beam ? (
+        <span className="nf-badge-beam" aria-hidden="true">
+          <i />
+        </span>
+      ) : (
+        <span className="nf-badge-icon">{icon}</span>
+      )}
+      {live ? <span className="nf-badge-live" aria-hidden="true" /> : null}
       <span>{children}</span>
     </span>
   );
@@ -119,8 +136,18 @@ export function Btn({ children, variant = "primary", href, onClick, arrow = vari
     </>
   );
   if (href) {
+    /* Links that leave the page open in a new tab, so the template stays open behind them. */
+    const away = /^https?:/.test(href);
     return (
-      <Link href={href} className={cls} style={style} data-cta-sound={sound ? "" : undefined} onClick={(e) => (onClick ? onClick(e) : jump(e, href))}>
+      <Link
+        href={href}
+        target={away ? "_blank" : undefined}
+        rel={away ? "noopener noreferrer" : undefined}
+        className={cls}
+        style={style}
+        data-cta-sound={sound ? "" : undefined}
+        onClick={(e) => (onClick ? onClick(e) : jump(e, href))}
+      >
         {inner}
       </Link>
     );

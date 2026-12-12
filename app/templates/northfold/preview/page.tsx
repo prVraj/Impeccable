@@ -3,20 +3,14 @@ import { Newsreader } from "next/font/google";
 import { pageMetadata } from "@/lib/site";
 import { Nav } from "@/components/templates/northfold/nav";
 import { Hero } from "@/components/templates/northfold/hero";
-import { Showcase } from "@/components/templates/northfold/showcase";
 import { Logos } from "@/components/templates/northfold/logos";
 import { About } from "@/components/templates/northfold/about";
 import { Services } from "@/components/templates/northfold/services";
 import { Process } from "@/components/templates/northfold/process";
-import { Why } from "@/components/templates/northfold/why";
-import { Capabilities } from "@/components/templates/northfold/capabilities";
-import { Results } from "@/components/templates/northfold/results";
-import { Industries } from "@/components/templates/northfold/industries";
 import { Work } from "@/components/templates/northfold/work";
 import { Testimonials } from "@/components/templates/northfold/testimonials";
 import { Pricing } from "@/components/templates/northfold/pricing";
 import { Faq } from "@/components/templates/northfold/faq";
-import { Cta } from "@/components/templates/northfold/cta";
 import { Footer } from "@/components/templates/northfold/footer";
 import { SmoothScroll } from "@/components/templates/northfold/smooth-scroll";
 import "@/components/templates/northfold/northfold.css";
@@ -48,20 +42,14 @@ export default function NorthfoldTemplate() {
       <Nav />
       <main className="nf-main">
         <Hero />
-        <Showcase />
         <Logos />
         <About />
         <Services />
         <Process />
-        <Why />
-        <Capabilities />
-        <Results />
-        <Industries />
         <Work />
         <Testimonials />
         <Pricing />
         <Faq />
-        <Cta />
       </main>
       <Footer />
     </div>
