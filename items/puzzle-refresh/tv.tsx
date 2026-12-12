@@ -27,7 +27,7 @@ export default function PuzzleChannel({ onLoop }: ChannelProps) {
         pieces: 30,
         sound: false,
         refresh: () =>
-          // The fresh headline arrives while the pieces lie in the heap.
+          // The fresh headline arrives while the pieces fall.
           new Promise<void>((done) =>
             window.setTimeout(() => {
               setRound((n) => n + 1);
