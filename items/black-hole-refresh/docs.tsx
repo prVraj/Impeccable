@@ -11,7 +11,7 @@ import {
 import { BlackHoleRefreshDemo } from "./demo";
 import { Showcase } from "@/components/site/showcase";
 import { Tabs } from "@/components/site/tabs";
-import { Html, PromptBody } from "@/components/site/html";
+import { Html, promptTab } from "@/components/site/html";
 import { highlight } from "@/lib/highlight";
 import {
   blendPrompt as buildBlendPrompt,
@@ -151,16 +151,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            {
-              id: "install",
-              label: "Install prompt",
-              body: <PromptBody text={installPrompt} />,
-            },
-            {
-              id: "blend",
-              label: "Blend prompt",
-              body: <PromptBody text={blendPrompt} />,
-            },
+            promptTab("black-hole-refresh", "install", installPrompt),
+            promptTab("black-hole-refresh", "blend", blendPrompt),
           ]}
         />
       </DocSection>
