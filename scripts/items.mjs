@@ -194,6 +194,18 @@ write(
     "\n};\n",
 );
 
+// Prompts are built into plain text files at build time (app/prompts/[file]/route.ts), so a
+// docs page carries only a short look at each prompt and Copy fetches the whole text.
+const prompted = items.filter((i) => has(i.slug, "prompts.ts"));
+write(
+  "prompts.ts",
+  HEAD +
+    "type Prompts = { installPrompt: (ts: string) => string; blendPrompt: (ts: string) => string };\n\n" +
+    "export const PROMPTS: Record<string, () => Promise<Prompts>> = {\n" +
+    prompted.map((i) => `  "${i.slug}": () => import("@/items/${i.slug}/prompts"),`).join("\n") +
+    "\n};\n",
+);
+
 // The install list, oldest first, for `pnpm registry:build` (shadcn).
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",

@@ -9,13 +9,35 @@ import { notifyCopy } from "./copy-toast";
  * Every copy also shows a Burning toast at the top center (see copy-toast.tsx): `toast` is its
  * bold title and the gray line under it, saying what was copied.
  */
+/**
+ * Copy text that is still downloading. Safari only lets a page write to the clipboard during
+ * the click itself, so the clipboard is handed the download as a promise and fills in when it
+ * lands. Where that isn't supported, wait for the text, then write it (still within the click's
+ * grace period in those browsers).
+ */
+async function writeLater(text: Promise<string>) {
+  if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
+    try {
+      const blob = text.then((t) => new Blob([t], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+      return;
+    } catch {
+      // fall through: plain text once it has arrived
+    }
+  }
+  await navigator.clipboard.writeText(await text);
+}
+
 export function CopyButton({
   text,
   label = "Copy",
   toast = { title: "Copied", line: "Copied to clipboard." },
 }: {
-  /** What to copy, or a function that reads it at click time (for text that's only on the page). */
-  text: string | (() => string);
+  /**
+   * What to copy, or a function that reads it at click time: text that's only on the page, or
+   * a download that starts on the click (a whole prompt, which the page doesn't carry).
+   */
+  text: string | (() => string | Promise<string>);
   label?: string;
   toast?: { title: string; line: string };
 }) {
@@ -28,7 +50,8 @@ export function CopyButton({
         const value = typeof text === "function" ? text() : text;
         if (!value) return; // nothing to copy yet (a file still loading)
         try {
-          await navigator.clipboard.writeText(value);
+          if (typeof value === "string") await navigator.clipboard.writeText(value);
+          else await writeLater(value);
           setDone(true);
           notifyCopy(toast.title, toast.line);
           setTimeout(() => setDone(false), 1400);
