@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "click-pop",
   "title": "Click Pop",
-  "description": "A small pop at the pointer on every click: burst, ring, particles, crosshair or wavy. Use it once in your layout, in a calm color, for the whole site.",
+  "description": "A small pop at the pointer on every click, as a burst, ring, particles, crosshair or wavy line. Use it once in your layout, in a calm color.",
   "files": [
     {
       "path": "items/click-pop/click-pop.tsx",

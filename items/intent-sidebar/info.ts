@@ -9,7 +9,7 @@ export const info: ItemInfo = {
   blurb: "A chat sidebar with hover cards and menus that know where you are heading.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "A chat sidebar that reads intent: hover cards that follow you from chat to chat, every file one click away, and submenus that stay open on a diagonal.",
+    "A chat sidebar with hover cards that follow you from chat to chat and submenus that stay open on a diagonal. Use it in an AI chat app with many chats.",
   tags: ["Sidebar", "Hover card", "Safe triangle", "Keyboard", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-26 16:30",

@@ -6,10 +6,10 @@ export const info: ItemInfo = {
   group: "interactions",
   category: "Click effect",
   // Short line for the docs home, search and family cards.
-  blurb: "A small pop at the pointer on every click, in five types: burst, ring, particles, crosshair and wavy.",
+  blurb: "A small pop at the pointer on every click, in five types.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "A small pop at the pointer on every click: burst, ring, particles, crosshair or wavy. Use it once in your layout, in a calm color, for the whole site.",
+    "A small pop at the pointer on every click, as a burst, ring, particles, crosshair or wavy line. Use it once in your layout, in a calm color.",
   tags: ["Click effect", "5 types", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-23 18:30",

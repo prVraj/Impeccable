@@ -449,7 +449,7 @@
       "name": "peek-list",
       "type": "registry:component",
       "title": "Peek List",
-      "description": "Point at a row and its picture follows your pointer; a click opens the row like a pop up. Use it for 3 to 8 products, services or features.",
+      "description": "Rows whose picture follows your pointer, and a click opens the row like a pop up. Use it for 3 to 8 products, services or features.",
       "files": [
         {
           "path": "items/peek-list/peek-list.tsx",
@@ -475,7 +475,7 @@
       "name": "click-pop",
       "type": "registry:component",
       "title": "Click Pop",
-      "description": "A small pop at the pointer on every click: burst, ring, particles, crosshair or wavy. Use it once in your layout, in a calm color, for the whole site.",
+      "description": "A small pop at the pointer on every click, as a burst, ring, particles, crosshair or wavy line. Use it once in your layout, in a calm color.",
       "files": [
         {
           "path": "items/click-pop/click-pop.tsx",
@@ -527,7 +527,7 @@
       "name": "peek-index",
       "type": "registry:component",
       "title": "Peek Index",
-      "description": "Numbered rows whose picture or video follows your pointer; a click opens a story with points and a link. Made for 3 to 8 services or products.",
+      "description": "Numbered rows whose picture or video follows your pointer, and a click opens a story with points and a link. Use it for 3 to 8 services or products.",
       "files": [
         {
           "path": "items/peek-index/peek-index.tsx",
@@ -553,7 +553,7 @@
       "name": "chain-testimonials",
       "type": "registry:component",
       "title": "Chain Testimonials",
-      "description": "Picture cards joined like a chain, and the middle one opens into a review. The chain shifts on its own. Use it on a landing page with 5 to 9 reviews.",
+      "description": "Picture cards joined like a chain, and the middle one opens into a review as the chain moves on its own. Use it on a landing page with 5 to 9 reviews.",
       "files": [
         {
           "path": "items/chain-testimonials/chain-testimonials.tsx",
@@ -566,7 +566,7 @@
       "name": "intent-sidebar",
       "type": "registry:component",
       "title": "Intent sidebar",
-      "description": "A chat sidebar that reads intent: hover cards that follow you from chat to chat, every file one click away, and submenus that stay open on a diagonal.",
+      "description": "A chat sidebar with hover cards that follow you from chat to chat and submenus that stay open on a diagonal. Use it in an AI chat app with many chats.",
       "files": [
         {
           "path": "items/intent-sidebar/intent-sidebar.tsx",
@@ -579,7 +579,7 @@
       "name": "velvet-grain",
       "type": "registry:component",
       "title": "Velvet Grain",
-      "description": "A fine grain background you brush like velvet. A heavy, soft brush trails your pointer and the track slowly fills back in. Put it behind a calm hero.",
+      "description": "A fine grain background you brush like velvet, where a soft brush trails your pointer and the track slowly fills back in. Put it behind a calm hero.",
       "files": [
         {
           "path": "items/velvet-grain/velvet-grain.tsx",
@@ -618,7 +618,7 @@
       "name": "chip-trace-button",
       "type": "registry:component",
       "title": "Chip Trace button",
-      "description": "A black button on a hidden circuit board, like a chip: press it and traces draw out from your finger, fading at their ends, until you let go.",
+      "description": "A black button on a hidden circuit board, where traces draw out from your finger while you press and fade when you let go. Use it for one main action.",
       "files": [
         {
           "path": "items/chip-trace-button/chip-trace-button.tsx",
@@ -644,7 +644,7 @@
       "name": "section-rail",
       "type": "registry:component",
       "title": "Section Rail",
-      "description": "A scrolling page where each section's name rises letter by letter from a small list and grows into a big title as the section reaches the top.",
+      "description": "Each section's name rises from a small list and grows into a big title as it reaches the top. Use it on a long page with 4 to 6 sections.",
       "files": [
         {
           "path": "items/section-rail/section-rail.tsx",
@@ -696,7 +696,7 @@
       "name": "burning-glass",
       "type": "registry:component",
       "title": "Burning Glass",
-      "description": "Frosted glass tiles over a slow liquid fire. A ring opens, melts into liquid that the glass bends and reflects, then gathers back, in one calm loop.",
+      "description": "Frosted glass tiles over a slow liquid fire that melts and gathers back in one calm loop. Use it behind a hero with one short headline and a button.",
       "files": [
         {
           "path": "items/burning-glass/burning-glass.tsx",
@@ -715,6 +715,19 @@
           "path": "items/emoji-hero/emoji-hero.tsx",
           "type": "registry:component",
           "target": "components/ui/emoji-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stardust-loader",
+      "type": "registry:component",
+      "title": "Stardust loader",
+      "description": "A progress bar that shifts from sky blue to violet as it fills, then bursts into twinkling stars at 100. Use it for exports, uploads or setup steps.",
+      "files": [
+        {
+          "path": "items/stardust-loader/stardust-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/stardust-loader.tsx"
         }
       ]
     }

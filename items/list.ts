@@ -45,6 +45,7 @@ export const ORDER = [
   // Loaders
   "tug-of-work-loader",
   "liquid-orbit-loader",
+  "stardust-loader",
   // Backgrounds
   "loupe-grid",
   "isometric-wall",

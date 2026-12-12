@@ -6,10 +6,10 @@ export const info: ItemInfo = {
   group: "buttons",
   category: "Button",
   // Short line for the docs home, search and family cards.
-  blurb: "A black button on a hidden circuit board: press it and a few traces draw out around it, stay while you hold, then leave fast.",
+  blurb: "A black button where circuit traces draw out while you press it.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "A black button on a hidden circuit board, like a chip: press it and traces draw out from your finger, fading at their ends, until you let go.",
+    "A black button on a hidden circuit board, where traces draw out from your finger while you press and fade when you let go. Use it for one main action.",
   tags: ["Button", "Click", "Canvas", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-30 12:15",

@@ -35,6 +35,7 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "frost-button": () => import("@/items/frost-button/prompts"),
   "tug-of-work-loader": () => import("@/items/tug-of-work-loader/prompts"),
   "liquid-orbit-loader": () => import("@/items/liquid-orbit-loader/prompts"),
+  "stardust-loader": () => import("@/items/stardust-loader/prompts"),
   "loupe-grid": () => import("@/items/loupe-grid/prompts"),
   "isometric-wall": () => import("@/items/isometric-wall/prompts"),
   "velvet-grain": () => import("@/items/velvet-grain/prompts"),

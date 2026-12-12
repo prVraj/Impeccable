@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "peek-index",
   "title": "Peek Index",
-  "description": "Numbered rows whose picture or video follows your pointer; a click opens a story with points and a link. Made for 3 to 8 services or products.",
+  "description": "Numbered rows whose picture or video follows your pointer, and a click opens a story with points and a link. Use it for 3 to 8 services or products.",
   "files": [
     {
       "path": "items/peek-index/peek-index.tsx",

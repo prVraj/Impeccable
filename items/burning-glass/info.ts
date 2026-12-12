@@ -6,10 +6,10 @@ export const info: ItemInfo = {
   group: "backgrounds",
   category: "Background",
   // Short line for the docs home, search and family cards.
-  blurb: "A wall of frosted glass tiles with a slow liquid fire floating behind it, in one calm loop.",
+  blurb: "Frosted glass tiles over a slow liquid fire, in one calm loop.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "Frosted glass tiles over a slow liquid fire. A ring opens, melts into liquid that the glass bends and reflects, then gathers back, in one calm loop.",
+    "Frosted glass tiles over a slow liquid fire that melts and gathers back in one calm loop. Use it behind a hero with one short headline and a button.",
   tags: ["Background", "WebGL shader", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-12-11 13:30",
