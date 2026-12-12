@@ -12,7 +12,7 @@ import {
 import { PuzzleRefreshDemo } from "./demo";
 import { Showcase } from "@/components/site/showcase";
 import { Tabs } from "@/components/site/tabs";
-import { Html, PromptBody } from "@/components/site/html";
+import { Html, promptTab } from "@/components/site/html";
 import { highlight } from "@/lib/highlight";
 import {
   blendPrompt as buildBlendPrompt,
@@ -58,8 +58,8 @@ export function RefreshButton() {
 const PROPS: [string, string, string][] = [
   [
     "duration",
-    "4000",
-    "Length of the whole refresh, in ms (2500 to 8000). Every step keeps its share of the time.",
+    "5000",
+    "Length of the whole refresh, in ms (2500 to 8000). Every step keeps its share of the time: at 5000 the page breaks in 750ms and the pieces rest 500ms.",
   ],
   [
     "pieces",
@@ -84,7 +84,7 @@ const PROPS: [string, string, string][] = [
   [
     "origin",
     "the middle",
-    "puzzleRefresh() only. Where the cracks start: pass the click event, an element or { x, y }.",
+    "puzzleRefresh() only. The page breaks from the top down; within each row, the pieces nearest this point go first. Pass the click event, an element or { x, y }.",
   ],
   [
     "root",
@@ -94,7 +94,7 @@ const PROPS: [string, string, string][] = [
   [
     "refresh",
     "full page reload",
-    "A refresh that runs while the pieces fall, like router.refresh() or refetching data. If it is slow, the pieces wait in the heap (up to 10s), then the fresh page flies back.",
+    "A refresh that runs while the pieces fall and fly back, like router.refresh() or refetching data. The fresh page is what flies back; if it is still loading when the pieces are home, the page waits for it (up to 10s).",
   ],
 ];
 
@@ -135,9 +135,10 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         preview={<PuzzleRefreshDemo />}
         hint={
           <>
-            The button breaks this whole page into puzzle pieces from where you
-            click: it refreshes while they lie in a heap, then they fly back
-            and click into place. Sound on. The reload keys (F5, Ctrl+R, Cmd+R)
+            The button breaks this whole page into puzzle pieces from the top
+            down, drops them one by one into a heap, and after a short rest
+            they fly back and click into place. The page refreshes while it
+            plays. Sound on. The reload keys (F5, Ctrl+R, Cmd+R)
             play it too, then do a real reload. The browser&apos;s reload button
             and pull-to-refresh on phones still reload straight away. With
             reduced motion on, the page simply fades.
@@ -169,16 +170,8 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         </Lede>
         <Tabs
           tabs={[
-            {
-              id: "install",
-              label: "Install prompt",
-              body: <PromptBody text={installPrompt} />,
-            },
-            {
-              id: "blend",
-              label: "Blend prompt",
-              body: <PromptBody text={blendPrompt} />,
-            },
+            promptTab("puzzle-refresh", "install", installPrompt),
+            promptTab("puzzle-refresh", "blend", blendPrompt),
           ]}
         />
       </DocSection>
@@ -214,7 +207,7 @@ export default async function Docs({ info }: { info: ItemInfo }) {
         />
         <p className="mt-6 mb-4 max-w-prose text-copy-16 text-[var(--muted)]">
           3. A slow site? Pass <Code>refresh</Code> and the page refreshes
-          while the pieces fall. In Next.js, <Code>router.refresh()</Code>{" "}
+          while the pieces fall and fly back. In Next.js, <Code>router.refresh()</Code>{" "}
           loads the fresh page without a full reload, and the fresh page is
           what flies back together.
         </p>
