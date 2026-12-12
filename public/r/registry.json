@@ -691,6 +691,32 @@
           "target": "components/ui/frost-button.tsx"
         }
       ]
+    },
+    {
+      "name": "burning-glass",
+      "type": "registry:component",
+      "title": "Burning Glass",
+      "description": "Frosted glass tiles over a slow liquid fire. A ring opens, melts into liquid that the glass bends and reflects, then gathers back, in one calm loop.",
+      "files": [
+        {
+          "path": "items/burning-glass/burning-glass.tsx",
+          "type": "registry:component",
+          "target": "components/ui/burning-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-hero",
+      "type": "registry:component",
+      "title": "Emoji Hero",
+      "description": "A hero headline whose letters turn into emojis or your own pictures, one by one as it loads and under the pointer. Use it on a playful landing page.",
+      "files": [
+        {
+          "path": "items/emoji-hero/emoji-hero.tsx",
+          "type": "registry:component",
+          "target": "components/ui/emoji-hero.tsx"
+        }
+      ]
     }
   ]
 }
