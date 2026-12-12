@@ -11,7 +11,7 @@ const t = templateBySlug("northfold");
 export const metadata: Metadata = {
   ...pageMetadata({
     title: `Northfold: Free Agency Landing Page Template | ${SITE.name}`,
-    description: "A free, light landing page template for a software agency, built with animated React pieces: a live project chat, stacking feature cards and a calm serif voice.",
+    description: "Free light landing page template for a software agency, made with Next.js and React. A woven hero arc, unfolding services and steps that play. MIT, no sign up.",
     path: "/templates/northfold",
   }),
 };

@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Briefcase01Icon } from "./icons";
-import { Btn, Intro, Section, jump } from "./parts";
+import { BOOK, Btn, Intro, Section } from "./parts";
 import { Reveal, Words, useInView, useReducedMotion } from "./reveal";
 import { Count } from "./count";
 
@@ -113,8 +113,8 @@ export function Work() {
         icon={<Briefcase01Icon size={14} />}
         title="Real products, real results."
         side={
-          <Btn href="#contact" variant="secondary" onClick={(e) => jump(e, "#contact")}>
-            View all work
+          <Btn href={BOOK} variant="secondary">
+            Book a call
           </Btn>
         }
       />
