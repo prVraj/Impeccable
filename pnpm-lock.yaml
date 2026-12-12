@@ -36,6 +36,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.7
         version: 19.2.7(@types/react@19.2.18)
+      agentation:
+        specifier: 3.1.2
+        version: 3.1.2(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       prettier:
         specifier: 3.9.10
         version: 3.9.10
@@ -633,6 +636,17 @@ packages:
       vue:
         optional: true
       vue-router:
+        optional: true
+
+  agentation@3.1.2:
+    resolution: {integrity: sha512-ZZr6PRgX3ussGbvC9NVh5vFfKKFkQyHL6KuxOfBAAM/mJS3bM2XyhZ7wLPakDwU3pqkzq7u6vEfLikFsCOu5+Q==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
         optional: true
 
   ajv-formats@2.1.1:
@@ -2199,6 +2213,11 @@ snapshots:
     optionalDependencies:
       next: 16.4.5(@babel/core@7.29.7)(@types/node@22.20.5)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react: 19.2.9
+
+  agentation@3.1.2(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
+    optionalDependencies:
+      react: 19.2.9
+      react-dom: 19.2.9(react@19.2.9)
 
   ajv-formats@2.1.1(ajv@8.20.0):
     optionalDependencies:
