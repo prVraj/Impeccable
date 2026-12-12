@@ -9,7 +9,7 @@ export const info: ItemInfo = {
   blurb: "Numbered rows whose picture follows your pointer, and open into a story.",
   // Two lines at most: the line under the page title, the meta description and the install description.
   description:
-    "Numbered rows whose picture or video follows your pointer; a click opens a story with points and a link. Made for 3 to 8 services or products.",
+    "Numbered rows whose picture or video follows your pointer, and a click opens a story with points and a link. Use it for 3 to 8 services or products.",
   tags: ["List", "Hover", "Expand", "Video", "No extra packages", "Light + dark", "Mobile"],
   // When it was added (newest shows first in search and on the home page).
   added: "2026-11-24 12:30",

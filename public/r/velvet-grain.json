@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "velvet-grain",
   "title": "Velvet Grain",
-  "description": "A fine grain background you brush like velvet. A heavy, soft brush trails your pointer and the track slowly fills back in. Put it behind a calm hero.",
+  "description": "A fine grain background you brush like velvet, where a soft brush trails your pointer and the track slowly fills back in. Put it behind a calm hero.",
   "files": [
     {
       "path": "items/velvet-grain/velvet-grain.tsx",

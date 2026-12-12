@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "section-rail",
   "title": "Section Rail",
-  "description": "A scrolling page where each section's name rises letter by letter from a small list and grows into a big title as the section reaches the top.",
+  "description": "Each section's name rises from a small list and grows into a big title as it reaches the top. Use it on a long page with 4 to 6 sections.",
   "files": [
     {
       "path": "items/section-rail/section-rail.tsx",
