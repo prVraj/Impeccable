@@ -3,9 +3,9 @@
  * Blend: asks four short questions, then fits it to the brand through the
  * animation's own props and options (the file stays as written). */
 
-const ONE_LINE = `When someone refreshes the page, it doesn't just blink. Cracks run across the screen from where they clicked, cutting it into real jigsaw pieces (round tabs and holes, a new random cut every time). The whole page starts to drop and breaks apart on the way down: each piece comes loose at its own moment, tumbles and lands in a loose heap along the bottom of the screen with a small bounce. The page refreshes while the pieces lie there. Then they lift off one by one in random order, fly back up and click into place, and the page is whole and fresh. About 4 seconds in all, with sound: a crack, a wooden clatter as the pieces land and a small click as each one snaps back.`;
+const ONE_LINE = `When someone refreshes the page, it doesn't just blink. Over 750ms the page cracks into real jigsaw pieces (round tabs and holes, a new random cut every time), row by row from the top down. Then the pieces drop one by one in random order, tumble and land in a loose heap along the bottom of the screen with a small bounce. After a 500ms rest they lift off one by one in random order, fly back up and click into place, and the page is whole and fresh. The page refreshes while all this plays, not after. About 5 seconds in all, with sound: a crack, a wooden clatter as the pieces land and a small click as each one snaps back.`;
 
-const LIMIT = `Good to know before you start: a browser never runs page code once a real reload has begun. So with a full reload, the animation plays first and reloads at the end, asking for the fresh page in the background meanwhile. With a refresh that doesn't reload the page (for example Next.js \`router.refresh()\` or refetching data), the refresh runs while the pieces fall, and the fresh page is what flies back together. It can catch F5, Ctrl+R and Cmd+R and any refresh button in my own UI. The browser's own reload button and pull-to-refresh on phones can't be caught; they still reload straight away. Don't try to work around that.`;
+const LIMIT = `Good to know before you start: a browser never runs page code once a real reload has begun. So with a full reload, the animation plays first and reloads at the end, asking for the fresh page in the background meanwhile. With a refresh that doesn't reload the page (for example Next.js \`router.refresh()\` or refetching data), the refresh runs while the pieces fall and fly back, and the fresh page is what flies back together. It can catch F5, Ctrl+R and Cmd+R and any refresh button in my own UI. The browser's own reload button and pull-to-refresh on phones can't be caught; they still reload straight away. Don't try to work around that.`;
 
 const BUILD = `## Build it
 
@@ -17,7 +17,7 @@ const BUILD = `## Build it
 - Imports that start with \`@/\` use the shadcn alias. Rewrite them to this project's alias, and keep the file layout consistent with its conventions (location, naming, formatting).
 - Keep \`"use client"\` at the top in Next.js App Router projects (it uses effects and browser APIs). In other setups it is harmless.
 - \`<PuzzleRefresh />\` renders nothing. Put it once, as high as possible (in Next.js App Router: \`app/layout.tsx\`, inside \`<body>\`), so the reload keys work on every page.
-- Keep the timeline exactly as written: \`CRACK\` (320ms), \`CRACK_FADE\`, \`FALL\` (880ms), \`BREAK\`, \`HOP\`, \`HOP2\`, \`TURN\`, \`PAUSE\` (420ms), \`LIFT_SPREAD\` (560ms), \`FLIGHT\` (900ms), \`EDGE_OUT\` and \`MAX_WAIT\`, the 4000ms default, the piece counts (56 on wide screens, 46 on tablets, 28 on phones), the tab shape (\`TAB\` 0.1, \`JITTER\` 0.04), the heap (\`STACK\` 0.08) and the sounds (\`LOUDNESS\` 0.7). They are the design: the user asked for motion that is never snappy and never drags.
+- Keep the timeline exactly as written: \`BREAK\` (750ms), \`LOOSEN\` (260ms), \`DROP_SPREAD\` (1100ms), \`FALL\` (620ms), \`HOP\`, \`HOP2\`, \`TURN\`, \`REST\` (500ms), \`LIFT_SPREAD\` (650ms), \`FLIGHT\` (850ms), \`EDGE_OUT\`, \`MAX_WAIT\` and \`FRAME_BUDGET\`, the 5000ms default, the piece counts (56 on wide screens, 46 on tablets, 28 on phones), the tab shape (\`TAB\` 0.1, \`JITTER\` 0.04), the heap (\`STACK\` 0.08) and the sounds (\`LOUDNESS\` 0.7). They are the design: the user asked for motion that is never snappy and never drags.
 - Keep the fallbacks: \`prefers-reduced-motion: reduce\` gives a short fade to the page color, then the refresh, with no pieces and no sound. A second press of the reload key while it plays reloads at once.`;
 
 const HOW = `## How the puzzle works
@@ -25,12 +25,12 @@ const HOW = `## How the puzzle works
 Read this before you touch anything, so you know what the code does and why it must stay as it is.
 
 1. **Cut.** When it starts, it cuts the screen into a grid of real jigsaw pieces: every inner edge gets one round tab, on a random side, with a little random wander, so each run is a new puzzle. Pieces along the screen edges have straight outer sides.
-2. **Copy what is on screen, light.** It copies the page once, keeping in full only what is on screen (anything off screen becomes an empty box of the same size), and checks that the copy lines up with the page; if trimming moved anything, it copies again with less trimmed. Each piece then gets its own copy, holding in full only what shows inside that piece, cut to its outline with \`clip-path\`. Sticky headers, scrolled boxes, canvases and running CSS animations are put back as they are on screen. Until the page drops, the real page still shows between the pieces, so there are no seams.
-3. **The refresh starts at once.** With \`refresh\`, it runs right away, while the pieces fall. Without it, the fresh page is fetched in the background and the page reloads at the end.
-4. **Crack (first 320ms).** Thin lines appear around the pieces, spreading out from where you clicked (\`origin\`), with a crack and a crackle.
-5. **Drop and break (about 0.9s, then a bounce).** The whole page drops as one sheet under one gravity; each piece comes loose at its own moment in the first half of its fall, turns and drifts towards where it will lie, and gains a soft shadow. Lower pieces land first; each lands on whatever already lies below it, bounces twice (a small hop and a smaller one) and settles at its angle, so the heap fills the bottom of the screen with the later pieces on top. Each landing makes a wooden clack.
-6. **Lie there (420ms), or wait.** If \`refresh\` is still loading, the pieces keep lying in the heap for up to 10 seconds. With \`refresh\`, the fresh page is copied into the pieces before they lift.
-7. **Fly home (about 1.5s).** The pieces lift off in random order over 0.56s. Each flight takes 0.9s: straight up off the heap first, then a curve that comes in from just below its place, unwinding to straight, a touch larger mid air as if lifted towards you, easing in and out so it never snaps. It clicks into place with a small click, its shadow and line fade, and when the last one is home the page is whole. With \`refresh\` the real fresh page is underneath; without it the page reloads.
+2. **Copy what is on screen, light.** It copies the page once, keeping in full only what is on screen (anything off screen becomes an empty box of the same size), and checks that the copy lines up with the page; if trimming moved anything, it copies again with less trimmed. Each piece then gets its own copy, holding in full only what shows inside that piece (everything above, below and beside it is an empty box), cut to its outline with \`clip-path\`; a piece whose copy doesn't line up is copied again emptying only what lies below it. The pieces are copied a few per frame (\`FRAME_BUDGET\`), row by row from the top, so the page never freezes on the click. Sticky headers, scrolled boxes, canvases and running CSS animations are put back as they are on screen. Until every piece holds its copy, the real page still shows under the pieces, so there are no seams.
+3. **Break, top to bottom (750ms).** Row by row from the top (within a row, nearest the click first), each piece gets a thin line, sinks a touch, turns a little and shrinks a hair (\`LOOSEN\`, 260ms, slow in), so thin cracks open across the page, with a crack and a crackle.
+4. **The refresh starts once the page is cut.** With \`refresh\`, it runs while the pieces fall and fly back. Without it, the fresh page is fetched in the background and the page reloads at the end.
+5. **Drop, one by one (about 1.1s, then a bounce).** In random order, spread over \`DROP_SPREAD\`, each piece falls under one gravity (a fall from the top takes 620ms), turns and drifts towards where it will lie, and gains a soft shadow. Each lands on whatever already lies below it, bounces twice (a small hop and a smaller one) and settles at its angle; a piece that lands later lies on top. Each landing makes a wooden clack.
+6. **Rest (500ms).** Every piece lies still. With \`refresh\`, the fresh page is copied into the pieces now, while nothing moves.
+7. **Fly home (about 1.5s).** The pieces lift off in random order over 0.65s, even if \`refresh\` is still loading (it keeps loading; the stage waits for it at the end, up to 10 seconds). Each flight takes 0.85s: straight up off the heap first, then a curve that comes in from just below its place, unwinding to straight, a touch larger mid air as if lifted towards you, easing in and out so it never snaps. It clicks into place with a small click, its shadow and line fade, and when the last one is home the page is whole. With \`refresh\` the real fresh page is underneath; without it the page reloads.
 
 Every wait follows the animations' own clock and the motion runs on the GPU, so it stays smooth on phones. Color: the empty screen behind the pieces is the page's own background, and each piece has a thin line (soft black on light pages, soft white on dark ones) and a soft shadow while it moves.`;
 
@@ -54,7 +54,7 @@ Ask nothing else. If I say *skip*, use the reload keys plus any refresh button y
 
 ## Keep it as it is
 
-The way the page breaks and comes back is the design: cracks from the click, real jigsaw pieces with a new cut every time, the page dropping as one sheet and breaking apart on the way down, a loose heap along the bottom with a small bounce, then the pieces lifting off in random order and flying home with a click. Keep the timeline, the cut, the heap, the flight, the sounds and the colors exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
+The way the page breaks and comes back is the design: the page cracking into real jigsaw pieces row by row from the top (a new cut every time), the pieces dropping one by one in random order into a loose heap along the bottom with a small bounce, a short rest, then the pieces lifting off in random order and flying home with a click. Keep the timeline, the cut, the heap, the flight, the sounds and the colors exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file, the line in the root layout and the wiring for the buttons I picked. Don't add packages, change other files, or restyle anything.
 - Don't add demo pieces from the Impeccable website (the "Puzzle this page" button and the dotted card behind it). My users only ever see the puzzle.
@@ -105,7 +105,7 @@ ${HOW}
 ## Check
 
 - It type-checks and the page renders with no console errors.
-- Pressing Cmd+R (Mac) or Ctrl+R / F5 (Windows, Linux), or clicking a button I picked, cracks the page into jigsaw pieces from that spot; the page drops, breaks apart, lands in a heap at the bottom with a small bounce, then the pieces fly back in random order, click into place and the page reloads, about 4 seconds in all. Each run cuts a different puzzle. Pressing the key again while it plays reloads at once.
+- Pressing Cmd+R (Mac) or Ctrl+R / F5 (Windows, Linux), or clicking a button I picked, cracks the page into jigsaw pieces from the top down in 750ms; the pieces drop one by one in random order into a heap at the bottom with a small bounce, rest for 500ms, then fly back in random order, click into place and the page reloads, about 5 seconds in all. Each run cuts a different puzzle. Pressing the key again while it plays reloads at once.
 - At the moment of the crack, the pieces line up with the page exactly, also when the page is scrolled down (sticky headers and sidebars included).
 - It looks right in light and dark mode (check both): the lines around the pieces show on both, and the empty screen is the page's own background.
 - You hear a crack, a clatter as the pieces land and a click as each one snaps back.
@@ -143,10 +143,10 @@ ${LIMIT}
       *Why: phones have no reload keys, so a refresh button is the only way phone users ever see it.*
    2. **Colors?** Keep the page's own background behind the pieces and the soft default line around each piece (default), or use my brand: name which of my existing color variables you'd use for the line (\`edge\`) and, only if my page background isn't already a variable the page uses, for the empty screen (\`background\`). If you found no theme, offer the default or let me paste 1–2 colors.
       *Why: the line around each piece and the empty screen are the only colors it adds, so they decide whether the puzzle feels like my brand.*
-   3. **Speed and sound?** 4 seconds with sound (default), quicker (3s) or slower (5.5s), and sound on or off.
+   3. **Speed and sound?** 5 seconds with sound (default), quicker (3.5s) or slower (6.5s), and sound on or off.
       *Why: people wait this long for their page. Quicker suits a tool people refresh often; slower suits a portfolio that wants to show off. Sound suits a playful site; a quiet office tool may want it off.*
    4. **How should it refresh?** A full page reload at the end (default), or my app's own refresh (for example \`router.refresh()\` or refetching data) running while the pieces fall. Suggest the second if my site is slow or has one.
-      *Why: a full reload can only start after the animation; a refresh while it plays uses those 4 seconds to load, so a slow site feels fast, the fresh page is what flies back, and it keeps what people typed.*
+      *Why: a full reload can only start after the animation; a refresh while it plays uses those 5 seconds to load, so a slow site feels fast, the fresh page is what flies back, and it keeps what people typed.*
    If I say *skip*, use your suggestions.
 3. After I answer, show a brief of about 5 lines: which refresh it takes over, the colors (by my variable names), the speed and sound, the ending, and "everything else is kept as designed". Ask whether to save the brief to \`impeccable.md\` in the project (add a section if the file exists) or keep it in this chat only. Default: chat only.
 4. Build only after I say go.
@@ -164,7 +164,7 @@ Only my answers above may change it, and only through props and options the anim
 
 **Locked**
 
-- Cracks from the click, real jigsaw pieces with a new cut every time, the page dropping as one sheet and breaking apart on the way down, the loose heap with its small bounce, the random lift off and the flight home with a click. The timeline, the piece counts, the cut, the heap, the flight and the sounds stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
+- The top to bottom break into real jigsaw pieces with a new cut every time, the random one by one drop, the loose heap with its small bounce, the 500ms rest, the random lift off and the flight home with a click. The timeline, the piece counts, the cut, the heap, the flight and the sounds stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
 - No new packages, no changes to files other than the component, the root layout and the buttons I picked, and no demo pieces from the Impeccable website (the "Puzzle this page" button and the dotted card behind it).
 
 ## Fastest path
@@ -180,7 +180,7 @@ Apply my answers through the animation's own props and options. Leave out whatev
 
 - **Colors** accept any CSS color, including \`var(--name)\`, and are read when the page cracks, so they follow my light and dark modes and any later rebrand. Pass variable names, never hex codes. If a variable holds bare channels (for example \`222 47% 11%\`), pass \`hsl(var(--name))\`.
 - **Speed, sound and colors** go on the layout component and on each \`puzzleRefresh()\` call, so keys and buttons match.
-- **A refresh while it plays** goes in \`refresh\`, on the layout component (a small client wrapper in Next.js, since it needs the router) and on the buttons. It starts as the page cracks; if it is slow, the pieces wait in the heap until it's done (up to 10s).
+- **A refresh while it plays** goes in \`refresh\`, on the layout component (a small client wrapper in Next.js, since it needs the router) and on the buttons. It starts once the page is cut and loads while the pieces fall and fly back; if it is still loading when they are home, the page waits for it (up to 10s).
 
 \`\`\`tsx
 "use client";
