@@ -2,19 +2,24 @@
 
 import type { CSSProperties } from "react";
 import { StitchGrid } from "@/items/stitch-grid/stitch-grid";
-import { Badge, Btn } from "./parts";
+import { BOOK, Badge, Btn } from "./parts";
 import { Reveal, Words } from "./reveal";
+import { Spiral } from "./spiral";
 
 /**
  * Hero: centered, on a very faint Stitch Grid that is gone before the buttons.
- * Load in: badge (0ms), H1 words (150ms), lead (600ms), buttons (800ms, 80ms apart).
+ * Behind it, a background layer the full width of the page: the spiral arc, a thin slice of a big ring
+ * that crowns just above the lead, runs through the buttons and curves down to the bottom corners
+ * (weaves in from 700ms). It takes no space, so nothing around it moves.
+ * Load in: badge (0ms), H1 words (150ms), lead (600ms), arc (700ms), buttons (800ms, 80ms apart).
  */
 export function Hero() {
   return (
-    <StitchGrid type="fade" size={72} color="color-mix(in srgb, var(--nf-ink) 45%, transparent)" className="nf-hero-grid">
+    <StitchGrid type="fade" size={72} className="nf-hero-grid">
       <Reveal now className="nf-frame nf-hero" as="div">
-        <Badge dot className="nf-fade" style={{ "--d": "0ms" } as CSSProperties}>
-          Now booking projects for 2027
+        <Spiral className="nf-hero-spiral" top=".nf-hero-lead" through=".nf-hero-cta" />
+        <Badge beam live className="nf-fade" style={{ "--d": "0ms" } as CSSProperties}>
+          Accepting 2 more projects for Q1 2027
         </Badge>
         <Words as="h1" text="We build SaaS that big teams trust." className="nf-display" now start={150} />
         <p className="nf-lead nf-hero-lead nf-fade" style={{ "--d": "600ms" } as CSSProperties}>
@@ -25,7 +30,7 @@ export function Hero() {
           <Btn href="#process" variant="secondary" className="nf-rise" style={{ "--d": "800ms" } as CSSProperties}>
             See our process
           </Btn>
-          <Btn href="#contact" className="nf-rise" style={{ "--d": "880ms" } as CSSProperties}>
+          <Btn href={BOOK} className="nf-rise" style={{ "--d": "880ms" } as CSSProperties}>
             Book a call
           </Btn>
         </div>

@@ -2,6 +2,7 @@ import { GROUPS, COMPONENTS, FAMILIES, GITHUB } from "@/lib/site";
 import { ORDER } from "@/items/list";
 import { SITE, absolute } from "@/lib/seo";
 import { BLOGS } from "@/lib/blogs";
+import { TEMPLATES } from "@/lib/templates";
 
 export const dynamic = "force-static";
 
@@ -28,7 +29,7 @@ ${groups.join("\n")}
 ## Blogs
 
 ${BLOGS.map((b) => `- [${b.title}](${absolute(`/blogs/${b.slug}`)}): ${b.description}`).join("\n")}
-
+${TEMPLATES.length ? `\n## Templates\n\nFree page templates made from ${SITE.name} pieces, MIT licensed, each with a live preview.\n\n${TEMPLATES.map((t) => `- [${t.name}](${absolute(`/templates/${t.slug}`)}): ${t.kind}. ${t.description}`).join("\n")}\n` : ""}
 ## Common questions
 
 - **What is ${SITE.name}?** A free, open source library of animated React components: buttons, loaders, backgrounds, page sections, page transitions and small interactions, and skills for AI coding tools. ${ALL_COUNT} pieces in all so far, each designed and tuned by hand.
@@ -43,6 +44,7 @@ ${BLOGS.map((b) => `- [${b.title}](${absolute(`/blogs/${b.slug}`)}): ${b.descrip
 - [Introduction](${absolute("/docs")}): why the library exists, what every item comes with, and how the Install and Blend prompts work.
 - [All components](${absolute("/components")}): every item in one list, newest first, with a picture of each.
 - [Blogs](${absolute("/blogs")}): writing on micro-interactions, motion and craft, with live examples.
+- [Templates](${absolute("/templates")}): free landing page and portfolio templates built from the library, with live previews.
 - [Source code on GitHub](${GITHUB}): the full site and every component, MIT licensed.
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -2,7 +2,7 @@
 
 import Link from "@/components/site/link";
 import { NorthfoldLogo } from "./logo";
-import { jump } from "./parts";
+import { EMAIL, jump } from "./parts";
 
 /* Section links jump in the page; everything else is a placeholder (#), never a real profile. */
 const COLS = [
@@ -20,7 +20,7 @@ const COLS = [
     links: [
       { label: "About", href: "#about" },
       { label: "Careers", href: "#" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: `mailto:${EMAIL}` },
       { label: "FAQ", href: "#faq" },
     ],
   },

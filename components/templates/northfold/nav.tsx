@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import Link from "@/components/site/link";
 import { Cancel01Icon, Menu01Icon } from "@/components/site/hugeicons";
 import { NorthfoldLogo } from "./logo";
-import { Btn, jump } from "./parts";
+import { BOOK, Btn, jump } from "./parts";
 
 const LINKS = [
   { label: "Services", href: "#services" },
@@ -70,10 +70,7 @@ export function Nav() {
           ))}
         </nav>
         <div className="nf-nav-cta">
-          <Btn href="#work" variant="secondary">
-            View work
-          </Btn>
-          <Btn href="#contact">Book a call</Btn>
+          <Btn href={BOOK}>Book a call</Btn>
         </div>
         <button
           ref={button}
@@ -97,10 +94,7 @@ export function Nav() {
           ))}
         </nav>
         <div className="nf-sheet-cta" style={{ "--i": LINKS.length } as CSSProperties}>
-          <Btn href="#work" variant="secondary" full onClick={(e) => pick(e, "#work")}>
-            View work
-          </Btn>
-          <Btn href="#contact" full onClick={(e) => pick(e, "#contact")}>
+          <Btn href={BOOK} full onClick={(e) => pick(e, BOOK)}>
             Book a call
           </Btn>
         </div>
