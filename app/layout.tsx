@@ -9,6 +9,7 @@ import { SiteSearch } from "@/components/site/search";
 import { ClickBurst } from "@/components/site/click-burst";
 import { CtaSound } from "@/components/site/cta-sound";
 import { CopyToaster } from "@/components/site/copy-toast";
+import { DevToolbar } from "@/components/site/dev-toolbar";
 import { SITE } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 import "./globals.css";
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CopyToaster />
         {/* Vercel Web Analytics works only on Vercel (it sets VERCEL=1 while building). */}
         {process.env.VERCEL && <Analytics />}
+        {/* Note-taking toolbar for AI agents (bottom right). Only in `pnpm dev`, never on the live site. */}
+        <DevToolbar />
       </body>
     </html>
   );
