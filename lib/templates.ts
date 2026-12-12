@@ -80,6 +80,33 @@ export const TEMPLATES: TemplateInfo[] = [
       { src: "/templates/northfold/4-pricing.webp", alt: "Northfold's pricing: a One project and Ongoing switch above three plans, Sprint, Build and Partner, each with a short list." },
     ],
   },
+  {
+    slug: "sensei",
+    name: "Sensei",
+    tagline: "A portfolio your visitors can tune",
+    description: "A calm one page portfolio with a panel that lets anyone change its font, color, corners, mood and background. Fill in one file and it’s yours.",
+    kind: "Portfolio",
+    added: "2026-12-12",
+    stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    preview: "/templates/sensei/preview",
+    pieces: ["stitch-grid", "loupe-grid", "meteor-stripes", "velvet-grain"],
+    features: [
+      { title: "A panel that tunes everything", text: "Font, accent, corners, name size, spacing and background, saved for every visitor." },
+      { title: "Four moods", text: "Depth tilts the page toward the pointer, Sketch draws it by hand, Rain beads it with drops, Spotlight follows with a torch." },
+      { title: "Backgrounds from the library", text: "Stitch Grid, Loupe Grid, Meteor Stripes and Velvet Grain, one tap each." },
+      { title: "Copy your look", text: "Tune the page, copy the settings and paste them into one file. That’s your default." },
+      { title: "One file for your content", text: "Your name, bio, links, projects and work all live in content.ts." },
+      { title: "Made for phones too", text: "The panel becomes a bottom sheet. No hover on phones, every part works with tap." },
+      { title: "Respects reduced motion", text: "Moods and entrances go still, and every setting still works." },
+      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+    ],
+    shots: [
+      { src: "/templates/sensei/1-home.webp", alt: "Sensei's home: a name, a two paragraph bio with soft underlined links and two project cards, beside an open Customize panel." },
+      { src: "/templates/sensei/2-panel.webp", alt: "Sensei's Customize panel with its color picker open, a violet accent, rounder corners and a faint dashed grid behind the page." },
+      { src: "/templates/sensei/3-moods.webp", alt: "Sensei drawn by hand on notebook lines, with water drops on the glass and a soft warm glow at the top." },
+      { src: "/templates/sensei/4-work.webp", alt: "Sensei in dark mode on its Selected work tab: three tiles playing the Stardust loader, Emoji Hero and Halo Story." },
+    ],
+  },
 ];
 
 export const templateBySlug = (slug: string) => TEMPLATES.find((t) => t.slug === slug);
