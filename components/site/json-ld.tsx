@@ -190,7 +190,7 @@ export function BlogListJsonLd({ posts, description }: { posts: BlogInfo[]; desc
   );
 }
 
-/** A template's own page (/templates/<slug>): the free source code it is, its cover, and the trail back to /templates. */
+/** A template's own page (/templates/<slug>): the source code it is (free, or Pro), its cover, and the trail back to /templates. */
 export function TemplateJsonLd({ t }: { t: TemplateInfo }) {
   const url = absolute(`/templates/${t.slug}`);
   return (
@@ -206,11 +206,12 @@ export function TemplateJsonLd({ t }: { t: TemplateInfo }) {
             url,
             image: absolute(t.shots[0].src),
             datePublished: t.added,
-            codeRepository: `${GITHUB}/tree/main/components/templates/${t.slug}`,
+            // A Pro template has no public code and no MIT license (its Pro license page comes later).
+            ...(t.pro
+              ? { isAccessibleForFree: false }
+              : { codeRepository: `${GITHUB}/tree/main/components/templates/${t.slug}`, license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true }),
             programmingLanguage: ["TypeScript", "CSS"],
             runtimePlatform: "React",
-            license: "https://opensource.org/licenses/MIT",
-            isAccessibleForFree: true,
             keywords: [`${t.kind.toLowerCase()} template`, ...t.stack].join(", "),
             author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, url: SITE.author.url },
             isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, url: `${SITE.url}/` },

@@ -1,5 +1,7 @@
 /**
- * The templates (2026-12-05). A template is a whole page built from Impeccable UI pieces, free to use.
+ * The templates (2026-12-05). A template is a whole page built from Impeccable UI pieces. Most are free
+ * (MIT); a Pro one (`pro: true`, 2026-12-14) is a one-time purchase under the Pro license, and its source
+ * never reaches the public repo (see .mirror-exclude and scripts/pro-check.mjs).
  * /templates lists them; each one has its own page at /templates/<slug> (made from this entry) with
  * real screenshots (WebP, in public/templates/<slug>/), what's inside and the pieces it uses. Its live
  * preview is a separate page that always opens in a new tab.
@@ -17,6 +19,8 @@ export type TemplateInfo = {
   stack: string[];
   /** The live preview's address (opens in a new tab); empty means "coming soon". */
   preview?: string;
+  /** A paid template: one-time purchase, Pro license, source kept out of the public repo. */
+  pro?: boolean;
   /** Impeccable pieces the template is built from (item slugs). Names come from the library. */
   pieces: string[];
   /** What's inside, one short line each. */
@@ -44,7 +48,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Made for phones too", text: "No hover on phones: every part works with tap, and the menu opens full screen." },
       { title: "Respects reduced motion", text: "With reduced motion on, everything is simply there, still and readable." },
       { title: "Plain CSS, one color", text: "Every class lives in one file. Change the ember tokens and the page follows." },
-      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
     ],
     shots: [
       { src: "/templates/ember/1-hero.webp", alt: "Ember's hero: the headline \"Give your AI agent taste.\" over a glowing globe of red light points, with two dot matrix buttons." },
@@ -71,7 +75,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Numbers that settle", text: "Every number and price settles into place, digit by digit, when it comes into view." },
       { title: "Made for phones too", text: "No hover on phones: every part works with tap, and every section stacks into one column." },
       { title: "Respects reduced motion", text: "With reduced motion on, every screen shows its finished frame, still and readable." },
-      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
     ],
     shots: [
       { src: "/templates/northfold/1-hero.webp", alt: "Northfold's hero: the serif headline \"We build SaaS that big teams trust.\" over a faint woven arc, with See our process and Book a call buttons." },
@@ -89,6 +93,7 @@ export const TEMPLATES: TemplateInfo[] = [
     added: "2026-12-12",
     stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
     preview: "/templates/sensei/preview",
+    pro: true,
     pieces: ["stitch-grid", "loupe-grid", "meteor-stripes", "velvet-grain"],
     features: [
       { title: "A panel that tunes everything", text: "Font, accent, corners, name size, spacing and background, saved for every visitor." },
@@ -98,7 +103,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "One file for your content", text: "Your name, bio, links, projects and work all live in content.ts." },
       { title: "Made for phones too", text: "The panel becomes a bottom sheet. No hover on phones, every part works with tap." },
       { title: "Respects reduced motion", text: "Moods and entrances go still, and every setting still works." },
-      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
+      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
     ],
     shots: [
       { src: "/templates/sensei/1-home.webp", alt: "Sensei's home: a name, a two paragraph bio with soft underlined links and two project cards, beside an open Customize panel." },
