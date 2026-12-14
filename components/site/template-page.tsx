@@ -13,8 +13,14 @@ import { TemplateJsonLd } from "@/components/site/json-ld";
  * One template's own page (/templates/<slug>, 2026-12-05). Everything comes from its entry in
  * lib/templates.ts: name and short lines, the live preview button (always a new tab), real
  * screenshots (wide cover, a pair, wide again), what's inside, and the Impeccable pieces it uses
- * as the same cards as /components. Free: the code button opens its folder on GitHub.
+ * as the same cards as /components. Free: the code button opens its folder on GitHub. Pro (2026-12-14):
+ * no code button (a Buy button comes with payments), and the live preview only when its code is in this
+ * build: the public repo has no Pro source, so there it says "Coming soon" and the screenshots stay.
  */
+
+/** The preview's address, only when its page is part of this build (a public clone has no Pro code). */
+const livePreview = (t: TemplateInfo) =>
+  t.preview && existsSync(join(process.cwd(), "app", t.preview, "page.tsx")) ? t.preview : undefined;
 
 const hasStill = (slug: string) =>
   ["light", "dark"].every((t) => existsSync(join(process.cwd(), "public/previews", `${slug}-${t}.webp`)));
@@ -71,16 +77,16 @@ const CSS = `
 `;
 
 /** The live preview always opens in its own tab, so this page stays open behind it. */
-function PreviewButton({ t, size = "lg" }: { t: TemplateInfo; size?: "md" | "lg" }) {
-  if (!t.preview) {
+function PreviewButton({ preview, size = "lg" }: { preview?: string; size?: "md" | "lg" }) {
+  if (!preview) {
     return (
-      <Button hierarchy="secondary" size={size} disabled trailing={<ArrowUpRight01Icon />}>
-        Live preview soon
+      <Button hierarchy="secondary" size={size} disabled>
+        Coming soon
       </Button>
     );
   }
   return (
-    <Button href={t.preview} target="_blank" rel="noopener noreferrer" size={size} trailing={<ArrowUpRight01Icon />}>
+    <Button href={preview} target="_blank" rel="noopener noreferrer" size={size} trailing={<ArrowUpRight01Icon />}>
       Live preview
     </Button>
   );
@@ -89,6 +95,7 @@ function PreviewButton({ t, size = "lg" }: { t: TemplateInfo; size?: "md" | "lg"
 export function TemplatePage({ t }: { t: TemplateInfo }) {
   const pieces = t.pieces.map((s) => COMPONENTS.find((c) => c.slug === s)).filter((c): c is (typeof COMPONENTS)[number] => !!c);
   const code = `${GITHUB}/tree/main/components/templates/${t.slug}`;
+  const preview = livePreview(t);
   const [cover, ...rest] = t.shots;
 
   return (
@@ -101,7 +108,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
             <p className="flex flex-wrap items-center gap-2 text-label-14 text-[var(--muted)]">
               <span className="text-[var(--fg)]">{t.kind}</span>
               <span aria-hidden="true">·</span>
-              <span>Free, MIT</span>
+              <span>{t.pro ? "Pro license" : "Free, MIT"}</span>
             </p>
             <h1 className="mt-3 text-heading-32 text-balance sm:text-heading-40">
               {t.name} <span className="text-[var(--muted)]">template</span>
@@ -109,10 +116,12 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
             <p className="mt-4 text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{t.description}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <PreviewButton t={t} />
-            <Button href={code} hierarchy="secondary" size="lg" leading={<CodeIcon />}>
-              Get the code
-            </Button>
+            <PreviewButton preview={preview} />
+            {t.pro ? null : (
+              <Button href={code} hierarchy="secondary" size="lg" leading={<CodeIcon />}>
+                Get the code
+              </Button>
+            )}
           </div>
         </header>
 
@@ -120,8 +129,8 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
         <ul className="tpd-shots mt-12">
           {[cover, ...rest].map((s, i) => (
             <li key={s.src} className={`tpd-in ${i === 0 || i === t.shots.length - 1 ? "tpd-wide" : ""}`} style={{ "--i": i + 1 } as CSSProperties}>
-              {t.preview ? (
-                <a href={t.preview} target="_blank" rel="noopener noreferrer" className="tpd-shot">
+              {preview ? (
+                <a href={preview} target="_blank" rel="noopener noreferrer" className="tpd-shot">
                   {/* The picture's own alt text, so search engines can read it too; the link adds where it goes. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.src} alt={s.alt} width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
@@ -176,9 +185,17 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
 
         <section className="tpd-end" aria-label={`Open ${t.name}`}>
           <p className="text-copy-16 text-pretty text-[var(--muted)]">
-            <span className="text-[var(--fg)]">{t.name} is free.</span> Open it, then take the code from GitHub.
+            {t.pro ? (
+              <>
+                <span className="text-[var(--fg)]">{t.name} is a Pro template.</span> A one-time purchase under the Pro license.
+              </>
+            ) : (
+              <>
+                <span className="text-[var(--fg)]">{t.name} is free.</span> Open it, then take the code from GitHub.
+              </>
+            )}
           </p>
-          <PreviewButton t={t} size="md" />
+          <PreviewButton preview={preview} size="md" />
         </section>
       </DocsLayout>
     </>

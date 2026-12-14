@@ -9,12 +9,12 @@ import { SITE } from "@/lib/seo";
 import { TemplateListJsonLd } from "@/components/site/json-ld";
 
 /**
- * /templates (2026-12-05): whole pages built from Impeccable UI pieces, free to use. Each card shows the
+ * /templates (2026-12-05): whole pages built from Impeccable UI pieces, free or Pro (2026-12-14). Each card shows the
  * template's name, what it is, its live preview button (always a new tab) and three screenshots. The
  * name, the screenshots and "See template" open its own page, /templates/<slug>.
  * Linked from the sidebar's Getting started group.
  */
-const LEDE = "Whole pages built from Impeccable UI pieces, free to use. See each one before you open it.";
+const LEDE = "Whole pages built from Impeccable UI pieces, free or Pro. See each one before you open it.";
 
 const DESCRIPTION = `Free pages built from ${SITE.name} pieces, starting with Ember, a dark landing page template for AI products, with a live preview of each.`;
 

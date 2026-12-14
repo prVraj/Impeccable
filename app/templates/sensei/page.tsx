@@ -10,8 +10,8 @@ const t = templateBySlug("sensei");
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: `Sensei: Free React Portfolio Template | ${SITE.name}`,
-    description: "Free portfolio template made with Next.js and React. Visitors can tune its font, color, corners, mood and background, and you fill in one file. MIT.",
+    title: `Sensei: React Portfolio Template | ${SITE.name}`,
+    description: "Pro portfolio template made with Next.js and React. Visitors can tune its font, color, corners, mood and background, and you fill in one file.",
     path: "/templates/sensei",
   }),
 };

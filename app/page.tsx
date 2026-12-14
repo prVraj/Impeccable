@@ -66,7 +66,7 @@ export default function Home() {
         >
           {AUTHOR.name}
         </a>
-        . Free and open source.
+        . The free library is open source.
       </footer>
     </div>
   );
