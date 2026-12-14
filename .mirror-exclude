@@ -1,0 +1,12 @@
+# Paths that never reach the public repo: the mirror robot (.github/workflows/mirror.yml) removes them
+# from every commit before it copies main to the public repo, and scripts/pro-check.mjs (run by
+# `pnpm check`) fails when a Pro item or template has a path missing here.
+# One path per line. A folder ends with "/". Lines starting with "#" are notes.
+
+# Sensei (Pro template, 2026-12-14): its source, its live preview page and its picture script.
+components/templates/sensei/
+app/templates/sensei/preview/
+scripts/sensei-thumbs.mjs
+
+# The mirror robot itself: it only runs in the private repo.
+.github/workflows/mirror.yml
