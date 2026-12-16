@@ -33,6 +33,8 @@ export type ItemInfo = {
   name: string;
   group: Group;
   category?: string;
+  /** A Pro item: members only. Its page and live demo stay public; its code, prompts and install file don't (lib/pro.ts). */
+  pro?: boolean;
   /** Short line for the docs home, search and family cards. */
   blurb: string;
   /** Two lines at most: under the page title, the meta description and the install description. */
@@ -82,7 +84,8 @@ export function logicCount(info: Pick<ItemInfo, "logic">) {
 export type SiteComponent = ItemInfo;
 export type Family = ItemInfo;
 
-const ALL: ItemInfo[] = ORDER.map((slug) => INFO[slug]);
+// The public copy of the repo has no Pro items, so the list may name some that aren't here.
+const ALL: ItemInfo[] = ORDER.map((slug) => INFO[slug]).filter(Boolean);
 
 /**
  * Families: one sidebar entry that opens a page listing all its variants, so a

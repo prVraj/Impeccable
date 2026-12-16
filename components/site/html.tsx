@@ -1,3 +1,4 @@
+import { isProItem } from "@/lib/pro";
 import type { Tab } from "./tabs";
 
 export function Html({ html }: { html: string }) {
@@ -16,12 +17,13 @@ const PREVIEW_CHARS = 700;
  * whole text is a plain file (/prompts/<slug>.<kind>.txt, app/prompts/[file]/route.ts) that
  * loads only when someone copies it or opens it in full. Each prompt holds the full component
  * source, so this keeps about 85 KB of text off every docs page view (2026-12-11).
+ * A Pro item's whole prompt sits under /pro, which only members can open.
  */
 export function promptTab(slug: string, kind: "install" | "blend", text: string): Tab {
   const cut = text.length > PREVIEW_CHARS ? text.slice(0, text.lastIndexOf(" ", PREVIEW_CHARS)) : text;
   return {
     id: kind,
     label: kind === "install" ? "Install prompt" : "Blend prompt",
-    prompt: { src: `/prompts/${slug}.${kind}.txt`, preview: cut },
+    prompt: { src: `${isProItem(slug) ? "/pro" : ""}/prompts/${slug}.${kind}.txt`, preview: cut },
   };
 }

@@ -48,7 +48,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Made for phones too", text: "No hover on phones: every part works with tap, and the menu opens full screen." },
       { title: "Respects reduced motion", text: "With reduced motion on, everything is simply there, still and readable." },
       { title: "Plain CSS, one color", text: "Every class lives in one file. Change the ember tokens and the page follows." },
-      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
+      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
     ],
     shots: [
       { src: "/templates/ember/1-hero.webp", alt: "Ember's hero: the headline \"Give your AI agent taste.\" over a glowing globe of red light points, with two dot matrix buttons." },
@@ -75,7 +75,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Numbers that settle", text: "Every number and price settles into place, digit by digit, when it comes into view." },
       { title: "Made for phones too", text: "No hover on phones: every part works with tap, and every section stacks into one column." },
       { title: "Respects reduced motion", text: "With reduced motion on, every screen shows its finished frame, still and readable." },
-      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
+      { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
     ],
     shots: [
       { src: "/templates/northfold/1-hero.webp", alt: "Northfold's hero: the serif headline \"We build SaaS that big teams trust.\" over a faint woven arc, with See our process and Book a call buttons." },

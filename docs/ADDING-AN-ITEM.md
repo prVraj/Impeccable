@@ -44,3 +44,16 @@ A family page (like Login pages) is one sidebar entry that lists all its variant
 To change an item, open its folder: everything it uses is there. To remove one, delete its folder and its line in `items/list.ts`.
 
 Never edit `generated/`, `public/r/`, `registry.json` or `app/docs/<name>/page.tsx`. They are rewritten every time.
+
+## A Pro item
+
+Its page and live demo stay public. Its code, prompts and install file are for members only: the build
+writes them to `out/pro/`, and the backend checks who may open them. `pnpm check` names any step you miss.
+
+1. In its `info.ts`, add `pro: true`.
+2. In `lib/pro.ts`, add its slug to `PRO_ITEMS`.
+3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit.
+4. In its `docs.tsx`, start its file addresses with `/pro`: `/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`
+   and `/pro/r/<slug>.json`. `promptTab` does this by itself.
+5. It must never have been public: delete `public/r/<slug>.json` and `generated/js/<slug>/` if they exist.
+6. No free item or template may use it, or the public copy of the site stops building.

@@ -8,6 +8,9 @@ components/templates/sensei/
 app/templates/sensei/preview/
 scripts/sensei-thumbs.mjs
 
+# Copies of Pro items' code that the build writes (scripts/build-js.mjs).
+generated/pro/
+
 # The backend (sign-in, accounts, payments; the user's choice, 2026-12-16): its code, its database
 # tables, its map and its Cloudflare settings. The public site builds without them.
 worker/

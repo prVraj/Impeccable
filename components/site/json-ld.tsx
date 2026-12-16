@@ -87,10 +87,10 @@ export function ItemJsonLd({ info }: { info: ItemInfo }) {
             ...(info.kind === "family"
               ? {}
               : {
-                  codeRepository: GITHUB,
+                  // A Pro item has no public code and no MIT license.
+                  ...(info.pro ? { isAccessibleForFree: false } : { codeRepository: GITHUB, license: "https://opensource.org/licenses/MIT" }),
                   programmingLanguage: skill ? "Markdown" : ["TypeScript", "JavaScript"],
                   ...(skill ? {} : { runtimePlatform: "React" }),
-                  license: "https://opensource.org/licenses/MIT",
                   keywords: [info.seo?.keyword, ...info.tags].filter(Boolean).join(", "),
                   author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, url: SITE.author.url },
                 }),

@@ -22,7 +22,11 @@ const order = [...listSrc.slice(listSrc.indexOf("[")).matchAll(/^\s*"([a-z0-9-]+
 const folders = readdirSync(ITEMS).filter((f) => !f.startsWith("_") && statSync(join(ITEMS, f)).isDirectory());
 
 for (const f of folders) if (!order.includes(f)) errors.push(`items/${f}/ is not in items/list.ts. Add "${f}" to the list (or remove the folder).`);
-for (const s of order) if (!folders.includes(s)) errors.push(`items/list.ts names "${s}", but there is no items/${s}/ folder.`);
+// Pro items (lib/pro.ts) are missing from the public copy of the repo, so there they are simply skipped.
+const proSrc = existsSync("lib/pro.ts") ? read("lib/pro.ts") : "";
+const proList = [...(proSrc.match(/PRO_ITEMS[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
+for (const s of order) if (!folders.includes(s) && !proList.includes(s)) errors.push(`items/list.ts names "${s}", but there is no items/${s}/ folder.`);
+for (const s of proList) if (!order.includes(s)) errors.push(`lib/pro.ts lists "${s}" as Pro, but it is not in items/list.ts.`);
 const dupes = order.filter((s, i) => order.indexOf(s) !== i);
 for (const s of dupes) errors.push(`"${s}" is in items/list.ts twice.`);
 
@@ -46,9 +50,11 @@ for (const slug of order.filter((s) => folders.includes(s))) {
     description: field(src, "description"),
     added: field(src, "added"),
     updated: field(src, "updated"),
+    pro: /^\s*pro:\s*true\b/m.test(src),
   };
   items.push(it);
   const where = `items/${slug}/info.ts`;
+  if (it.pro !== proList.includes(slug)) errors.push(it.pro ? `${where}: "pro: true", but "${slug}" is missing from PRO_ITEMS in lib/pro.ts. Add it there.` : `lib/pro.ts lists "${slug}" as Pro, but ${where} has no "pro: true".`);
   if (it.infoSlug !== slug) errors.push(`${where}: slug is "${it.infoSlug}", but the folder is "${slug}". They must match.`);
   for (const k of ["name", "group", "blurb", "description", "added"]) if (!it[k]) errors.push(`${where}: "${k}" is missing.`);
   if (it.name?.includes("-")) errors.push(`${where}: name "${it.name}" has a dash. Write it in plain words with spaces, like "Price slider" (the dash belongs only in the slug).`);
@@ -84,7 +90,12 @@ for (const it of items) {
       for (const fn of ["installPrompt", "blendPrompt"])
         if (!new RegExp(`export function ${fn}\\(`).test(p)) errors.push(`${s}: prompts.ts must export ${fn}().`);
     }
-    if (!existsSync(join("public/r", `${s}.json`)))
+    if (it.pro) {
+      // Pro code is served from /pro only, so nothing of it may sit in or point at the public places.
+      if (existsSync(join("public/r", `${s}.json`))) errors.push(`public/r/${s}.json: ${s} is Pro, so its install file can't be public. Delete it; the build writes /pro/r/${s}.json.`);
+      if (has(s, "docs.tsx") && /["'`](https:\/\/impeccable-ui\.com)?\/(code|prompts|r)\//.test(read(join(ITEMS, s, "docs.tsx"))))
+        errors.push(`items/${s}/docs.tsx: ${s} is Pro, so its code, prompt and install addresses start with /pro (like "/pro/code/${s}.tsx.json").`);
+    } else if (!existsSync(join("public/r", `${s}.json`)))
       warnings.push(`${s}: no install file yet. Run \`pnpm registry:build\` so ${SITE}/r/${s}.json works.`);
     if (!["light", "dark"].every((t) => existsSync(join("public/previews", `${s}-${t}.webp`))))
       warnings.push(`${s}: no still picture for /components yet (its card plays live until then). With the site running, run \`node scripts/previews.mjs\`.`);
@@ -196,7 +207,8 @@ write(
 
 // Prompts are built into plain text files at build time (app/prompts/[file]/route.ts), so a
 // docs page carries only a short look at each prompt and Copy fetches the whole text.
-const prompted = items.filter((i) => has(i.slug, "prompts.ts"));
+// Pro prompts are left out: scripts/pro-files.mjs writes those under /pro.
+const prompted = items.filter((i) => has(i.slug, "prompts.ts") && !i.pro);
 write(
   "prompts.ts",
   HEAD +
@@ -206,13 +218,13 @@ write(
     "\n};\n",
 );
 
-// The install list, oldest first, for `pnpm registry:build` (shadcn).
+// The install list, oldest first, for `pnpm registry:build` (shadcn). Free items only.
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "impeccable",
   homepage: SITE,
   items: items
-    .filter(ships)
+    .filter((i) => ships(i) && !i.pro)
     .sort((a, b) => a.added.localeCompare(b.added))
     .map((i) => ({
       name: i.slug,
