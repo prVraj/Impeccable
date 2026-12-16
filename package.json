@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/items.mjs && node scripts/build-js.mjs && next dev",
-    "dev:full": "pnpm build && pnpm db:local && wrangler dev --port 8787 --var SITE_URL:http://localhost:8787",
-    "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs",
+    "dev:full": "pnpm build && pnpm db:local && wrangler dev --port 8787 --var SITE_URL:http://localhost:8787 --var PAYMENTS_MODE:test",
+    "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs && node scripts/pro-files.mjs && node scripts/pro-check.mjs --built",
     "start": "node scripts/serve.mjs",
     "registry:build": "node scripts/items.mjs && node scripts/build-js.mjs && shadcn build",
     "typecheck": "tsc --noEmit",

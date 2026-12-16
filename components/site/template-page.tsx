@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { BuyButton } from "@/components/site/account/buy-button";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Button } from "@/components/site/button";
 import { LibraryCard } from "@/components/site/library-card";
@@ -14,7 +15,7 @@ import { TemplateJsonLd } from "@/components/site/json-ld";
  * lib/templates.ts: name and short lines, the live preview button (always a new tab), real
  * screenshots (wide cover, a pair, wide again), what's inside, and the Impeccable pieces it uses
  * as the same cards as /components. Free: the code button opens its folder on GitHub. Pro (2026-12-14):
- * no code button (a Buy button comes with payments), and the live preview only when its code is in this
+ * a Buy button instead of the code button (download once bought), and the live preview only when its code is in this
  * build: the public repo has no Pro source, so there it says "Coming soon" and the screenshots stay.
  */
 
@@ -117,7 +118,9 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <PreviewButton preview={preview} />
-            {t.pro ? null : (
+            {t.pro ? (
+              <BuyButton product={t.slug} name={t.name} />
+            ) : (
               <Button href={code} hierarchy="secondary" size="lg" leading={<CodeIcon />}>
                 Get the code
               </Button>
