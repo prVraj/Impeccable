@@ -8,6 +8,8 @@ next-env.d.ts
 # Secrets and scratch files never go to GitHub.
 .env*
 !.env.example
+# Backend keys for local runs (npx wrangler dev). Typed by Vraj only.
+.dev.vars*
 *.pem
 *.key
 *.tmp

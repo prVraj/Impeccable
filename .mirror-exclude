@@ -8,5 +8,12 @@ components/templates/sensei/
 app/templates/sensei/preview/
 scripts/sensei-thumbs.mjs
 
+# The backend (sign-in, accounts, payments; the user's choice, 2026-12-16): its code, its database
+# tables, its map and its Cloudflare settings. The public site builds without them.
+worker/
+migrations/
+docs/BACKEND.md
+wrangler.jsonc
+
 # The mirror robot itself: it only runs in the private repo.
 .github/workflows/mirror.yml
