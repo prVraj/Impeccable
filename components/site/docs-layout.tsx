@@ -20,6 +20,7 @@ import { GroupPeek, type GroupPeekData } from "./group-peek";
 import { ItemPeek, type ItemPeekData } from "./item-peek";
 import { HeaderAscii } from "./header-ascii";
 import { BackButton } from "./back-button";
+import { AccountButton } from "./account/account-button";
 
 /** Stills (public/previews/<slug>-light/-dark.webp) are checked once, when the site is built. */
 const hasStill = (slug: string) =>
@@ -192,7 +193,7 @@ export function DocsLayout({
 /**
  * The tab in the sheet's top right corner, on the frame colour, like a
  * folder tab cut out of the page: Search (with the bulb theme switch
- * hanging under it), GitHub, Talk to Vraj. GitHub and Talk to Vraj show a
+ * hanging under it), GitHub, Talk to Vraj, Sign in. GitHub and Talk to Vraj show a
  * small hint on hover.
  * It stays at the top while the page scrolls.
  */
@@ -241,11 +242,14 @@ function SheetTab() {
             </a>
           </Tooltip>
           <TabDivider />
-          <Tooltip label="Improve your product!" align="end" className="pr-1 pl-3">
+          <Tooltip label="Improve your product!" align="end" className="pr-2 pl-3">
             <Button href={TALK} size="xs" data-cta-sound>
               Talk to Vraj
             </Button>
           </Tooltip>
+          <span className="pr-1">
+            <AccountButton id="tab" />
+          </span>
         </div>
         {/* The sheet's rounded corner under the tab. It sits on the tab's
             bottom line, so the line stops exactly where the curve begins. */}

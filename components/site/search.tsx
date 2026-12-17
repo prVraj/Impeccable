@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/site/link";
 import { useRouter } from "next/navigation";
+import { LEGAL } from "@/lib/legal";
 import { COMPONENTS, FAMILIES, GROUPS, newestFirst, type Group } from "@/lib/site";
 import { cx } from "@/lib/utils";
 import { ArrowTurnBackwardIcon, Cancel01Icon, Clock01Icon, CommandIcon, Search01Icon } from "./hugeicons";
@@ -46,6 +47,20 @@ const ITEMS: Item[] = [
     section: "Getting started",
     haystack: "introduction getting started docs install blend prompts",
   },
+  {
+    href: "/pricing",
+    name: "Pricing",
+    blurb: "What is free, what Pro adds and the paid templates.",
+    section: "Site",
+    haystack: "pricing price cost pro membership plans buy free site",
+  },
+  ...LEGAL.map((l) => ({
+    href: `/${l.slug}`,
+    name: l.name,
+    blurb: l.blurb,
+    section: "Site",
+    haystack: `${l.name} ${l.slug} ${l.blurb} legal policy site`.toLowerCase(),
+  })),
   ...COMPONENTS.map((c) => {
     const section = GROUPS.find((g) => g.id === c.group)?.label ?? "";
     return {

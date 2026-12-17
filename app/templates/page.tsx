@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Button } from "@/components/site/button";
+import { SiteFooter } from "@/components/site/site-footer";
 import { ArrowUpRight01Icon } from "@/components/site/hugeicons";
 import { TEMPLATES, type TemplateInfo } from "@/lib/templates";
 import { pageMetadata } from "@/lib/site";
@@ -58,6 +59,9 @@ export default function TemplatesPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-20">
+          <SiteFooter />
+        </div>
       </DocsLayout>
     </>
   );

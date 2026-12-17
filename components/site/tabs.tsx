@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 import { Html, PromptBody } from "./html";
+import { isProFile, ProNote, useLocked } from "./account/pro-lock";
+import { isMember } from "./account/use-me";
 
 /**
  * One tab of a code panel. Either:
@@ -36,6 +38,11 @@ export function preloadCode(src: string) {
     files.set(src, p);
   }
   return p;
+}
+
+/** Same, for hovering: a Pro item's file starts early only for members, so nobody else asks the backend. */
+export function warmFile(src: string) {
+  if (!isProFile(src) || isMember()) preloadCode(src);
 }
 
 const texts = new Map<string, Promise<string>>();
@@ -88,18 +95,21 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
   const [active, setActive] = useState(tabs[0].id);
   const tab = tabs.find((t) => t.id === active) ?? tabs[0];
   const src = "src" in tab ? tab.src : undefined;
-  const loaded = useCode(src);
+  const promptSrc = "prompt" in tab ? tab.prompt.src : undefined;
+  // A Pro item's code and prompts show a note until a membership opens them.
+  const locked = useLocked(src ?? promptSrc);
+  const loaded = useCode(locked ? undefined : src);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   // Prompts: a short look until someone asks for the whole text.
   const prompt = "prompt" in tab ? tab.prompt : undefined;
   const [opened, setOpened] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(0); // "Show full prompt" again after a failed load retries
-  const full = useText(prompt && opened.includes(tab.id) ? prompt.src : undefined, attempt);
+  const full = useText(prompt && !locked && opened.includes(tab.id) ? prompt.src : undefined, attempt);
   const promptOpen = !!full?.text;
 
   // Hovering another file's tab starts its download, so the switch feels instant.
-  const warm = (t: Tab) => "src" in t && preloadCode(t.src);
+  const warm = (t: Tab) => "src" in t && warmFile(t.src);
 
   const copy = prompt
     ? () => loadText(prompt.src)
@@ -133,18 +143,20 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
             </button>
           ))}
         </div>
-        <CopyButton text={copy} toast={copyToast(tab.label)} />
+        {!locked && <CopyButton text={copy} toast={copyToast(tab.label)} />}
       </div>
       {/* tabIndex: keyboard users can focus the box and scroll it with the arrow keys.
           A file still on its way keeps the box at full height, so nothing below jumps. */}
       <div
         ref={bodyRef}
         tabIndex={0}
-        aria-busy={(src && !loaded) || (prompt && opened.includes(tab.id) && !full) ? true : undefined}
-        className={cx("p-4 text-code-13", prompt && !promptOpen ? "overflow-hidden" : "overflow-auto")}
+        aria-busy={(src && !locked && !loaded) || (prompt && opened.includes(tab.id) && !full) ? true : undefined}
+        className={cx("p-4 text-code-13", locked && "grid items-center", prompt && !locked && !promptOpen ? "overflow-hidden" : "overflow-auto")}
         style={{ maxHeight, minHeight: src && !loaded?.file ? maxHeight : undefined }}
       >
-        {prompt ? (
+        {locked ? (
+          <ProNote what={prompt ? "The prompt" : "The code"} />
+        ) : prompt ? (
           promptOpen ? (
             <PromptBody text={full.text!} />
           ) : (

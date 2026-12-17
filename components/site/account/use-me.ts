@@ -4,7 +4,8 @@
 // the backend: /api/me is called only when the small iu_in cookie is there (set at sign-in). One
 // call per page load, shared by everything on the page.
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { MEMBERSHIP } from "@/lib/pro";
 
 export type Purchase = {
   /** "pro" for the membership, a template's slug for a template. */
@@ -37,9 +38,12 @@ function set(next: MeState) {
   return next;
 }
 
+/** The small cookie that says "someone is signed in here". It holds nothing secret. */
+const hasFlag = () => /(?:^|; )iu_in=1/.test(document.cookie);
+
 /** Asks again (after a purchase, for example). Signed out: answers without any request. */
 export function refreshMe(): Promise<MeState> {
-  if (!/(?:^|; )iu_in=1/.test(document.cookie)) return Promise.resolve(set({ status: "out", me: null }));
+  if (!hasFlag()) return Promise.resolve(set({ status: "out", me: null }));
   asking ??= fetch("/api/me", { cache: "no-store" })
     .then(async (r): Promise<MeState> => {
       if (r.ok) return { status: "in", me: (await r.json()) as Me };
@@ -66,3 +70,21 @@ export function useMe(): MeState {
   }, []);
   return now;
 }
+
+/**
+ * True for the moment between the page showing up and the answer arriving, for someone who is signed
+ * in. Screens use it to wait quietly instead of flashing "Sign in" at them. False in the static page.
+ */
+export function useArriving(): boolean {
+  const { status } = useMe();
+  const [flagged, setFlagged] = useState(false);
+  useEffect(() => setFlagged(hasFlag()), []);
+  return flagged && status === "loading";
+}
+
+const opensPro = (s: MeState) => s.status === "in" && s.me.entitlements.some((e) => e.product === MEMBERSHIP && e.open);
+
+/** Does this person's membership open Pro items right now? */
+export const useMember = () => opensPro(useMe());
+/** The same answer outside a component (before starting a download, for example). */
+export const isMember = () => opensPro(state);
