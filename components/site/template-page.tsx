@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { BuyButton } from "@/components/site/account/buy-button";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Button } from "@/components/site/button";
+import Link from "@/components/site/link";
 import { LibraryCard } from "@/components/site/library-card";
 import { ArrowUpRight01Icon, CodeIcon } from "@/components/site/hugeicons";
 import { COMPONENTS, GITHUB } from "@/lib/site";
@@ -119,7 +120,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <PreviewButton preview={preview} />
             {t.pro ? (
-              <BuyButton product={t.slug} name={t.name} />
+              <BuyButton product={t.slug} label={`Buy ${t.name}`} back={`/templates/${t.slug}`} />
             ) : (
               <Button href={code} hierarchy="secondary" size="lg" leading={<CodeIcon />}>
                 Get the code
@@ -190,7 +191,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
           <p className="text-copy-16 text-pretty text-[var(--muted)]">
             {t.pro ? (
               <>
-                <span className="text-[var(--fg)]">{t.name} is a Pro template.</span> A one-time purchase under the Pro license.
+                <span className="text-[var(--fg)]">{t.name} is a Pro template.</span> A one-time purchase under the <Link href="/license" className="text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4">Pro license</Link>.
               </>
             ) : (
               <>

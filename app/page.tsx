@@ -4,7 +4,8 @@ import { BrowseButton } from "@/components/site/browse-button";
 import { Header } from "@/components/site/header";
 import { IMac } from "@/components/site/imac";
 import { Arrow, GitHub } from "@/components/site/icons";
-import { AUTHOR, GITHUB, newestFirst, pageMetadata } from "@/lib/site";
+import { SiteFooter } from "@/components/site/site-footer";
+import { GITHUB, newestFirst, pageMetadata } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 import { SiteJsonLd } from "@/components/site/json-ld";
 
@@ -56,18 +57,9 @@ export default function Home() {
           <IMac />
         </div>
       </main>
-      <footer className="relative px-4 pb-6 text-center text-label-12 text-[var(--muted)]">
-        Built by{" "}
-        <a
-          href={AUTHOR.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--fg)]"
-        >
-          {AUTHOR.name}
-        </a>
-        . The free library is open source.
-      </footer>
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6">
+        <SiteFooter />
+      </div>
     </div>
   );
 }

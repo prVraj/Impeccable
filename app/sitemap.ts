@@ -3,6 +3,7 @@ import { COMPONENTS, FAMILIES, type ItemInfo } from "@/lib/site";
 import { absolute, isoDay } from "@/lib/seo";
 import { BLOGS } from "@/lib/blogs";
 import { TEMPLATES } from "@/lib/templates";
+import { LEGAL } from "@/lib/legal";
 
 // Built once at build time, like every page (the site is exported as plain files).
 export const dynamic = "force-static";
@@ -28,5 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The templates and each template's own page (never their live previews, which are made-up brands).
     ...(TEMPLATES.length ? [{ url: absolute("/templates"), lastModified: TEMPLATES.map((t) => t.added).sort().at(-1) }] : []),
     ...TEMPLATES.map((t) => ({ url: absolute(`/templates/${t.slug}`), lastModified: t.added })),
+    // Pricing and the legal pages. /signin and /account stay out: they are personal.
+    ...["pricing", ...LEGAL.map((l) => l.slug)].map((p) => ({ url: absolute(`/${p}`) })),
   ];
 }

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { BurningScreen } from "@/items/burning-screen/burning-screen";
-import { themeScript } from "@/components/site/theme-toggle";
+import { themeScript } from "@/components/site/theme-script";
 import { redrawScript } from "@/components/site/page-redraw-script";
 import { InlineScript } from "@/components/site/inline-script";
 import { SiteSearch } from "@/components/site/search";

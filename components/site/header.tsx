@@ -3,6 +3,7 @@ import { cx } from "@/lib/utils";
 import { Mark } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
+import { AccountButton } from "./account/account-button";
 import { SearchTrigger } from "./search";
 
 export function Header({ className }: { className?: string }) {
@@ -25,6 +26,10 @@ export function Header({ className }: { className?: string }) {
               <SearchTrigger />
             </div>
             <SearchTrigger compact className="relative z-10 sm:hidden" />
+          </div>
+          {/* Desktop (the home page). Smaller screens have it in the menu. */}
+          <div className="hidden lg:block">
+            <AccountButton id="bar" />
           </div>
           <MobileMenu />
         </div>

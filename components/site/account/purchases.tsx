@@ -6,9 +6,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/site/button";
+import Link from "@/components/site/link";
 import { MEMBERSHIP, templateZip } from "@/lib/pro";
-import { openPortal, signInPath } from "./actions";
-import { refreshMe, useMe, type Purchase } from "./use-me";
+import { openPortal } from "./actions";
+import { refreshMe, type Me, type Purchase } from "./use-me";
 
 const EVERY_MS = 2000;
 const TRIES = 30; // one minute
@@ -30,8 +31,7 @@ function line(p: Purchase) {
 type Waiting = { product: string; state: "waiting" | "here" | "slow" | "failed" };
 
 /** `names`: what each template is called, by its slug. */
-export function Purchases({ names }: { names: Record<string, string> }) {
-  const { status, me } = useMe();
+export function Purchases({ names, me }: { names: Record<string, string>; me: Me }) {
   const [waiting, setWaiting] = useState<Waiting | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string>();
@@ -78,31 +78,9 @@ export function Purchases({ names }: { names: Record<string, string> }) {
     }
   }
 
-  if (status === "loading") return <p className="text-copy-16 text-[var(--muted)]">Loading your account…</p>;
-  if (status === "out") {
-    return (
-      <div className="flex flex-col items-start gap-4">
-        <p className="text-copy-16 text-[var(--muted)]">Sign in to see what you bought.</p>
-        <Button href={signInPath("/account")}>Sign in</Button>
-      </div>
-    );
-  }
-  if (status === "error") {
-    return (
-      <div className="flex flex-col items-start gap-4">
-        <p className="text-copy-16 text-[var(--muted)]">Your account didn&apos;t load. Check your connection and try again.</p>
-        <Button hierarchy="secondary" onClick={() => void refreshMe()}>
-          Try again
-        </Button>
-      </div>
-    );
-  }
-
-  const bought = me!.entitlements;
+  const bought = me.entitlements;
   return (
     <div className="flex flex-col gap-8">
-      <p className="text-copy-16 text-[var(--muted)]">Signed in as {me!.user.email}.</p>
-
       {waiting ? (
         <p role="status" className="text-copy-16 text-pretty text-[var(--fg)]">
           {waiting.state === "waiting" && `Waiting for your payment to arrive. ${called(waiting.product)} opens here in a moment…`}
@@ -137,7 +115,7 @@ export function Purchases({ names }: { names: Record<string, string> }) {
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-copy-16 text-[var(--muted)]">Nothing yet.</p>
+          <p className="mt-2 text-copy-16 text-[var(--muted)]">Nothing yet. See <Link href="/pricing" className="text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4">what Pro adds</Link>.</p>
         )}
       </section>
 

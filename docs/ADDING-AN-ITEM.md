@@ -54,6 +54,7 @@ writes them to `out/pro/`, and the backend checks who may open them. `pnpm check
 2. In `lib/pro.ts`, add its slug to `PRO_ITEMS`.
 3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit.
 4. In its `docs.tsx`, start its file addresses with `/pro`: `/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`
-   and `/pro/r/<slug>.json`. `promptTab` does this by itself.
+   and `/pro/r/<slug>.json`. `promptTab` does this by itself. Its Code and Prompts tabs then show "This is a Pro item" to
+   everyone but members, and the install command hides.
 5. It must never have been public: delete `public/r/<slug>.json` and `generated/js/<slug>/` if they exist.
 6. No free item or template may use it, or the public copy of the site stops building.

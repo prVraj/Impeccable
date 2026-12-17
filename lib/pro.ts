@@ -11,6 +11,12 @@ export const PRO_ITEMS: readonly string[] = [];
 /** Pro templates (lib/templates.ts has `pro: true`). Each is its own one-time purchase. */
 export const PRO_TEMPLATES: readonly string[] = ["sensei"];
 
+/**
+ * The prices shown on the site, before tax. The payment service charges what its own dashboard says,
+ * so change both together. Missing here: the page says the price shows at checkout.
+ */
+export const PRICES: Readonly<Record<string, string | undefined>> = { pro: "$9", "pro-year": "$99", sensei: "$19" };
+
 export const isProItem = (slug: string) => PRO_ITEMS.includes(slug);
 
 /** True for anything that can be bought: the membership, or a Pro template's slug. */

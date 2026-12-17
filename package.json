@@ -7,6 +7,7 @@
     "dev:full": "pnpm build && pnpm db:local && wrangler dev --port 8787 --var SITE_URL:http://localhost:8787 --var PAYMENTS_MODE:test",
     "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs && node scripts/pro-files.mjs && node scripts/pro-check.mjs --built",
     "start": "node scripts/serve.mjs",
+    "deploy:staging": "node scripts/clean.mjs && pnpm build && node scripts/clean.mjs --check && wrangler deploy --env staging",
     "registry:build": "node scripts/items.mjs && node scripts/build-js.mjs && shadcn build",
     "typecheck": "tsc --noEmit",
     "typecheck:backend": "tsc -p worker/tsconfig.json",
