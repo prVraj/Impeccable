@@ -8,7 +8,7 @@ import Link from "@/components/site/link";
 import { LibraryCard } from "@/components/site/library-card";
 import { ArrowUpRight01Icon, CodeIcon } from "@/components/site/hugeicons";
 import { COMPONENTS, GITHUB } from "@/lib/site";
-import type { TemplateInfo } from "@/lib/templates";
+import { TEMPLATES, type TemplateInfo } from "@/lib/templates";
 import { TemplateJsonLd } from "@/components/site/json-ld";
 
 /**
@@ -18,6 +18,8 @@ import { TemplateJsonLd } from "@/components/site/json-ld";
  * as the same cards as /components. Free: the code button opens its folder on GitHub. Pro (2026-12-14):
  * a Buy button instead of the code button (download once bought), and the live preview only when its code is in this
  * build: the public repo has no Pro source, so there it says "Coming soon" and the screenshots stay.
+ * "More templates" (2026-12-22) links the other templates by name and niche, so each page links the others
+ * with words that say who they are for.
  */
 
 /** The preview's address, only when its page is part of this build (a public clone has no Pro code). */
@@ -99,6 +101,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
   const code = `${GITHUB}/tree/main/components/templates/${t.slug}`;
   const preview = livePreview(t);
   const [cover, ...rest] = t.shots;
+  const others = TEMPLATES.filter((o) => o.slug !== t.slug);
 
   return (
     <>
@@ -181,6 +184,24 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
               {pieces.map((p, n) => (
                 <li key={p.slug} className="flex">
                   <LibraryCard slug={p.slug} name={p.name} blurb={p.blurb} still={hasStill(p.slug)} index={n} heading="h3" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {others.length ? (
+          <section className="tpd-sec" aria-labelledby="tpd-more">
+            <h2 id="tpd-more" className="text-heading-24">More templates</h2>
+            <ul className="tpd-feats">
+              {others.map((o) => (
+                <li key={o.slug} className="tpd-feat">
+                  <h3 className="text-heading-16">
+                    <Link href={`/templates/${o.slug}`} className="underline decoration-[var(--line)] underline-offset-4">
+                      {o.name}, {o.pro ? "a Pro" : "a free"} {o.seo.keyword}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-copy-14 text-pretty text-[var(--muted)]">{o.description}</p>
                 </li>
               ))}
             </ul>

@@ -212,7 +212,10 @@ export function TemplateJsonLd({ t }: { t: TemplateInfo }) {
               : { codeRepository: `${GITHUB}/tree/main/components/templates/${t.slug}`, license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true }),
             programmingLanguage: ["TypeScript", "CSS"],
             runtimePlatform: "React",
-            keywords: [`${t.kind.toLowerCase()} template`, ...t.stack].join(", "),
+            // The niche phrase first, then its backups (lib/templates.ts, seo), then the stack.
+            keywords: [t.seo.keyword, ...t.seo.keywords, ...t.stack].join(", "),
+            about: t.seo.keyword,
+            audience: { "@type": "Audience", audienceType: t.seo.audience },
             author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE.author.name, url: SITE.author.url },
             isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE.name, url: `${SITE.url}/` },
           },
@@ -243,7 +246,14 @@ export function TemplateListJsonLd({ templates, description }: { templates: Temp
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: templates.length,
-          itemListElement: templates.map((t, n) => ({ "@type": "ListItem", position: n + 1, name: `${t.name} template`, url: absolute(`/templates/${t.slug}`) })),
+          // Each template by its name and its niche, so the list says who each one is for.
+          itemListElement: templates.map((t, n) => ({
+            "@type": "ListItem",
+            position: n + 1,
+            name: `${t.name}: ${t.seo.keyword}`,
+            description: t.description,
+            url: absolute(`/templates/${t.slug}`),
+          })),
         },
       }}
     />

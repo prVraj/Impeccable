@@ -29,7 +29,7 @@ ${groups.join("\n")}
 ## Blogs
 
 ${BLOGS.map((b) => `- [${b.title}](${absolute(`/blogs/${b.slug}`)}): ${b.description}`).join("\n")}
-${TEMPLATES.length ? `\n## Templates\n\nPage templates made from ${SITE.name} pieces, each with a live preview. Free templates are MIT licensed; Pro templates are a one-time purchase under the Pro license.\n\n${TEMPLATES.map((t) => `- [${t.name}](${absolute(`/templates/${t.slug}`)}): ${t.pro ? "Pro" : "Free"} ${t.kind.toLowerCase()}. ${t.description}`).join("\n")}\n` : ""}
+${TEMPLATES.length ? `\n## Templates\n\nPage templates made from ${SITE.name} pieces, each with a live preview. Free templates are MIT licensed; Pro templates are a one-time purchase under the Pro license.\n\n${TEMPLATES.map((t) => `- [${t.name}](${absolute(`/templates/${t.slug}`)}): ${t.pro ? "Pro" : "Free"} ${t.seo.keyword}. ${t.description}`).join("\n")}\n` : ""}
 ## Common questions
 
 - **What is ${SITE.name}?** A library of animated React components: buttons, loaders, backgrounds, page sections, page transitions and small interactions, and skills for AI coding tools. ${ALL_COUNT} pieces in all so far, each designed and tuned by hand.

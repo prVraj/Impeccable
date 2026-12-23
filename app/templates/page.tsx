@@ -15,12 +15,14 @@ import { TemplateListJsonLd } from "@/components/site/json-ld";
  * name, the screenshots and "See template" open its own page, /templates/<slug>.
  * Linked from the sidebar's Getting started group.
  */
-const LEDE = "Whole pages built from Impeccable UI pieces, free or Pro. See each one before you open it.";
+/* The three niches, in plain words (2026-12-22). Update LEDE, DESCRIPTION and the title when a template is added. */
+const LEDE =
+  "Whole pages built from Impeccable UI pieces, free or Pro: a landing page for AI startups, a website for software agencies and a portfolio for designers.";
 
-const DESCRIPTION = `Free pages built from ${SITE.name} pieces, starting with Ember, a dark landing page template for AI products, with a live preview of each.`;
+const DESCRIPTION = `React and Next.js website templates built from ${SITE.name} pieces: an AI startup landing page, a software agency website and a designer portfolio.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: `Templates: Free Animated React Page Templates | ${SITE.name}`,
+  title: `React Website Templates: AI, Agency, Portfolio | ${SITE.name}`,
   description: DESCRIPTION,
   path: "/templates",
 });
