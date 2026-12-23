@@ -5,6 +5,7 @@
 // the sign on the door. Used by the code tabs (components/site/tabs.tsx).
 
 import { Button } from "@/components/site/button";
+import { PRO_ITEMS } from "@/lib/pro";
 import { signInPath } from "./actions";
 import { useArriving, useMe, useMember } from "./use-me";
 
@@ -30,7 +31,8 @@ export function ProNote({ what }: { what: string }) {
         with Pro.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button href="/pricing">Get Pro</Button>
+        {/* Pro isn't on sale until the first Pro item exists (lib/pro.ts). */}
+        {PRO_ITEMS.length ? <Button href="/pricing">Get Pro</Button> : null}
         {status === "in" ? null : (
           <Button
             href="/signin"
