@@ -47,14 +47,15 @@ Never edit `generated/`, `public/r/`, `registry.json` or `app/docs/<name>/page.t
 
 ## A Pro item
 
-Its page and live demo stay public. Its code, prompts and install file are for members only: the build
-writes them to `out/pro/`, and the backend checks who may open them. `pnpm check` names any step you miss.
+Its page and live demo stay public. Its code and prompts open only with a Pro key: the build writes them to
+`out/pro/`, and the backend checks the key (docs/PAYMENTS.md). `pnpm check` names any step you miss.
 
 1. In its `info.ts`, add `pro: true`.
-2. In `lib/pro.ts`, add its slug to `PRO_ITEMS`.
-3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit.
-4. In its `docs.tsx`, start its file addresses with `/pro`: `/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`
-   and `/pro/r/<slug>.json`. `promptTab` does this by itself. Its Code and Prompts tabs then show "This is a Pro item" to
-   everyone but members, and the install command hides.
+2. In `lib/pro.ts`, add its slug to `PRO_ITEMS`. The badge, the lock and the pop-up follow by themselves.
+3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit. If it was ever committed as a free item, also add
+   `generated/js/<slug>/` and `public/r/<slug>.json`.
+4. In its `docs.tsx`, start its file addresses with `/pro` (`/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`)
+   and leave out `installUrl`. `promptTab` does its part by itself.
 5. It must never have been public: delete `public/r/<slug>.json` and `generated/js/<slug>/` if they exist.
 6. No free item or template may use it, or the public copy of the site stops building.
+7. After it is live, run `pnpm pro:repo <folder>` and push that folder, so Lifetime buyers get it too.

@@ -1,38 +1,18 @@
-// Runs last in `pnpm build`. Writes everything people pay for to out/pro/, and nowhere else: each
-// Pro template's zip, and each Pro item's code, prompts and install file. The backend opens /pro only
-// for people who bought it (worker/pro/access.ts). In the public copy there is no Pro code, so it
-// writes nothing. Addresses must match productForFile() in lib/pro.ts.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+// Runs near the end of `pnpm build`. Writes everything a Pro key opens to out/pro/, and nowhere else: each
+// Pro template's zip, and each Pro item's code and prompts. The backend checks the key before it hands one
+// over (worker/api/files.ts). In the public copy there is no Pro code, so it writes nothing.
+// Addresses must match slugForFile() in lib/pro.ts.
+import { rmSync } from "node:fs";
 import { crc32, deflateRawSync } from "node:zlib";
-import ts from "typescript";
+import { itemFiles, load, present, save, templateFiles, TMP } from "./pro-kit.mjs";
 
 const OUT = "out/pro";
-const read = (p) => readFileSync(p, "utf8");
-const save = (path, data) => {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, data);
-};
-
 rmSync(OUT, { recursive: true, force: true });
 
 // A host without our backend would hand these files to anyone, so there they are never written.
 if (process.env.VERCEL) {
-  console.log("pro-files: skipped, this host has no access check for /pro.");
+  console.log("pro-files: skipped, this host has no key check for /pro.");
   process.exit(0);
-}
-
-// Loads a small TypeScript file of ours. It is turned into plain JavaScript in .next first.
-const TMP = ".next/pro-files";
-let n = 0;
-async function load(path) {
-  const { outputText } = ts.transpileModule(read(path), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
-  });
-  const file = join(TMP, `${n++}.mjs`);
-  save(file, outputText);
-  return import(pathToFileURL(resolve(file)).href);
 }
 
 /** A zip file made by hand, so no package is needed. The same files always give the same zip. */
@@ -71,50 +51,24 @@ function zip(files) {
   return Buffer.concat([...parts, list, Buffer.from("PK\x05\x06"), end]);
 }
 
-const { PRO_ITEMS, PRO_TEMPLATES } = await load("lib/pro.ts");
+const { items, templates } = await present();
 const wrote = [];
 
-// Templates: components/templates/<slug>/kit.mjs says what goes in the zip.
-for (const slug of PRO_TEMPLATES) {
-  const dir = `components/templates/${slug}`;
-  if (!existsSync(dir)) continue; // the public copy
-  if (!existsSync(`${dir}/kit.mjs`)) throw new Error(`${dir}/kit.mjs is missing. It says what buyers of ${slug} download.`);
-  const { default: kit } = await import(pathToFileURL(resolve(dir, "kit.mjs")).href);
-  const pkg = JSON.parse(read("package.json"));
-  const files = kit({
-    read,
-    bytes: (p) => readFileSync(p),
-    list: (p) => readdirSync(p).filter((f) => !/ \d+\.\w+$/.test(f)), // not the desktop sync's "name 2.tsx" copies
-    version: (name) => pkg.dependencies[name] ?? pkg.devDependencies[name],
-  });
+for (const slug of templates) {
+  const files = await templateFiles(slug);
   const data = zip(Object.fromEntries(Object.entries(files).map(([path, content]) => [`${slug}/${path}`, content])));
   save(`${OUT}/templates/${slug}.zip`, data);
   wrote.push(`${slug}.zip (${Object.keys(files).length} files, ${Math.round(data.length / 1024)} KB)`);
 }
 
 // Items: the same files a free item gets, in the same shape, but under /pro.
-const present = PRO_ITEMS.filter((slug) => existsSync(`items/${slug}/${slug}.tsx`));
-if (present.length) {
+if (items.length) {
   const { highlight } = await load("lib/highlight.ts");
-  for (const slug of present) {
-    const code = { tsx: read(`items/${slug}/${slug}.tsx`), jsx: read(`generated/pro/js/${slug}/${slug}.jsx`) };
-    for (const [lang, text] of Object.entries(code)) {
-      save(`${OUT}/code/${slug}.${lang}.json`, JSON.stringify({ html: await highlight(text, lang), code: text }));
-    }
-    const prompts = await load(`items/${slug}/prompts.ts`);
-    save(`${OUT}/prompts/${slug}.install.txt`, prompts.installPrompt(code.tsx));
-    save(`${OUT}/prompts/${slug}.blend.txt`, prompts.blendPrompt(code.tsx));
-    const { info } = await load(`items/${slug}/info.ts`);
-    const path = `items/${slug}/${slug}.tsx`;
-    const install = {
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: slug,
-      title: info.name,
-      description: info.description,
-      files: [{ path, content: code.tsx, type: "registry:component", target: `components/ui/${slug}.tsx` }],
-      type: "registry:component",
-    };
-    save(`${OUT}/r/${slug}.json`, JSON.stringify(install, null, 2) + "\n");
+  for (const slug of items) {
+    const f = await itemFiles(slug);
+    for (const lang of ["tsx", "jsx"]) save(`${OUT}/code/${slug}.${lang}.json`, JSON.stringify({ html: await highlight(f[lang], lang), code: f[lang] }));
+    save(`${OUT}/prompts/${slug}.install.txt`, f.install);
+    save(`${OUT}/prompts/${slug}.blend.txt`, f.blend);
     wrote.push(slug);
   }
 }

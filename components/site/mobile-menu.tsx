@@ -10,8 +10,6 @@ import { GroupIcon } from "./group-icon";
 import { NewChip } from "./new-chip";
 import { Mark } from "./icons";
 import { setGroupOpen, useGroupState } from "./group-state";
-import { signInPath, signOut } from "./account/actions";
-import { useArriving, useMe } from "./account/use-me";
 
 /** The part of the library the page belongs to, so its dropdown can start open. */
 function groupOf(pathname: string | null): Group | undefined {
@@ -22,7 +20,7 @@ function groupOf(pathname: string | null): Group | undefined {
 /**
  * Phones and tablets only (the sidebar shows from `lg` up).
  * Three lines in the header open a full-screen menu: logo and a close X on
- * top, then Introduction, All components, Blogs, Templates, Sign in (or Account) and one dropdown for each part of the library
+ * top, then Introduction, All components, Blogs, Templates and one dropdown for each part of the library
  * (Components, Buttons, Sections, Skills, Animations, Interactions). Only the dropdown
  * holding the current page starts open, so every part is one tap away
  * instead of at the end of a long scroll. Dropdowns someone opens or closes
@@ -129,9 +127,6 @@ export function MobileMenu() {
                   Templates
                 </MenuLink>
               </div>
-              <div {...row()} className="mobile-menu-row">
-                <AccountRow pathname={pathname} onPick={() => setOpen(false)} />
-              </div>
 
               <div className="mt-2 flex flex-col">
                 {GROUPS.map((g) => {
@@ -206,50 +201,6 @@ export function MobileMenu() {
           </div>,
           document.body,
         )}
-    </>
-  );
-}
-
-/** Sign in, or Account with Sign out beside it. Same height either way, so the list never jumps. */
-function AccountRow({ pathname, onPick }: { pathname: string | null; onPick: () => void }) {
-  const { status } = useMe();
-  const arriving = useArriving();
-  const [leaving, setLeaving] = useState(false);
-  const [problem, setProblem] = useState<string>();
-  if (status !== "in") {
-    const here = pathname && pathname !== "/signin" ? signInPath(pathname) : "/signin";
-    return (
-      <div style={{ visibility: arriving ? "hidden" : undefined }}>
-        <MenuLink href={here} active={pathname === "/signin"} onPick={onPick}>
-          Sign in
-        </MenuLink>
-      </div>
-    );
-  }
-  return (
-    <>
-      <div className="flex items-center justify-between gap-4">
-        <MenuLink href="/account" active={pathname === "/account"} onPick={onPick}>
-          Account
-        </MenuLink>
-        <button
-          type="button"
-          disabled={leaving}
-          onClick={async () => {
-            setLeaving(true);
-            setProblem(await signOut());
-            setLeaving(false);
-          }}
-          className="py-2 text-label-16 text-[var(--muted)]"
-        >
-          {leaving ? "Signing out…" : "Sign out"}
-        </button>
-      </div>
-      {problem && (
-        <p role="status" className="text-copy-14 text-[var(--muted)]">
-          {problem}
-        </p>
-      )}
     </>
   );
 }

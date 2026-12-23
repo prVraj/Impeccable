@@ -1,5 +1,8 @@
 /** Small building blocks shared by the component pages. */
 
+import { COMPONENTS } from "@/lib/site";
+import { ProChip } from "./pro/pro-chip";
+
 export function DocSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-16 scroll-mt-20">
@@ -55,7 +58,11 @@ export function PropsTable({ rows }: { rows: [string, string, string][] }) {
 export function PageTitle({ name, description, tags }: { name: string; description: string; tags: string[] }) {
   return (
     <div className="mt-4">
-      <h1 className="text-heading-32 text-balance sm:text-heading-40">{name}</h1>
+      <h1 className="text-heading-32 text-balance sm:text-heading-40">
+        {name}
+        {/* The Pro badge comes from lib/pro.ts, so a Pro item's page can't forget it. */}
+        {COMPONENTS.some((c) => c.pro && c.name === name) ? <ProChip large className="ml-3" /> : null}
+      </h1>
       <p className="mt-4 max-w-2xl text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{description}</p>
       <div className="mt-5 flex flex-wrap gap-1.5">
         {tags.map((t) => (

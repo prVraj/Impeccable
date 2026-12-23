@@ -3,7 +3,9 @@
 import Link from "@/components/site/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TV } from "@/generated/items/tv";
+import { isProItem } from "@/lib/pro";
 import { Arrow } from "./icons";
+import { ProChip } from "./pro/pro-chip";
 
 /** Bump when the stills are remade, so browsers fetch the new pictures instead of cached ones. */
 const STILL_VERSION = 2;
@@ -11,7 +13,7 @@ const STILL_VERSION = 2;
 /**
  * One card on /components: a picture of the item, its name and its short line.
  * Calm and flat (2026-11-30): a bordered card holding a soft gray picture
- * well, then the name and one quiet gray line in small type. No shadow, no colour, no chips.
+ * well, then the name and one quiet gray line in small type. No shadow, no colour, and one chip only: Pro (2026-12-23).
  *
  * Speed first: at rest a card is only a small still picture (public/previews/<slug>-light.webp
  * and -dark.webp, made by scripts/previews.mjs), so the page downloads no item code at all.
@@ -144,6 +146,7 @@ export function LibraryCard({
       <div className="px-2.5 pt-2.5 pb-2">
         <div className="flex items-center gap-2">
           <Name className="truncate text-label-14 font-semibold text-[var(--fg)]">{name}</Name>
+          {isProItem(slug) ? <ProChip /> : null}
           <Arrow className="lib-arrow size-3 shrink-0 text-[var(--muted)]" />
         </div>
         <p className="mt-0.5 line-clamp-2 text-copy-13 text-pretty text-[var(--muted)]">{blurb}</p>

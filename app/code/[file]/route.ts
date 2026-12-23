@@ -22,7 +22,7 @@ const SOURCES = {
 export async function generateStaticParams() {
   const root = process.cwd();
   const out: { file: string }[] = [];
-  // Pro code never becomes a public file: scripts/pro-files.mjs writes it under /pro instead.
+  // Pro code never becomes a file on the site.
   for (const { slug } of COMPONENTS.filter((c) => !c.pro)) {
     for (const [lang, path] of Object.entries(SOURCES)) {
       const ok = await access(join(root, path(slug))).then(

@@ -4,7 +4,7 @@
 // holds a copy of their source. A public clone has no Pro source: then only the list is checked.
 // Run it alone with `node scripts/pro-check.mjs`.
 // With --built (the last step of `pnpm build`) it looks at the finished site instead: no file in out/
-// may hold Pro source, except out/pro/, which only buyers can open.
+// may hold Pro source except out/pro/, which the backend opens only for a key. It also checks the payment links.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -49,7 +49,7 @@ for (const slug of proItems) need.push(`items/${slug}/`);
 for (const slug of proTemplates) need.push(`components/templates/${slug}/`, `app/templates/${slug}/preview/`);
 for (const p of need) if (!isExcluded(p)) errors.push(`"${p}" is Pro but missing from .mirror-exclude. Add it there, one path per line.`);
 
-// Every Pro thing must also be in lib/pro.ts: that list decides what can be bought and opened.
+// Every Pro thing must also be in lib/pro.ts: that list decides what a key opens.
 const proSrc = existsSync("lib/pro.ts") ? read("lib/pro.ts") : "";
 const listed = (name) => [...(proSrc.match(new RegExp(`${name}[^=]*=\\s*\\[([^\\]]*)\\]`))?.[1] ?? "").matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
 for (const [what, name, flagged] of [["item", "PRO_ITEMS", proItems], ["template", "PRO_TEMPLATES", proTemplates]]) {
@@ -154,6 +154,34 @@ if (sourceFiles.length) {
     const text = BUILT ? plain(read(path)) : read(path);
     const hit = prints.find((p) => p.lines.filter((l) => text.includes(l)).length >= p.need);
     if (hit) errors.push(BUILT ? `${path} holds Pro source from ${hit.file}. In the built site, Pro code may only be in out/pro/.` : `${path} holds Pro source from ${hit.file}. Pro code must stay in paths listed in .mirror-exclude.`);
+  }
+}
+
+// 5. The built site: paid files only where the backend guards them, and only real payment links.
+if (BUILT) {
+  if (existsSync("out/pro")) {
+    // Comments out first, so a commented line can't count as the setting.
+    const settings = existsSync("wrangler.jsonc") ? read("wrangler.jsonc").replace(/^\s*\/\/.*$/gm, "") : "";
+    const first = settings.match(/"run_worker_first":\s*\[([^\]]*)\]/)?.[1] ?? "";
+    if (!first.includes('"/pro/*"') || !/"main":\s*"worker\/index\.ts"/.test(settings) || !existsSync("worker/api/files.ts"))
+      errors.push('out/pro/ exists, but nothing checks the key: wrangler.jsonc needs "main": "worker/index.ts" and "/pro/*" in run_worker_first.');
+  }
+  if (process.env.NEXT_PUBLIC_PAYMENTS !== "test" && existsSync("out/pricing.html") && /https:\/\/test\.[a-z.]*\/buy\//.test(read("out/pricing.html")))
+    errors.push("/pricing has a pretend-money payment link. Build without NEXT_PUBLIC_PAYMENTS=test (look in .env.local too).");
+}
+// The real links, as typed in lib/buy.ts: a test link or a typo there would lose sales without a sound.
+const buySrc = existsSync("lib/buy.ts") ? read("lib/buy.ts") : "";
+const live = Object.fromEntries([...(buySrc.match(/const LIVE[^=]*=\s*\{([^}]*)\}/)?.[1] ?? "").matchAll(/^\s*"?([a-z0-9-]+)"?:\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
+for (const [plan, link] of Object.entries(live))
+  if (link && !/^https:\/\/checkout\.dodopayments\.com\/buy\/pdt_\w+$/.test(link)) errors.push(`lib/buy.ts: the LIVE link for "${plan}" should look like https://checkout.dodopayments.com/buy/pdt_... with nothing after it.`);
+const orders = buySrc.match(/ORDERS_LINK[^=]*=\s*"([^"]*)"/)?.[1];
+if (orders && !/^https:\/\/customer\.dodopayments\.com\/login\/\w+$/.test(orders)) errors.push("lib/buy.ts: ORDERS_LINK should look like https://customer.dodopayments.com/login/bus_...");
+// What is sold must be what the backend accepts, or people pay for a key that opens nothing.
+if (existsSync("wrangler.jsonc")) {
+  const liveSettings = read("wrangler.jsonc").split(/^\s*"env":/m)[0];
+  for (const [plan, link] of Object.entries(live)) {
+    const id = liveSettings.match(new RegExp(`"PRODUCT_${plan.toUpperCase()}":\\s*"([^"]*)"`))?.[1];
+    if (link && !link.endsWith(`/${id}`)) errors.push(`The live "${plan}" link in lib/buy.ts sells a different product than PRODUCT_${plan.toUpperCase()} in wrangler.jsonc ("${id ?? ""}").`);
   }
 }
 

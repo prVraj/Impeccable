@@ -1,6 +1,6 @@
 # Refund and Cancellation Policy
 
-Last updated: 17 December 2026
+Last updated: 23 December 2026
 
 Pro code can't be returned once you have it, so Impeccable UI does not give refunds. If something doesn't work as shown, we fix it and ship an update.
 
@@ -10,18 +10,18 @@ If you were charged twice for the same thing, email vrajsensei@gmail.com within 
 
 ## When something doesn't work
 
-Email vrajsensei@gmail.com with what you expected and what happened, plus a screenshot or a link if you can. Bugs in Pro code as shipped are fixed and the fix reaches every member and buyer as an update.
+Email vrajsensei@gmail.com with what you expected and what happened, plus a screenshot or a link if you can. Bugs in Pro code as shipped are fixed. The fixed version is on the site and in the private GitHub repository. If your membership has ended and something you took from us is broken, we email you the fixed file.
 
-## Cancelling a membership
+## Cancelling Monthly
 
-- Cancel any time from /account, or from the link in your receipt email.
-- You keep Pro until the end of the month or year you already paid for. It does not renew after that.
+- Cancel any time from the link on /orders, or from the link in your receipt email.
+- Your key works until the end of the month you already paid for. It does not renew after that.
 - No part of a period you already started is refunded.
-- Components you downloaded while you were a member stay yours under the Pro License.
+- Components and templates you opened while you were a member stay yours under the Pro License.
 
-## Templates
+## Lifetime
 
-Templates are a one-time payment. There is nothing to cancel, and you keep the template and its updates.
+Lifetime is one payment. There is nothing to cancel. If the payment is refunded or taken back, the key and the access to the private repository stop.
 
 ## Where the law says otherwise
 

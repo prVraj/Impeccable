@@ -730,32 +730,6 @@
           "target": "components/ui/stardust-loader.tsx"
         }
       ]
-    },
-    {
-      "name": "foil-stack",
-      "type": "registry:component",
-      "title": "Foil Stack",
-      "description": "A stack of wallet cards. Drag the front one away and the next comes up. Use it for plans or passes, with three to five cards.",
-      "files": [
-        {
-          "path": "items/foil-stack/foil-stack.tsx",
-          "type": "registry:component",
-          "target": "components/ui/foil-stack.tsx"
-        }
-      ]
-    },
-    {
-      "name": "star-flurry",
-      "type": "registry:component",
-      "title": "Star Flurry",
-      "description": "Shiny stars and snowflakes roll down on a soft breeze and pile up as snow. Use it behind a hero with one headline, and keep text clear of the snow.",
-      "files": [
-        {
-          "path": "items/star-flurry/star-flurry.tsx",
-          "type": "registry:component",
-          "target": "components/ui/star-flurry.tsx"
-        }
-      ]
     }
   ]
 }

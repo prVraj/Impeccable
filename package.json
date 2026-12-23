@@ -4,26 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/items.mjs && node scripts/build-js.mjs && next dev",
-    "dev:full": "pnpm build && pnpm db:local && wrangler dev --port 8787 --var SITE_URL:http://localhost:8787 --var PAYMENTS_MODE:test",
+    "dev:pro": "NEXT_PUBLIC_PAYMENTS=test NEXT_PUBLIC_SITE=http://localhost:8787 pnpm build && wrangler d1 migrations apply impeccable-staging --env staging --local && wrangler dev --env staging --port 8787 --var SITE_URL:http://localhost:8787",
     "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs && node scripts/pro-files.mjs && node scripts/pro-check.mjs --built",
     "start": "node scripts/serve.mjs",
-    "deploy:staging": "node scripts/clean.mjs && pnpm build && node scripts/clean.mjs --check && wrangler deploy --env staging",
+    "deploy:staging": "node scripts/clean.mjs && NEXT_PUBLIC_PAYMENTS=test NEXT_PUBLIC_SITE=https://impeccable-staging.vrajsensei.workers.dev pnpm build && node scripts/clean.mjs --check && wrangler deploy --env staging",
     "registry:build": "node scripts/items.mjs && node scripts/build-js.mjs && shadcn build",
     "typecheck": "tsc --noEmit",
     "typecheck:backend": "tsc -p worker/tsconfig.json",
     "check": "node scripts/items.mjs && node scripts/pro-check.mjs",
-    "db:local": "wrangler d1 migrations apply impeccable --local"
+    "pro:repo": "node scripts/pro-repo.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "better-auth": "1.7.30",
     "next": "16.4.5",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "shiki": "3.23.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261211.1",
+    "@cloudflare/workers-types": "5.20261207.1",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "22.20.5",
     "@types/react": "19.2.18",
@@ -33,7 +32,7 @@
     "shadcn": "4.23.1",
     "tailwindcss": "4.1.18",
     "typescript": "5.9.3",
-    "wrangler": "4.173.1"
+    "wrangler": "4.172.1"
   },
   "packageManager": "pnpm@10.34.9",
   "pnpm": {

@@ -1,6 +1,6 @@
 /**
  * The templates (2026-12-05). A template is a whole page built from Impeccable UI pieces. Most are free
- * (MIT); a Pro one (`pro: true`, 2026-12-14) is a one-time purchase under the Pro license, and its source
+ * (MIT); a Pro one (`pro: true`, 2026-12-14) opens with a Pro key under the Pro license, and its source
  * never reaches the public repo (see .mirror-exclude and scripts/pro-check.mjs).
  * /templates lists them; each one has its own page at /templates/<slug> (made from this entry) with
  * real screenshots (WebP, in public/templates/<slug>/), what's inside and the pieces it uses. Its live
@@ -25,7 +25,7 @@ export type TemplateInfo = {
   seo: { keyword: string; title: string; description: string; audience: string; keywords: string[] };
   /** The live preview's address (opens in a new tab); empty means "coming soon". */
   preview?: string;
-  /** A paid template: one-time purchase, Pro license, source kept out of the public repo. */
+  /** A Pro template: opens with a Pro key, Pro license, source kept out of the public repo. */
   pro?: boolean;
   /** Impeccable pieces the template is built from (item slugs). Names come from the library. */
   pieces: string[];
@@ -130,7 +130,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "One file for your content", text: "Your name, bio, links, projects and work all live in content.ts." },
       { title: "Made for phones too", text: "The panel becomes a bottom sheet. No hover on phones, every part works with tap." },
       { title: "Respects reduced motion", text: "Moods and entrances go still, and every setting still works." },
-      { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
+      { title: "Pro license", text: "Any Pro key opens it, as a zip. Use it in your own and your clients’ projects." },
     ],
     shots: [
       { src: "/templates/sensei/1-home.webp", alt: "Sensei, a designer portfolio template. Its home: a name, a two paragraph bio with soft underlined links and two project cards, beside an open Customize panel." },

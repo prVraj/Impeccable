@@ -92,9 +92,9 @@ for (const it of items) {
     }
     if (it.pro) {
       // Pro code is served from /pro only, so nothing of it may sit in or point at the public places.
-      if (existsSync(join("public/r", `${s}.json`))) errors.push(`public/r/${s}.json: ${s} is Pro, so its install file can't be public. Delete it; the build writes /pro/r/${s}.json.`);
+      if (existsSync(join("public/r", `${s}.json`))) errors.push(`public/r/${s}.json: ${s} is Pro, so its install file can't be public. Delete it.`);
       if (has(s, "docs.tsx") && /["'`](https:\/\/impeccable-ui\.com)?\/(code|prompts|r)\//.test(read(join(ITEMS, s, "docs.tsx"))))
-        errors.push(`items/${s}/docs.tsx: ${s} is Pro, so its code, prompt and install addresses start with /pro (like "/pro/code/${s}.tsx.json").`);
+        errors.push(`items/${s}/docs.tsx: ${s} is Pro, so its code addresses start with /pro (like "/pro/code/${s}.tsx.json").`);
     } else if (!existsSync(join("public/r", `${s}.json`)))
       warnings.push(`${s}: no install file yet. Run \`pnpm registry:build\` so ${SITE}/r/${s}.json works.`);
     if (!["light", "dark"].every((t) => existsSync(join("public/previews", `${s}-${t}.webp`))))
@@ -192,6 +192,16 @@ write(
     "export const TV: Record<string, Channel> = {\n" +
     tv.map((i) => `  "${i.slug}": lazy(() => import("@/items/${i.slug}/tv")),`).join("\n") +
     "\n};\n",
+);
+
+// The home page's falling stars. They are a Pro item, so the public copy of the repo doesn't have them, and
+// its home page builds without.
+write(
+  "home-stars.tsx",
+  HEAD +
+    (items.some((i) => i.slug === "star-flurry")
+      ? 'export { StarFlurry as HomeStars } from "@/items/star-flurry/star-flurry";\n'
+      : "export function HomeStars(_: { density?: number; pile?: number; className?: string }) {\n  return null;\n}\n"),
 );
 
 const members = items.filter((i) => i.family);

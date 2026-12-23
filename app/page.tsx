@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { GITHUB, newestFirst, pageMetadata } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 import { SiteJsonLd } from "@/components/site/json-ld";
-import { StarFlurry } from "@/items/star-flurry/star-flurry";
+import { HomeStars } from "@/generated/items/home-stars";
 
 export const metadata = pageMetadata({ title: SITE.title, description: SITE.description, path: "/" });
 
@@ -20,7 +20,7 @@ export default function Home() {
     <div className="relative flex min-h-dvh flex-col">
       <SiteJsonLd />
       {/* Stars and snow falling behind the whole page, piling up at its bottom edge (items/star-flurry). */}
-      <StarFlurry density={0.65} pile={0.85} className="pointer-events-none absolute inset-0" />
+      <HomeStars density={0.65} pile={0.85} className="pointer-events-none absolute inset-0" />
       <Header />
       <main className="relative flex flex-1 items-center overflow-hidden">
         <div

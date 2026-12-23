@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BuyButton } from "@/components/site/account/buy-button";
+import { ProChip } from "@/components/site/pro/pro-chip";
+import { TemplateButton } from "@/components/site/pro/template-button";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { Button } from "@/components/site/button";
 import Link from "@/components/site/link";
@@ -16,7 +17,7 @@ import { TemplateJsonLd } from "@/components/site/json-ld";
  * lib/templates.ts: name and short lines, the live preview button (always a new tab), real
  * screenshots (wide cover, a pair, wide again), what's inside, and the Impeccable pieces it uses
  * as the same cards as /components. Free: the code button opens its folder on GitHub. Pro (2026-12-14):
- * a Buy button instead of the code button (download once bought), and the live preview only when its code is in this
+ * "Get the code" asks for a Pro key (or shows the two plans) and then downloads the zip, and the live preview only when its code is in this
  * build: the public repo has no Pro source, so there it says "Coming soon" and the screenshots stay.
  * "More templates" (2026-12-22) links the other templates by name and niche, so each page links the others
  * with words that say who they are for.
@@ -117,13 +118,14 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
             </p>
             <h1 className="mt-3 text-heading-32 text-balance sm:text-heading-40">
               {t.name} <span className="text-[var(--muted)]">template</span>
+              {t.pro ? <ProChip large className="ml-3" /> : null}
             </h1>
             <p className="mt-4 text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{t.description}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <PreviewButton preview={preview} />
             {t.pro ? (
-              <BuyButton product={t.slug} label={`Buy ${t.name}`} back={`/templates/${t.slug}`} />
+              <TemplateButton slug={t.slug} name={t.name} />
             ) : (
               <Button href={code} hierarchy="secondary" size="lg" leading={<CodeIcon />}>
                 Get the code
@@ -212,7 +214,7 @@ export function TemplatePage({ t }: { t: TemplateInfo }) {
           <p className="text-copy-16 text-pretty text-[var(--muted)]">
             {t.pro ? (
               <>
-                <span className="text-[var(--fg)]">{t.name} is a Pro template.</span> A one-time purchase under the <Link href="/license" className="text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4">Pro license</Link>.
+                <span className="text-[var(--fg)]">{t.name} is a Pro template.</span> Any Pro key opens it: you get the full code as a zip, under the <Link href="/license" className="text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4">Pro license</Link>.
               </>
             ) : (
               <>

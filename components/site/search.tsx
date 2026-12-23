@@ -50,9 +50,16 @@ const ITEMS: Item[] = [
   {
     href: "/pricing",
     name: "Pricing",
-    blurb: "What is free, what Pro adds and the paid templates.",
+    blurb: "What is free, and the two Pro plans.",
     section: "Site",
-    haystack: "pricing price cost pro membership plans buy free site",
+    haystack: "pricing price cost pro monthly lifetime plans buy free site",
+  },
+  {
+    href: "/orders",
+    name: "Your key and orders",
+    blurb: "Use your Pro key, find a receipt or cancel.",
+    section: "Site",
+    haystack: "pro key license orders receipt cancel account lost site",
   },
   ...LEGAL.map((l) => ({
     href: `/${l.slug}`,
