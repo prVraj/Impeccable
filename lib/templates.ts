@@ -17,6 +17,12 @@ export type TemplateInfo = {
   /** The day it was published (YYYY-MM-DD), for the sitemap. */
   added: string;
   stack: string[];
+  /**
+   * Search words (2026-12-22, picked from Google's suggestions; impeccable-seo). `keyword` is the niche phrase the
+   * page targets; `title` is the whole tab title (65 characters at most with the brand); `description` is the meta
+   * description (120 to 160 characters); `audience` is who it is for, in structured data; `keywords` are the backups.
+   */
+  seo: { keyword: string; title: string; description: string; audience: string; keywords: string[] };
   /** The live preview's address (opens in a new tab); empty means "coming soon". */
   preview?: string;
   /** A paid template: one-time purchase, Pro license, source kept out of the public repo. */
@@ -33,11 +39,18 @@ export const TEMPLATES: TemplateInfo[] = [
   {
     slug: "ember",
     name: "Ember",
-    tagline: "A dark landing page for an AI product",
-    description: "One long, calm page for a generative AI product: a living globe, headings that write themselves in and a live agent terminal.",
+    tagline: "A dark landing page for an AI startup",
+    description: "A calm, dark landing page template for an AI startup or AI product: a living globe, headings that write themselves in and a live agent terminal.",
     kind: "Landing page",
     added: "2026-12-05",
     stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    seo: {
+      keyword: "AI startup landing page template",
+      title: "Ember: Free AI Startup Landing Page Template | Impeccable UI",
+      description: "Free AI startup landing page template for Next.js and React: a glowing globe, a live agent terminal and calm motion. Made for AI SaaS and agent products.",
+      audience: "AI startups and AI SaaS teams",
+      keywords: ["AI landing page template", "AI SaaS landing page template", "AI agent landing page template", "AI product landing page template", "Next.js landing page template"],
+    },
     preview: "/templates/ember/preview",
     pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "ascii-tide-button", "settle-counter", "click-pop"],
     features: [
@@ -51,7 +64,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
     ],
     shots: [
-      { src: "/templates/ember/1-hero.webp", alt: "Ember's hero: the headline \"Give your AI agent taste.\" over a glowing globe of red light points, with two dot matrix buttons." },
+      { src: "/templates/ember/1-hero.webp", alt: "Ember, an AI startup landing page template. Its hero: the headline \"Give your AI agent taste.\" over a glowing globe of red light points, with two dot matrix buttons." },
       { src: "/templates/ember/2-benefits.webp", alt: "Ember's benefits: four cells, each with a small isometric line drawing above a short title." },
       { src: "/templates/ember/3-features.webp", alt: "Ember's features: an agent terminal that installs a button from one prompt, beside a short title and text." },
       { src: "/templates/ember/4-cta.webp", alt: "Ember's closing call to action inside two thin rings, above the footer." },
@@ -60,11 +73,18 @@ export const TEMPLATES: TemplateInfo[] = [
   {
     slug: "northfold",
     name: "Northfold",
-    tagline: "A light landing page for a SaaS agency",
-    description: "A light, calm page for a software agency, with soft color clouds and product screens that play by themselves. Add your own work.",
+    tagline: "A light website for a software agency",
+    description: "A light, calm website template for a software or SaaS agency, with soft color clouds and product screens that play by themselves. Add your own work.",
     kind: "Landing page",
     added: "2026-12-05",
     stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    seo: {
+      keyword: "software agency website template",
+      title: "Northfold: Free Software Agency Website Template | Impeccable UI",
+      description: "Free software agency website template for Next.js and React, with services that unfold, steps that play, pricing and an FAQ. For SaaS and product studios.",
+      audience: "Software agencies, SaaS studios and product studios",
+      keywords: ["agency website template", "agency landing page template", "SaaS agency website template", "software agency website template React", "agency website template Next.js"],
+    },
     preview: "/templates/northfold/preview",
     pieces: ["stitch-grid", "settle-counter"],
     features: [
@@ -78,7 +98,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Free, MIT licensed", text: "Use it for personal and commercial work. No sign up, no catch." },
     ],
     shots: [
-      { src: "/templates/northfold/1-hero.webp", alt: "Northfold's hero: the serif headline \"We build SaaS that big teams trust.\" over a faint woven arc, with See our process and Book a call buttons." },
+      { src: "/templates/northfold/1-hero.webp", alt: "Northfold, a software agency website template. Its hero: the serif headline \"We build SaaS that big teams trust.\" over a faint woven arc, with See our process and Book a call buttons." },
       { src: "/templates/northfold/2-services.webp", alt: "Northfold's services: four rows split by hairlines, the first one open with a calm lake photo and a short text." },
       { src: "/templates/northfold/3-process.webp", alt: "Northfold's process: three pastel cloud panels with small screens, a typed project brief, a team hub and a launch checklist." },
       { src: "/templates/northfold/4-pricing.webp", alt: "Northfold's pricing: a One project and Ongoing switch above three plans, Sprint, Build and Partner, each with a short list." },
@@ -87,11 +107,18 @@ export const TEMPLATES: TemplateInfo[] = [
   {
     slug: "sensei",
     name: "Sensei",
-    tagline: "A portfolio your visitors can tune",
-    description: "A calm one page portfolio with a panel that lets anyone change its font, color, corners, mood and background. Fill in one file and it’s yours.",
+    tagline: "A designer portfolio your visitors can tune",
+    description: "A calm one page portfolio template for designers, with a panel that lets anyone change its font, color, corners, mood and background. Fill in one file and it’s yours.",
     kind: "Portfolio",
     added: "2026-12-12",
     stack: ["Next.js", "React", "TypeScript", "Plain CSS"],
+    seo: {
+      keyword: "designer portfolio template",
+      title: "Sensei: Designer Portfolio Template for React | Impeccable UI",
+      description: "Designer portfolio template for Next.js and React. Visitors can tune its font, color, corners, mood and background, and you fill in one file. A Pro template.",
+      audience: "Designers and design engineers",
+      keywords: ["portfolio template React", "Next.js portfolio template", "product designer portfolio template", "customizable portfolio template", "portfolio website template React"],
+    },
     preview: "/templates/sensei/preview",
     pro: true,
     pieces: ["stitch-grid", "loupe-grid", "meteor-stripes", "velvet-grain"],
@@ -106,7 +133,7 @@ export const TEMPLATES: TemplateInfo[] = [
       { title: "Pro license", text: "A one-time purchase: buy it once and it’s yours, with updates." },
     ],
     shots: [
-      { src: "/templates/sensei/1-home.webp", alt: "Sensei's home: a name, a two paragraph bio with soft underlined links and two project cards, beside an open Customize panel." },
+      { src: "/templates/sensei/1-home.webp", alt: "Sensei, a designer portfolio template. Its home: a name, a two paragraph bio with soft underlined links and two project cards, beside an open Customize panel." },
       { src: "/templates/sensei/2-panel.webp", alt: "Sensei's Customize panel with its color picker open, a violet accent, rounder corners and a faint dashed grid behind the page." },
       { src: "/templates/sensei/3-moods.webp", alt: "Sensei drawn by hand on notebook lines, with water drops on the glass and a soft warm glow at the top." },
       { src: "/templates/sensei/4-work.webp", alt: "Sensei in dark mode on its Selected work tab: three tiles playing the Stardust loader, Emoji Hero and Halo Story." },

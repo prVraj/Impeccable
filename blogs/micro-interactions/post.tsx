@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 import { BlogVideo } from "@/components/site/blog-client";
 import { Figure, H2, H3, Live, Takeaway } from "@/components/site/blog-parts";
 import { ChipTraceButtonDemo } from "@/items/chip-trace-button/demo";
