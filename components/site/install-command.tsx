@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { cx } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
+import { SquareField } from "./square-field";
 
 const MANAGERS = [
   { id: "npm", run: "npx" },
@@ -35,8 +36,9 @@ export function InstallCommand({ url }: { url: string }) {
   const cmd = `${MANAGERS.find((m) => m.id === pm)!.run} shadcn@latest add ${url}`;
 
   return (
-    <div className="rounded-2xl bg-[var(--panel-2)] px-2 pb-2 shadow-[inset_0_0_0_1px_var(--line)]">
-      <div className="flex items-center justify-between gap-2 pt-1 pl-1">
+    // Same frame as the preview above it: controls on top, a white card, our squares below.
+    <div className="showcase-frame">
+      <div className="flex items-center justify-between gap-2 pl-1">
         <div className="flex" role="tablist" aria-label="Package manager">
           {MANAGERS.map((m) => (
             <button
@@ -63,8 +65,11 @@ export function InstallCommand({ url }: { url: string }) {
         </div>
         <CopyButton text={cmd} toast={{ title: "Command copied", line: `Install command for ${pm} copied to clipboard.` }} />
       </div>
-      <div className="card overflow-x-auto rounded-xl px-5 py-4">
+      <div className="card overflow-x-auto rounded-2xl px-5 py-4">
         <code className="font-mono text-code-13 whitespace-nowrap">{cmd}</code>
+      </div>
+      <div className="showcase-strip showcase-strip-sm">
+        <SquareField />
       </div>
     </div>
   );

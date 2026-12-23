@@ -17,6 +17,7 @@ import { scrollToElement } from "@/lib/scroll";
 import { Cancel01Icon, CommandLineIcon, PictureInPictureOnIcon } from "./hugeicons";
 import { Button } from "./button";
 import { InstallCommand } from "./install-command";
+import { SquareField } from "./square-field";
 import { isProFile } from "./account/pro-lock";
 import { Tabs, warmFile, type Tab } from "./tabs";
 import { TypePicker } from "./type-picker";
@@ -136,7 +137,7 @@ export function Showcase({
     <section id="preview" className="mt-10 scroll-mt-20">
       <div
         className={cx(
-          vp.full && "fixed inset-0 z-[70] flex flex-col overflow-auto bg-[var(--bg)] p-4 pt-16 sm:p-6 sm:pt-20",
+          vp.full ? "fixed inset-0 z-[70] flex flex-col overflow-auto bg-[var(--bg)] p-4 pt-16 sm:p-6 sm:pt-20" : "showcase-frame",
         )}
       >
         {/* Close stays where it always was (top right, the item starts below it)
@@ -189,7 +190,7 @@ export function Showcase({
           <div
             role="tablist"
             aria-label="Show preview or code"
-            className="relative inline-grid w-fit grid-cols-2 rounded-xl bg-[var(--panel-2)] p-1 shadow-[inset_0_0_0_1px_var(--line)]"
+            className="relative inline-grid w-fit grid-cols-2 rounded-xl p-1"
           >
             <span
               aria-hidden="true"
@@ -231,7 +232,7 @@ export function Showcase({
           <ViewportToolbar vp={vp} showPreviewTools={view === "preview"} />
         </div>
 
-        <div className={cx(vp.full ? "flex flex-1 flex-col" : "mt-3")}>
+        <div className={cx(vp.full ? "flex flex-1 flex-col" : "mt-2")}>
           {view === "preview" ? (
             <div
               ref={previewRef}
@@ -242,11 +243,17 @@ export function Showcase({
               <ViewportStage vp={vp}>{shown}</ViewportStage>
             </div>
           ) : (
-            <div id="showcase-code" role="tabpanel">
+            <div id="showcase-code" role="tabpanel" className="showcase-stage showcase-code">
               <Tabs tabs={files} maxHeight={`${height - 41}px`} />
             </div>
           )}
         </div>
+        {/* Our square mosaic along the bottom of the frame, under the card. */}
+        {!vp.full && (
+          <div className="showcase-strip">
+            <SquareField />
+          </div>
+        )}
       </div>
 
       <div id="installation" className="mt-6 scroll-mt-20">

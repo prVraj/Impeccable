@@ -115,7 +115,7 @@ export function ViewportToolbar({ vp, showPreviewTools }: { vp: Viewport; showPr
     <div
       role="toolbar"
       aria-label="Preview size"
-      className="inline-flex items-center rounded-xl bg-[var(--panel-2)] p-1 shadow-[inset_0_0_0_1px_var(--line)]"
+      className="inline-flex items-center rounded-xl p-1"
     >
       <span
         ref={vp.readoutRef}
@@ -325,8 +325,9 @@ export function ViewportStage({ vp, children }: { vp: Viewport; children: ReactN
   };
 
   return (
-    // pr-5: a 20px strip on the right that holds the drag handle. Fullscreen has neither.
-    <div ref={stageRef} className={cx("relative", full ? "flex flex-1 flex-col" : "dots rounded-2xl sm:pr-5")}>
+    // showcase-stage: 16px each side (sm+), so the drag handle has room on the right and
+    // the card sits evenly in its frame. Fullscreen has neither.
+    <div ref={stageRef} className={cx("relative", full ? "flex flex-1 flex-col" : "showcase-stage")}>
       {/* Fullscreen: every layer grows to the screen's height, and the demo's own
           card grows with it (never shrinks, so a tall one scrolls from its top). */}
       <div ref={frameRef} className={cx("relative w-full", full && "flex flex-1 flex-col")}>
