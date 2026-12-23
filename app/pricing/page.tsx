@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: "/pricing",
 });
 
-/* Plain CSS, so a running pnpm dev picks it up. Corners: card 20px, inner band and picture 20 - 8 = 12px. */
+/* Plain CSS, so a running pnpm dev picks it up. */
 const CSS = `
 .plans { display: grid; gap: 20px; margin: 64px auto 0; max-width: 72rem; align-items: stretch; }
 @media (min-width: 64rem) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
@@ -30,8 +30,8 @@ const CSS = `
 .plan-action { padding: 0 28px 28px; }
 @media (min-width: 40rem) { .plan-action { padding: 0 36px 32px; } }
 .plan-action .btn { width: 100%; }
-/* Free: the button sits in a soft grey band, split from the list by a hairline. */
-.plan-free .plan-action { margin: 0 8px 8px; padding: 20px; border-radius: 12px; background: var(--panel-2); }
+/* Free: what everyone already has, so its button is only an outline and can't be pressed. */
+.plan-free .btn:disabled { background: none; box-shadow: none; border-color: var(--line); color: var(--muted); opacity: 1; }
 .plan-list { display: grid; gap: 14px; margin: 32px auto 0; max-width: 20rem; text-align: left; }
 .plan-list li { display: flex; align-items: flex-start; gap: 12px; }
 .plan-tick { display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
@@ -43,7 +43,7 @@ const CSS = `
 .plans-gap { display: flex; margin-top: 32px; }
 .plans-gap > .plan { flex: 1; }
 @media (min-width: 64rem) { .plans-gap { margin-top: 0; } }
-@media (hover: hover) { .price-faq { display: grid; gap: 32px 40px; margin-top: 24px; }
+.price-faq { display: grid; gap: 32px 40px; margin-top: 24px; }
 @media (min-width: 40rem) { .price-faq { grid-template-columns: 1fr 1fr; } }
 `;
 const LINK = "text-[var(--fg)] underline decoration-[var(--line)] underline-offset-4";
@@ -161,8 +161,8 @@ export default function PricingPage() {
                 <List items={FREE} />
               </div>
               <div className="plan-action">
-                <Button href="/components" hierarchy="secondary" size="lg">
-                  Browse components
+                <Button hierarchy="secondary" size="lg" disabled>
+                  Currently active
                 </Button>
               </div>
             </section>
