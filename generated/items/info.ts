@@ -12,6 +12,7 @@ import { info as orreryGallery } from "@/items/orrery-gallery/info";
 import { info as spindleGallery } from "@/items/spindle-gallery/info";
 import { info as tumbleGallery } from "@/items/tumble-gallery/info";
 import { info as sleeveCard } from "@/items/sleeve-card/info";
+import { info as foilStack } from "@/items/foil-stack/info";
 import { info as spotlightTicker } from "@/items/spotlight-ticker/info";
 import { info as rollingClock } from "@/items/rolling-clock/info";
 import { info as peekList } from "@/items/peek-list/info";
@@ -79,6 +80,7 @@ export const INFO: Record<string, ItemInfo> = {
   "spindle-gallery": spindleGallery,
   "tumble-gallery": tumbleGallery,
   "sleeve-card": sleeveCard,
+  "foil-stack": foilStack,
   "spotlight-ticker": spotlightTicker,
   "rolling-clock": rollingClock,
   "peek-list": peekList,
