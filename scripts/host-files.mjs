@@ -10,8 +10,14 @@ const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
 // Vercel's "/(.*)" means every path; Cloudflare spells that "/*".
 const path = (source) => (source === "/(.*)" ? "/*" : source);
 
+// `pnpm dev:pro` serves the test build from http://localhost, where there is no https to switch to. Safari
+// would still ask for every style and script over https and show a bare page, so only that build leaves the
+// rule out (2026-12-23).
+const LOCAL = process.env.NEXT_PUBLIC_PAYMENTS === "test" && /^http:\/\/localhost(:|$)/.test(process.env.NEXT_PUBLIC_SITE ?? "");
+const value = (h) => (LOCAL && h.key === "Content-Security-Policy" ? h.value.replace(/; upgrade-insecure-requests$/, "") : h.value);
+
 const headers = vercel.headers
-  .map((r) => [path(r.source), ...r.headers.map((h) => `  ${h.key}: ${h.value}`)].join("\n"))
+  .map((r) => [path(r.source), ...r.headers.map((h) => `  ${h.key}: ${value(h)}`)].join("\n"))
   .join("\n\n");
 
 // Cloudflare can't read a pattern like "/components/:slug((?!__next)[^/]+)", and a plain
