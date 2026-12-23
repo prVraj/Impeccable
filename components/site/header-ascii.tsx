@@ -17,11 +17,11 @@ import { useEffect, useRef } from "react";
 const CELL = 6; // px, tile + gap
 const GAP = 1; // px between tiles
 const FPS = 12;
-const SHADES = [0.16, 0.26, 0.38, 0.55]; // tile strength, light to dense
+export const SHADES = [0.16, 0.26, 0.38, 0.55]; // tile strength, light to dense
 const STEPS = 20; // how finely the fade is split into batches
 
 // Smooth 2D value noise (0..1) from a fixed table, so the field looks the same on every load.
-const P = new Uint8Array(512);
+export const P = new Uint8Array(512);
 {
   let seed = 7;
   const perm = Array.from({ length: 256 }, (_, i) => i);
@@ -32,8 +32,8 @@ const P = new Uint8Array(512);
   }
   for (let i = 0; i < 512; i++) P[i] = perm[i & 255];
 }
-const ease = (t: number) => t * t * (3 - 2 * t);
-function noise(x: number, y: number) {
+export const ease = (t: number) => t * t * (3 - 2 * t);
+export function noise(x: number, y: number) {
   const xi = Math.floor(x);
   const yi = Math.floor(y);
   const xf = ease(x - xi);

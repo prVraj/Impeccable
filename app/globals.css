@@ -290,6 +290,36 @@ body::-webkit-scrollbar,
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 16px 16px;
 }
+/* Item preview and install command: one framed layout. A soft gray frame holds the controls
+   on top, a white card inside, and our square mosaic (square-field.tsx) along the bottom.
+   Card radius 16px + 8px frame padding = 24px frame radius. Plain CSS on purpose. */
+.showcase-frame {
+  position: relative;
+  border-radius: 24px;
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 8px 8px 0;
+}
+/* The card's row: 16px each side on wider screens, so the drag handle has room on the right
+   and the card sits evenly in the frame. */
+@media (min-width: 640px) {
+  .showcase-stage { padding-inline: 16px; }
+}
+.showcase-code > .card { border-radius: 16px; }
+/* Spans the frame's full width, 1px inside its line, with the frame's bottom corners. */
+.showcase-strip {
+  position: relative;
+  height: 40px;
+  margin: 0 -7px 1px;
+  border-radius: 0 0 23px 23px;
+  overflow: hidden;
+}
+.showcase-strip-sm { height: 32px; }
+@media (min-width: 640px) {
+  .showcase-strip { height: 56px; }
+  .showcase-strip-sm { height: 36px; }
+}
+
 .fade-edges {
   mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
 }
