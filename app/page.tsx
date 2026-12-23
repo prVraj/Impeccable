@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { GITHUB, newestFirst, pageMetadata } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 import { SiteJsonLd } from "@/components/site/json-ld";
+import { StarFlurry } from "@/items/star-flurry/star-flurry";
 
 export const metadata = pageMetadata({ title: SITE.title, description: SITE.description, path: "/" });
 
@@ -16,8 +17,10 @@ export default function Home() {
   // The newest item (by the date in its info.ts), not counting family pages.
   const latest = newestFirst().find((i) => i.kind !== "family")!;
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative flex min-h-dvh flex-col">
       <SiteJsonLd />
+      {/* Stars and snow falling behind the whole page, piling up at its bottom edge (items/star-flurry). */}
+      <StarFlurry density={0.65} pile={0.85} className="pointer-events-none absolute inset-0" />
       <Header />
       <main className="relative flex flex-1 items-center overflow-hidden">
         <div
@@ -57,7 +60,8 @@ export default function Home() {
           <IMac />
         </div>
       </main>
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6">
+      {/* The room under the footer is for the snow: its highest drift stays below the links. */}
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6" style={{ paddingBottom: 72 }}>
         <SiteFooter />
       </div>
     </div>

@@ -42,6 +42,7 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "meteor-stripes": () => import("@/items/meteor-stripes/prompts"),
   "stitch-grid": () => import("@/items/stitch-grid/prompts"),
   "burning-glass": () => import("@/items/burning-glass/prompts"),
+  "star-flurry": () => import("@/items/star-flurry/prompts"),
   "emoji-hero": () => import("@/items/emoji-hero/prompts"),
   "hex-login": () => import("@/items/hex-login/prompts"),
   "coffee-faq": () => import("@/items/coffee-faq/prompts"),

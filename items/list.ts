@@ -53,6 +53,7 @@ export const ORDER = [
   "meteor-stripes",
   "stitch-grid",
   "burning-glass",
+  "star-flurry",
   // Sections
   "hero-sections",
   "emoji-hero",

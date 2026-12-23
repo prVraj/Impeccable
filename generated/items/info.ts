@@ -40,6 +40,7 @@ import { info as velvetGrain } from "@/items/velvet-grain/info";
 import { info as meteorStripes } from "@/items/meteor-stripes/info";
 import { info as stitchGrid } from "@/items/stitch-grid/info";
 import { info as burningGlass } from "@/items/burning-glass/info";
+import { info as starFlurry } from "@/items/star-flurry/info";
 import { info as heroSections } from "@/items/hero-sections/info";
 import { info as emojiHero } from "@/items/emoji-hero/info";
 import { info as loginPages } from "@/items/login-pages/info";
@@ -106,6 +107,7 @@ export const INFO: Record<string, ItemInfo> = {
   "meteor-stripes": meteorStripes,
   "stitch-grid": stitchGrid,
   "burning-glass": burningGlass,
+  "star-flurry": starFlurry,
   "hero-sections": heroSections,
   "emoji-hero": emojiHero,
   "login-pages": loginPages,
