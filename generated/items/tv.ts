@@ -47,6 +47,7 @@ export const TV: Record<string, Channel> = {
   "meteor-stripes": lazy(() => import("@/items/meteor-stripes/tv")),
   "stitch-grid": lazy(() => import("@/items/stitch-grid/tv")),
   "burning-glass": lazy(() => import("@/items/burning-glass/tv")),
+  "star-flurry": lazy(() => import("@/items/star-flurry/tv")),
   "emoji-hero": lazy(() => import("@/items/emoji-hero/tv")),
   "hex-login": lazy(() => import("@/items/hex-login/tv")),
   "coffee-faq": lazy(() => import("@/items/coffee-faq/tv")),
