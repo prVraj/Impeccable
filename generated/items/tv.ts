@@ -19,6 +19,7 @@ export const TV: Record<string, Channel> = {
   "spindle-gallery": lazy(() => import("@/items/spindle-gallery/tv")),
   "tumble-gallery": lazy(() => import("@/items/tumble-gallery/tv")),
   "sleeve-card": lazy(() => import("@/items/sleeve-card/tv")),
+  "foil-stack": lazy(() => import("@/items/foil-stack/tv")),
   "spotlight-ticker": lazy(() => import("@/items/spotlight-ticker/tv")),
   "rolling-clock": lazy(() => import("@/items/rolling-clock/tv")),
   "peek-list": lazy(() => import("@/items/peek-list/tv")),

@@ -21,6 +21,7 @@ export const ORDER = [
   "spindle-gallery",
   "tumble-gallery",
   "sleeve-card",
+  "foil-stack",
   "spotlight-ticker",
   "rolling-clock",
   "peek-list",

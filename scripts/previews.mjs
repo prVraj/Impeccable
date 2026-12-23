@@ -34,6 +34,7 @@ const WAIT = {
   "reel-stats": 3200, // a picture has rolled in and its number has counted up
   "velvet-grain": 4200, // the pointer has rested, so the auto brush has swept a track through the grain
   "halo-story": 7400, // the pictures have gathered into the halo around the words
+  "foil-stack": 1500, // the light is halfway across the front card
   "burning-glass": 9000, // the fire has spread and burns through every tile
 };
 
