@@ -17,7 +17,7 @@ const PREVIEW_CHARS = 700;
  * whole text is a plain file (/prompts/<slug>.<kind>.txt, app/prompts/[file]/route.ts) that
  * loads only when someone copies it or opens it in full. Each prompt holds the full component
  * source, so this keeps about 85 KB of text off every docs page view (2026-12-11).
- * A Pro item's whole prompt sits under /pro, which only members can open.
+ * A Pro item's address starts with /pro: that marks the tab as Pro, and the file opens only for a key.
  */
 export function promptTab(slug: string, kind: "install" | "blend", text: string): Tab {
   const cut = text.length > PREVIEW_CHARS ? text.slice(0, text.lastIndexOf(" ", PREVIEW_CHARS)) : text;

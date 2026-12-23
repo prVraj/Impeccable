@@ -352,3 +352,11 @@ export const CheckmarkSquare02Icon = (p: P) => (
     <path d="M8 12.5L10.5 15L16 9" />
   </Huge>
 );
+
+/** Sign-in page (2026-12-19). */
+export const GoogleIcon = (p: P) => (
+  <Huge {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 12H17C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C13.3807 7 14.6307 7.55964 15.5355 8.46447" />
+  </Huge>
+);

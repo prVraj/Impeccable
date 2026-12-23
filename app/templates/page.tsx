@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { ArrowUpRight01Icon } from "@/components/site/hugeicons";
 import { TEMPLATES, type TemplateInfo } from "@/lib/templates";
 import { pageMetadata } from "@/lib/site";
+import { ProChip } from "@/components/site/pro/pro-chip";
 import Link from "@/components/site/link";
 import { SITE } from "@/lib/seo";
 import { TemplateListJsonLd } from "@/components/site/json-ld";
@@ -77,6 +78,7 @@ function TemplateCard({ t }: { t: TemplateInfo }) {
         <div className="max-w-2xl">
           <h2 id={`tpl-${t.slug}`} className="text-heading-32 text-balance">
             <Link href={page}>{t.name}</Link>
+            {t.pro ? <ProChip large className="ml-3" /> : null}
           </h2>
           <p className="mt-3 text-copy-16 text-pretty text-[var(--muted)]">{t.description}</p>
           <p className="mt-4 flex flex-wrap items-center gap-2 text-label-14 text-[var(--muted)]">

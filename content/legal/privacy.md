@@ -1,49 +1,44 @@
 # Privacy Policy
 
-Last updated: 17 December 2026
+Last updated: 23 December 2026
 
-Impeccable UI collects only what it needs to sign you in and give you what you paid for. It shows no ads, sells no data and uses no tracking cookies. Vraj Parikh, based in Vadodara, Gujarat, India, is responsible for your data (the "data fiduciary" under India's Digital Personal Data Protection Act, 2023).
+You can use Impeccable UI without telling us who you are. There are no accounts, no ads and no tracking cookies, and we sell no data. We only learn something about you when you buy or use a key. Vraj Parikh, based in Vadodara, Gujarat, India, is responsible for your data (the "data fiduciary" under India's Digital Personal Data Protection Act, 2023).
 
-## What we keep
+## What we know
 
 | Data | Where it comes from | Why |
 | --- | --- | --- |
-| Name, email, profile picture | Google or GitHub, when you sign in | To show your account and contact you about it |
-| GitHub username | GitHub sign-in, or you add it | To invite you to private template repositories |
-| Membership and purchases (plan, dates, status, order number) | Dodo Payments | To unlock Pro and show it on /account |
-| Sign-in session (a random id, its expiry, your browser type) | Created when you sign in | To keep you signed in |
+| Name, email, billing country | You type it at checkout, and Dodo Payments shows it to us | To know who bought what and to help you |
+| Purchases (product, price, dates, status, order number) | Dodo Payments | To send you what you bought and its updates, and to handle refunds |
+| GitHub username (Lifetime only) | You connect it at Dodo Payments | To invite you to the private repository and to remove the access after a refund |
+| Your key's fingerprint, when it was first used, on how many devices it is, and which Pro items a Monthly key opened | Your use of the key on this site | To open what you paid for and to count the monthly limit |
 | Basic request logs (IP address, browser, time) | Cloudflare, our host | Security and keeping the site up |
 
-We never see or store your card or bank details. Dodo Payments handles those.
+We never see or store your card or bank details. Dodo Payments handles those. The site's own database holds no names and no emails. It stores a key only as a fingerprint, a scrambled code that can't be turned back into the key.
 
 ## Cookies
 
-- One session cookie that keeps you signed in. It can't be read by page scripts.
-- One small flag that tells the page you are signed in, so it only asks for your account when it needs to.
-- Your theme choice is saved in your own browser.
-
-There are no analytics, advertising or third-party cookies.
+Visitors get no cookies. When you use a Pro key, one cookie keeps it on your device so the site can open your items. It does nothing else, and it goes when you remove the key on /orders. Your theme and a few display choices are saved in your own browser and never sent to us. The payment page belongs to Dodo Payments and follows its own policy.
 
 ## Who else handles your data
 
 | Service | What it does for us |
 | --- | --- |
-| Cloudflare | Hosts the site, the sign-in service and the database |
-| Google | Sign in with Google |
-| GitHub | Sign in with GitHub, private repository invites for template buyers |
-| Dodo Payments | Checkout, payments, taxes, invoices, refunds |
+| Cloudflare | Hosts the site and its small database |
+| Dodo Payments | Checkout, payments, taxes, invoices, refunds, receipts and keys |
+| GitHub | The private repository for Lifetime members |
 
 Each one follows its own privacy policy. Some of them store data outside India.
 
 ## How long we keep it
 
-- Your account stays until you delete it.
-- Sessions end after 30 days, or when you sign out.
-- Purchase records are kept as long as tax law requires, even after you delete your account. Dodo Payments also keeps its own invoices.
+- Purchase records are kept as long as tax law requires. Dodo Payments also keeps its own invoices.
+- What the site stores about a key is kept while the key works, and deleted when you ask.
+- Emails you send us are kept until your question is settled, or longer if the law asks for it.
 
 ## Your rights
 
-You can ask to see, correct or delete your data, and you can name someone to act for you. Delete your account any time from /account; it removes your profile and sessions at once. For anything else, email vrajsensei@gmail.com. We answer within 30 days. If you are not happy with the answer, you can complain to the Data Protection Board of India.
+You can ask to see, correct or delete your data, and you can name someone to act for you. Email vrajsensei@gmail.com and we answer within 30 days. If you are not happy with the answer, you can complain to the Data Protection Board of India.
 
 ## Children
 

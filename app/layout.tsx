@@ -5,6 +5,7 @@ import { BurningScreen } from "@/items/burning-screen/burning-screen";
 import { themeScript } from "@/components/site/theme-script";
 import { redrawScript } from "@/components/site/page-redraw-script";
 import { InlineScript } from "@/components/site/inline-script";
+import { ProDialog } from "@/components/site/pro/pro-dialog";
 import { SiteSearch } from "@/components/site/search";
 import { ClickBurst } from "@/components/site/click-burst";
 import { CtaSound } from "@/components/site/cta-sound";
@@ -13,6 +14,7 @@ import { DevToolbar } from "@/components/site/dev-toolbar";
 import { SITE } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 import "./globals.css";
+import "@/components/site/pro/pro.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh font-sans">
         <BurningScreen>{children}</BurningScreen>
         <SiteSearch />
+        <ProDialog />
         <ClickBurst />
         <CtaSound />
         <CopyToaster />

@@ -33,7 +33,7 @@ export type ItemInfo = {
   name: string;
   group: Group;
   category?: string;
-  /** A Pro item: members only. Its page and live demo stay public; its code, prompts and install file don't (lib/pro.ts). */
+  /** A Pro item: its page and live demo are public; its code and prompts open with a Pro key (lib/pro.ts). */
   pro?: boolean;
   /** Short line for the docs home, search and family cards. */
   blurb: string;

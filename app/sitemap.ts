@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The templates and each template's own page (never their live previews, which are made-up brands).
     ...(TEMPLATES.length ? [{ url: absolute("/templates"), lastModified: TEMPLATES.map((t) => t.added).sort().at(-1) }] : []),
     ...TEMPLATES.map((t) => ({ url: absolute(`/templates/${t.slug}`), lastModified: t.added })),
-    // Pricing and the legal pages. /signin and /account stay out: they are personal.
+    // Pricing and the legal pages. /orders stays out: it is only for people who bought something.
     ...["pricing", ...LEGAL.map((l) => l.slug)].map((p) => ({ url: absolute(`/${p}`) })),
   ];
 }

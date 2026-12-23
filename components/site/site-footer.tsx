@@ -1,5 +1,5 @@
 // The one footer row: who built it on the left, the pricing and legal pages on the right. Used on the
-// home page, /pricing, /account, /templates and the legal pages. Docs pages have no footer. On phones
+// home page, /pricing, /orders, /templates and the legal pages. Docs pages have no footer. On phones
 // the two sides stack.
 
 import Link from "@/components/site/link";

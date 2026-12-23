@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 import { Html, PromptBody } from "./html";
-import { isProFile, ProNote, useLocked } from "./account/pro-lock";
-import { isMember } from "./account/use-me";
+import { readKey } from "./pro/key";
+import { isProFile, ProNote, useLocked } from "./pro/pro-note";
 
 /**
  * One tab of a code panel. Either:
@@ -29,20 +29,26 @@ export type Tab = { id: string; label: string } & (
 type CodeFile = { html: string; code: string };
 const files = new Map<string, Promise<CodeFile>>();
 
+/** A file that didn't come. A Pro file refused (the key stopped, or moved to another device): ask how the key is doing. */
+function refused(src: string, status: number): Promise<never> {
+  if (isProFile(src) && (status === 401 || status === 403)) void readKey(true);
+  return Promise.reject(status);
+}
+
 /** Start fetching a code file (if it isn't already). Safe to call as often as you like. */
 export function preloadCode(src: string) {
   let p = files.get(src);
   if (!p) {
-    p = fetch(src).then((r) => (r.ok ? (r.json() as Promise<CodeFile>) : Promise.reject(r.status)));
+    p = fetch(src).then((r) => (r.ok ? (r.json() as Promise<CodeFile>) : refused(src, r.status)));
     p.catch(() => files.delete(src)); // a failed fetch can be tried again
     files.set(src, p);
   }
   return p;
 }
 
-/** Same, for hovering: a Pro item's file starts early only for members, so nobody else asks the backend. */
+/** Same, for hovering. A Pro file waits for a key, so it never starts early. */
 export function warmFile(src: string) {
-  if (!isProFile(src) || isMember()) preloadCode(src);
+  if (!isProFile(src)) preloadCode(src);
 }
 
 const texts = new Map<string, Promise<string>>();
@@ -51,7 +57,7 @@ const texts = new Map<string, Promise<string>>();
 export function loadText(src: string) {
   let p = texts.get(src);
   if (!p) {
-    p = fetch(src).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+    p = fetch(src).then((r) => (r.ok ? r.text() : refused(src, r.status)));
     p.catch(() => texts.delete(src));
     texts.set(src, p);
   }
@@ -96,7 +102,7 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
   const tab = tabs.find((t) => t.id === active) ?? tabs[0];
   const src = "src" in tab ? tab.src : undefined;
   const promptSrc = "prompt" in tab ? tab.prompt.src : undefined;
-  // A Pro item's code and prompts show a note until a membership opens them.
+  // A Pro item shows a note in place of its code and prompts until a key opens it.
   const locked = useLocked(src ?? promptSrc);
   const loaded = useCode(locked ? undefined : src);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -155,7 +161,7 @@ export function Tabs({ tabs, maxHeight = "28rem" }: { tabs: Tab[]; maxHeight?: s
         style={{ maxHeight, minHeight: src && !loaded?.file ? maxHeight : undefined }}
       >
         {locked ? (
-          <ProNote what={prompt ? "The prompt" : "The code"} />
+          <ProNote src={(src ?? promptSrc)!} what={prompt ? "The prompt" : "The code"} />
         ) : prompt ? (
           promptOpen ? (
             <PromptBody text={full.text!} />

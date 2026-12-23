@@ -8,15 +8,26 @@ components/templates/sensei/
 app/templates/sensei/preview/
 scripts/sensei-thumbs.mjs
 
+# Pro items (2026-12-23): their folders, and the copies an earlier commit had when they were still free.
+items/star-flurry/
+generated/js/star-flurry/
+public/r/star-flurry.json
+items/foil-stack/
+generated/js/foil-stack/
+public/r/foil-stack.json
+
 # Copies of Pro items' code that the build writes (scripts/build-js.mjs).
 generated/pro/
 
-# The backend (sign-in, accounts, payments; the user's choice, 2026-12-16): its code, its database
-# tables, its map and its Cloudflare settings. The public site builds without them.
+# The backend (Pro keys; earlier also sign-in, saved on the branch Auth): its code, its database tables and
+# its Cloudflare settings. The user's choice, 2026-12-16. The public site builds without them.
 worker/
 migrations/
 docs/BACKEND.md
 wrangler.jsonc
+
+# How buying works and what to check in the dashboards (2026-12-23).
+docs/PAYMENTS.md
 
 # The mirror robot itself: it only runs in the private repo.
 .github/workflows/mirror.yml

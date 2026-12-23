@@ -1,0 +1,121 @@
+/* The Pro badge, the pop-up and the key field. Corners: sheet 20px, plan 20 - 8 = 12px on phones and up. */
+.pro-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: var(--text-label-11);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: var(--text-label-11--letter-spacing);
+  white-space: nowrap;
+  user-select: none;
+}
+.dark .pro-chip { color: var(--brand-300); background: color-mix(in srgb, var(--brand-300) 14%, transparent); }
+.pro-chip-lg {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--text-label-14);
+  vertical-align: middle;
+}
+
+.pro-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--fg);
+  background: transparent;
+}
+.pro-dialog[open] { display: grid; }
+.pro-dialog::backdrop {
+  background: color-mix(in srgb, var(--frame) 60%, transparent);
+  backdrop-filter: blur(3px);
+  animation: pro-veil 260ms ease-out;
+}
+.pro-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 28px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow-card), 0 24px 64px -24px rgb(10 10 10 / 0.28);
+  animation: pro-in 380ms var(--ease-out);
+}
+.pro-dialog[data-closing] .pro-sheet { opacity: 0; transform: scale(0.98); transition: opacity 120ms ease-in, transform 120ms ease-in; }
+.pro-dialog[data-closing]::backdrop { opacity: 0; transition: opacity 130ms ease-in; }
+@keyframes pro-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes pro-veil { from { opacity: 0; } }
+@media (min-width: 40rem) { .pro-sheet { padding: 32px 28px 24px; } }
+
+.pro-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.pro-title { max-width: 27rem; padding-right: 36px; }
+.pro-plans { display: grid; gap: 12px; margin: 24px 0; }
+@media (min-width: 36rem) { .pro-plans { grid-template-columns: 1fr 1fr; } }
+.pro-plan { display: flex; flex-direction: column; padding: 20px; border-radius: 12px; background: var(--panel-2); }
+.pro-buy { margin-top: 20px; }
+.pro-buy .btn { width: 100%; }
+.pro-have { padding-top: 20px; border-top: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent); }
+.pro-go { display: flex; margin-top: 24px; }
+
+.key-row { display: grid; gap: 8px; margin-top: 8px; }
+@media (min-width: 30rem) { .key-row { grid-template-columns: minmax(0, 1fr) auto; } }
+.key-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--fg);
+  background: var(--panel);
+  transition: border-color 200ms var(--ease-out);
+}
+.key-input::placeholder { color: var(--faint); }
+.key-input:focus-visible { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 22%, transparent); outline-offset: 0; }
+.dark .key-input:focus-visible { border-color: var(--brand-400); }
+/* The answer line keeps its room, so a message never pushes what is below it. */
+.key-say { min-height: 40px; margin-top: 8px; }
+.key-link { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+@media (hover: hover) { .pro-x:hover { color: var(--fg); } .key-link:hover { text-decoration-color: var(--fg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-sheet, .pro-dialog::backdrop { animation: none; }
+  .pro-dialog[data-closing] .pro-sheet, .pro-dialog[data-closing]::backdrop { transition: none; }
+}
+
+/* /orders */
+.key-card { margin-top: 32px; padding: 24px 20px; border-radius: 16px; min-height: 148px; box-sizing: border-box; }
+@media (min-width: 40rem) { .key-card { padding: 28px; } }
+.key-facts { display: grid; }
+.key-facts > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-top: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent); }
+.key-facts > div:first-child { padding-top: 0; border-top: 0; }
+.key-facts dt { color: var(--muted); }
+.key-facts dd { font-weight: 500; }
+.key-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 20px 0 8px; }
+.key-actions .key-link { min-height: 40px; }

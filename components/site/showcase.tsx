@@ -18,7 +18,7 @@ import { Cancel01Icon, CommandLineIcon, PictureInPictureOnIcon } from "./hugeico
 import { Button } from "./button";
 import { InstallCommand } from "./install-command";
 import { SquareField } from "./square-field";
-import { isProFile } from "./account/pro-lock";
+import { askForPro, itemOf, useKey } from "./pro/key";
 import { Tabs, warmFile, type Tab } from "./tabs";
 import { TypePicker } from "./type-picker";
 import { useViewport, ViewportStage, ViewportToolbar } from "./viewport";
@@ -55,7 +55,8 @@ export function Showcase({
   types?: ItemType[];
   hint?: ReactNode;
   files: Tab[];
-  installUrl: string;
+  /** Where the install command points. Pro items have none. */
+  installUrl?: string;
   filePath: string;
 }) {
   const [view, setView] = useState<View>("preview");
@@ -63,8 +64,14 @@ export function Showcase({
     const first = files[0];
     if (first && "src" in first) warmFile(first.src);
   };
-  // A Pro item has no install command: that tool can't sign in, so it can't fetch members' files.
-  const pro = files.some((f) => "src" in f && isProFile(f.src));
+  // A Pro item has no install command: that tool can't send a key, so it can't fetch the file.
+  const pro = files.map((f) => ("src" in f ? itemOf(f.src) : undefined)).find(Boolean);
+  const key = useKey();
+  const openCode = () => {
+    setView("code");
+    // No key here: the plans come up right away, over the note that stands in for the code.
+    if (pro && (key.status === "none" || key.status === "off")) askForPro({ item: pro });
+  };
   const previewRef = useRef<HTMLDivElement>(null);
   // The code box takes the preview's height, so the page below doesn't jump.
   const [height, setHeight] = useState(448);
@@ -206,7 +213,7 @@ export function Showcase({
                 role="tab"
                 aria-selected={view === id}
                 aria-controls={`showcase-${id}`}
-                onClick={() => setView(id)}
+                onClick={() => (id === "code" ? openCode() : setView(id))}
                 // The code files load only when Code is opened; hovering it starts that early.
                 onPointerEnter={id === "code" ? warmCode : undefined}
                 onFocus={id === "code" ? warmCode : undefined}
@@ -257,15 +264,15 @@ export function Showcase({
       </div>
 
       <div id="installation" className="mt-6 scroll-mt-20">
-        {!pro && <InstallCommand url={installUrl} />}
+        {!pro && installUrl && <InstallCommand url={installUrl} />}
         {hint && <div className="mt-3 max-w-prose px-1 text-copy-14 text-pretty text-[var(--muted)]">{hint}</div>}
         <p className="mt-2 max-w-prose px-1 text-copy-14 text-pretty text-[var(--muted)]">
-          {pro ? "Pro item, for members. No other packages needed. Open" : "Run it in a project set up with shadcn. No other packages needed. Or open"}{" "}
+          {pro ? "A Pro item. No other packages needed. Open" : "Run it in a project set up with shadcn. No other packages needed. Or open"}{" "}
           <button
             type="button"
             onPointerEnter={warmCode}
             onClick={() => {
-              setView("code");
+              openCode();
               const el = document.getElementById("preview");
               if (el && el.getBoundingClientRect().top < 0) scrollToElement(el);
             }}
