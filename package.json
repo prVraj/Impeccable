@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/items.mjs && node scripts/build-js.mjs && next dev",
-    "dev:pro": "NEXT_PUBLIC_PAYMENTS=test NEXT_PUBLIC_SITE=http://localhost:8787 pnpm build && wrangler d1 migrations apply impeccable-staging --env staging --local && wrangler dev --env staging --port 8787 --var SITE_URL:http://localhost:8787",
+    "dev:pro": "NEXT_PUBLIC_PAYMENTS=test NEXT_PUBLIC_SITE=http://localhost:8787 pnpm build && wrangler d1 migrations apply impeccable-staging --env staging --local --force && wrangler dev --env staging --port 8787 --var SITE_URL:http://localhost:8787",
     "build": "node scripts/items.mjs && node scripts/build-js.mjs && next build && node scripts/host-files.mjs && node scripts/pro-files.mjs && node scripts/pro-check.mjs --built",
     "start": "node scripts/serve.mjs",
     "deploy:staging": "node scripts/clean.mjs && NEXT_PUBLIC_PAYMENTS=test NEXT_PUBLIC_SITE=https://impeccable-staging.vrajsensei.workers.dev pnpm build && node scripts/clean.mjs --check && wrangler deploy --env staging",
