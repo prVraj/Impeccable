@@ -1,10 +1,11 @@
 "use client";
 
 // Monthly or yearly, then Get Pro. One button for both, so its message and its "You have Pro" show once.
-// The choice hides for members but keeps its room, so nothing on the page moves.
+// The choice hides for members but keeps its room, so nothing on the page moves. Until the first Pro
+// item exists (PRO_ITEMS empty), a quiet "Coming soon" stands where the button goes: nothing to sell yet.
 
 import { useState } from "react";
-import { MEMBERSHIP } from "@/lib/pro";
+import { MEMBERSHIP, PRO_ITEMS } from "@/lib/pro";
 import { BuyButton } from "./buy-button";
 import { useMember } from "./use-me";
 
@@ -34,7 +35,14 @@ export function ProChoice({ back }: { back: string }) {
           </label>
         ))}
       </fieldset>
-      <BuyButton product={MEMBERSHIP} interval={chosen} label="Get Pro" back={back} hierarchy="primary" size="md" align="left" />
+      {PRO_ITEMS.length ? (
+        <BuyButton product={MEMBERSHIP} interval={chosen} label="Get Pro" back={back} hierarchy="primary" size="md" align="left" />
+      ) : (
+        // A label, not a button: same height as the button, so the card keeps its size.
+        <p className="flex items-center text-label-14 font-medium text-[var(--muted)]" style={{ minHeight: "var(--btn-h-md)" }}>
+          Coming soon
+        </p>
+      )}
     </div>
   );
 }
