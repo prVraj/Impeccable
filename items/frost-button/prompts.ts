@@ -61,7 +61,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The near black button with its thin light edge, the ice on the top right and bottom left corners (haze, frost needles, edge feathers, specks and thin branching cracks) with the edge lit toward those corners, its slow breathing and creaks, the cracks spreading further in on press and pulling back fast on release, and the ice staying inside the button are the design. Keep them exactly as in the source, with their sizes, colors and timing. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label and click handler. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button and its "Break the ice" label (use my own label).
+- Don't add the demo parts from the Impeccable website: the card behind the button and its "Break the ice" label (use my own label).
 
 ${FROST_SHARED_BUILD}
 
@@ -129,7 +129,7 @@ All of these are props the component already has, so the component file itself s
 
 - The button shape with its thin light edge, the ice on the top right and bottom left corners (haze, frost needles, edge feathers, specks and thin branching cracks) with the edge lit toward those corners, its slow breathing and creaks, the cracks spreading further in on press and pulling back fast on release, and the ice staying inside the button stay exactly as in the source, with their sizes and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button and its "Break the ice" label).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button and its "Break the ice" label).
 
 ${FROST_SHARED_BUILD}
 

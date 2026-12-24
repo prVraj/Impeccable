@@ -51,7 +51,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The dark pill with a still glow on its top and bottom edge, the two streaks that race round the border while it loads, the three hopping dots in place of the label, the 330ms glide back to rest, and the success state (the whole border lit, a soft glow behind it and "Ah yeah!", then an easy return) are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button, its "Let me load" label and the fake two and a half second wait.
+- Don't add the demo parts from the Impeccable website: the card behind the button, its "Let me load" label and the fake two and a half second wait.
 
 ${COMET_SHARED_BUILD}
 
@@ -138,7 +138,7 @@ All of these are props the component already has, so the component file itself s
 
 - The dark pill with a still glow on its top and bottom edge, the two streaks that race round the border while it loads, the three hopping dots in place of the label, the 330ms glide back to rest, and the success state (the whole border lit, a soft glow behind it, then an easy return) stay exactly as in the source, with their sizes and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button, its "Let me load" label and the fake two and a half second wait).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button, its "Let me load" label and the fake two and a half second wait).
 
 ${COMET_SHARED_BUILD}
 

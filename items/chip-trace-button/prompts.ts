@@ -61,7 +61,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The near black button with its thin light edge, the hidden circuit board around it (single traces and pairs leaving its edges like pins, bending at 45 degrees and fading out toward their ends), the traces drawing out slowly from the pressed spot, and the fast exit about two seconds after the click are the design. Keep them exactly as in the source, with their sizes, colors and timing. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label and click handler. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button and its "Create New" label (use my own label).
+- Don't add the demo parts from the Impeccable website: the card behind the button and its "Create New" label (use my own label).
 
 ${CHIP_SHARED_BUILD}
 
@@ -133,7 +133,7 @@ All of these are props the component already has, so the component file itself s
 
 - The button shape with its thin light edge, the hidden circuit board around it (single traces and pairs leaving its edges like pins, bending at 45 degrees and fading out toward their ends), the traces drawing out slowly from the pressed spot, and the fast exit about two seconds after the click stay exactly as in the source, with their sizes and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button and its "Create New" label).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button and its "Create New" label).
 
 ${CHIP_SHARED_BUILD}
 

@@ -7,7 +7,7 @@ import { PixelButton } from "./pixel-button";
 export default function PixelButtonChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <PixelButton mode="always">Make a wave</PixelButton>
       </div>
     </Screen>

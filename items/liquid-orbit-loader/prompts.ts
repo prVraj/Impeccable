@@ -35,7 +35,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const ORBIT_LOCKED = `The liquid drop in the liquid ring, both always moving on their own (the drop floating and jiggling, the ring bobbing with bulges flowing round it), the 3D turn with the ring passing behind and in front of the drop, the ring pulling apart into two tapering streams while the drop fades with it, and the ring pouring back in from the bottom while a new drop rises out of the pool on a neck and lets go with a wobble, with their timing, are the design.`;
 
-const ORBIT_DEMO = `the dotted card behind the loader and the home page's TV`;
+const ORBIT_DEMO = `the card behind the loader and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Liquid Orbit loader

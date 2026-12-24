@@ -28,7 +28,7 @@ const OUTLINE =
  */
 
 /**
- * The preview: one button on the dotted card, and a way to try it with your own picture.
+ * The preview: one button on the card, and a way to try it with your own picture.
  * `type` comes from the Type dropdown: reveal (the whole picture) or fill (an avatar, and your color pours in).
  */
 export function PeepholeButtonDemo({ type = "reveal" }: { type?: "reveal" | "fill" }) {
@@ -50,7 +50,7 @@ export function PeepholeButtonDemo({ type = "reveal" }: { type?: "reveal" | "fil
   };
 
   return (
-    <div className="card dots flex min-h-80 flex-col items-center justify-center rounded-2xl px-5 py-16 @min-[40rem]:min-h-96" style={{ gap: 32 }}>
+    <div className="card flex min-h-80 flex-col items-center justify-center rounded-2xl px-5 py-16 @min-[40rem]:min-h-96" style={{ gap: 32 }}>
       {type === "fill" ? (
         <PeepholeButton variant="fill" image={own ?? AVA} side="right">
           Talk to Ava
@@ -94,7 +94,7 @@ export function PeepholeButtonDemo({ type = "reveal" }: { type?: "reveal" | "fil
 /** Types: both side by side, so the difference shows at a glance. */
 export function PeepholeButtonTypesDemo() {
   return (
-    <div className="card dots flex min-h-40 flex-wrap items-center justify-center rounded-2xl px-5 py-10" style={{ columnGap: 40, rowGap: 32 }}>
+    <div className="card flex min-h-40 flex-wrap items-center justify-center rounded-2xl px-5 py-10" style={{ columnGap: 40, rowGap: 32 }}>
       <div className="flex flex-col items-center gap-3">
         <PeepholeButton image={FIELDS} icon={<Eye />}>
           Take a peek
@@ -132,7 +132,7 @@ export function PeepholeButtonSlotDemo() {
     },
   ];
   return (
-    <div className="card dots flex flex-wrap items-start justify-center rounded-2xl px-5 py-10" style={{ columnGap: 32, rowGap: 32 }}>
+    <div className="card flex flex-wrap items-start justify-center rounded-2xl px-5 py-10" style={{ columnGap: 32, rowGap: 32 }}>
       {rows.map((row) => (
         <div key={row.label} className="flex flex-col items-center gap-3">
           {row.el}

@@ -7,7 +7,7 @@ import { GlassShatterButton } from "./glass-shatter-button";
 export default function GlassShatterButtonChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <GlassShatterButton glowColor="var(--accent)">Break the glass</GlassShatterButton>
       </div>
     </Screen>

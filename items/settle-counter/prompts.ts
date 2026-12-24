@@ -33,7 +33,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const SETTLE_LOCKED = `The swap (the old digit shrinking and fading, the count through every number in between, and the last one arriving 1.6 times bigger at 30% and settling), the frame widening before a new digit lands and closing after one leaves, and their timing and easing`;
 
-const SETTLE_DEMO_PARTS = `the "Humans on Impeccable UI right now" label, the made-up numbers it plays on its own, the Change number button, the dotted card and the home page's TV`;
+const SETTLE_DEMO_PARTS = `the "Humans on Impeccable UI right now" label, the made-up numbers it plays on its own, the Change number button, the card and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Settle counter

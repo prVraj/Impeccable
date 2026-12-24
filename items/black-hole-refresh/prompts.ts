@@ -57,7 +57,7 @@ Ask nothing else. If I say *skip*, use the reload keys plus any refresh button y
 The way the hole eats is the design: things spiral in along the spin, stretching into long thin curved threads the whole way in, nearest first, while the hole grows and spins faster; then the neutron star blast throws every piece back into place. Keep the timeline, the hole, the disk, the blast and the colors exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file, the line in the root layout and the wiring for the buttons I picked. Don't add packages, change other files, or restyle anything.
-- Don't add demo pieces from the Impeccable website (the "Consume this page" button and the dotted card behind it). My users only ever see the black hole.
+- Don't add demo pieces from the Impeccable website (the "Consume this page" button and the card behind it). My users only ever see the black hole.
 
 ## Fastest path
 
@@ -163,7 +163,7 @@ Only my answers above may change it, and only through props and options the anim
 **Locked**
 
 - Things spiral in along the spin, stretching into long thin curved threads the whole way in, nearest first, while the hole grows and spins faster; then the collapse, the neutron star, the blast and every piece thrown back into place. The timeline, the hole, the disk and the blast stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
-- No new packages, no changes to files other than the component, the root layout and the buttons I picked, and no demo pieces from the Impeccable website (the "Consume this page" button and the dotted card behind it).
+- No new packages, no changes to files other than the component, the root layout and the buttons I picked, and no demo pieces from the Impeccable website (the "Consume this page" button and the card behind it).
 
 ## Fastest path
 

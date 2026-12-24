@@ -732,28 +732,15 @@
       ]
     },
     {
-      "name": "foil-stack",
+      "name": "progress-showcase",
       "type": "registry:component",
-      "title": "Foil Stack",
-      "description": "A stack of wallet cards. Drag the front one away and the next comes up. Use it for plans or passes, with three to five cards.",
+      "title": "Progress showcase",
+      "description": "A checklist that shows your progress and opens the next group as steps finish. Use it in a dashboard corner with 6 to 12 steps.",
       "files": [
         {
-          "path": "items/foil-stack/foil-stack.tsx",
+          "path": "items/progress-showcase/progress-showcase.tsx",
           "type": "registry:component",
-          "target": "components/ui/foil-stack.tsx"
-        }
-      ]
-    },
-    {
-      "name": "star-flurry",
-      "type": "registry:component",
-      "title": "Star Flurry",
-      "description": "Shiny stars and snowflakes roll down on a soft breeze and pile up as snow. Use it behind a hero with one headline, and keep text clear of the snow.",
-      "files": [
-        {
-          "path": "items/star-flurry/star-flurry.tsx",
-          "type": "registry:component",
-          "target": "components/ui/star-flurry.tsx"
+          "target": "components/ui/progress-showcase.tsx"
         }
       ]
     }

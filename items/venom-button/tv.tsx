@@ -7,7 +7,7 @@ import { VenomButton } from "./venom-button";
 export default function VenomButtonChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <VenomButton color="var(--fg)" textColor="var(--bg)">
           Come closer
         </VenomButton>

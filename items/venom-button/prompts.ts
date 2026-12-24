@@ -53,7 +53,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The ink pill, the feelers, the separate tentacles that fan out from a gooey base and meet at the pointer (more the closer the pointer gets), the heavy drawn pointer and the one-by-one snap with flying drops and a wobble are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the "Come closer" label and the dotted card behind it.
+- Don't add the demo parts from the Impeccable website: the "Come closer" label and the card behind it.
 
 ${VENOM_BUTTON_SHARED_BUILD}
 
@@ -134,7 +134,7 @@ All of these are props the component already has, so the component file itself s
 
 - The ink pill, the feelers, the separate tentacles that fan out from a gooey base and meet at the pointer (more the closer the pointer gets), the heavy drawn pointer and the one-by-one snap with flying drops and a wobble stay exactly as in the source, with their sizes, springs and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Come closer" label and the dotted card behind it).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Come closer" label and the card behind it).
 
 ${VENOM_BUTTON_SHARED_BUILD}
 

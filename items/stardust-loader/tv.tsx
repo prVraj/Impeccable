@@ -7,7 +7,7 @@ import { StardustLoader } from "./stardust-loader";
 export default function StardustLoaderChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center px-[10%]">
+      <div className="grid h-full place-items-center px-[10%]">
         <StardustLoader height={18} stages={["Loading", "Loading", "Done"]} />
       </div>
     </Screen>

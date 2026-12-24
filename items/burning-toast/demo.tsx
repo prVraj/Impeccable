@@ -45,7 +45,7 @@ export function BurningToastDemo({ type = "default" }: { type?: ToastType }) {
     toast(t.title, { type: t.type, description: t.description });
   };
   return (
-    <div className="card dots grid min-h-72 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-80">
+    <div className="card grid min-h-72 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-80">
       <button
         type="button"
         onClick={pop}
@@ -67,7 +67,7 @@ const TYPES: { type: ToastType; label: string; title: string; description: strin
 
 function Stage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="card dots flex min-h-40 flex-wrap items-center justify-center gap-2.5 rounded-2xl px-5 py-10">
+    <div className="card flex min-h-40 flex-wrap items-center justify-center gap-2.5 rounded-2xl px-5 py-10">
       {children}
     </div>
   );

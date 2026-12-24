@@ -7,7 +7,7 @@ import { TugOfWorkLoader } from "./tug-of-work-loader";
 export default function TugOfWorkLoaderChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center px-[8%]">
+      <div className="grid h-full place-items-center px-[8%]">
         <TugOfWorkLoader height={36} />
       </div>
     </Screen>

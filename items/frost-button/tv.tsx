@@ -44,7 +44,7 @@ export default function FrostButtonChannel({ onLoop }: ChannelProps) {
   }, []);
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         {/* The pretend click must not reach a link around the tube (the /components card is one). */}
         <FrostButton
           ref={ref}

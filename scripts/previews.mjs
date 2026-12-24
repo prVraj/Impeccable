@@ -30,11 +30,15 @@ const WAIT = {
   "black-hole-refresh": 1500, // the hole has just started pulling the page in
   "puzzle-refresh": 1750, // the page has cracked and its pieces are falling
   "burning-toast": 1700, // the toast is up
+  "chip-trace-button": 1600, // the traces are fully drawn, before they leave
+  "click-pop": 500, // the first pop is out, before it fades
+  "progress-showcase": 800, // the card has arrived and is still folded
   "window-stats": 5000, // a photo card has slid over the blurred statement
   "reel-stats": 3200, // a picture has rolled in and its number has counted up
   "velvet-grain": 4200, // the pointer has rested, so the auto brush has swept a track through the grain
   "halo-story": 7400, // the pictures have gathered into the halo around the words
   "foil-stack": 1500, // the light is halfway across the front card
+  "tidepool-slider": 3200, // a drop has fallen on the middle card and its rings are halfway out
   "burning-glass": 9000, // the fire has spread and burns through every tile
 };
 

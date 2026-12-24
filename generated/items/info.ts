@@ -7,12 +7,14 @@ import { info as scratchMe } from "@/items/scratch-me/info";
 import { info as passwordStrength } from "@/items/password-strength/info";
 import { info as framedUpload } from "@/items/framed-upload/info";
 import { info as taskProgress } from "@/items/task-progress/info";
+import { info as progressShowcase } from "@/items/progress-showcase/info";
 import { info as infiniteCurlGallery } from "@/items/infinite-curl-gallery/info";
 import { info as orreryGallery } from "@/items/orrery-gallery/info";
 import { info as spindleGallery } from "@/items/spindle-gallery/info";
 import { info as tumbleGallery } from "@/items/tumble-gallery/info";
 import { info as sleeveCard } from "@/items/sleeve-card/info";
 import { info as foilStack } from "@/items/foil-stack/info";
+import { info as tidepoolSlider } from "@/items/tidepool-slider/info";
 import { info as spotlightTicker } from "@/items/spotlight-ticker/info";
 import { info as rollingClock } from "@/items/rolling-clock/info";
 import { info as peekList } from "@/items/peek-list/info";
@@ -75,12 +77,14 @@ export const INFO: Record<string, ItemInfo> = {
   "password-strength": passwordStrength,
   "framed-upload": framedUpload,
   "task-progress": taskProgress,
+  "progress-showcase": progressShowcase,
   "infinite-curl-gallery": infiniteCurlGallery,
   "orrery-gallery": orreryGallery,
   "spindle-gallery": spindleGallery,
   "tumble-gallery": tumbleGallery,
   "sleeve-card": sleeveCard,
   "foil-stack": foilStack,
+  "tidepool-slider": tidepoolSlider,
   "spotlight-ticker": spotlightTicker,
   "rolling-clock": rollingClock,
   "peek-list": peekList,

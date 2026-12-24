@@ -40,7 +40,7 @@ export default function DotBoardButtonChannel({ onLoop }: ChannelProps) {
   }, []);
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <DotBoardButton ref={ref} tabIndex={-1}>
           {LINES[n % LINES.length]}
         </DotBoardButton>

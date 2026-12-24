@@ -33,7 +33,7 @@ export default function KitcutButtonChannel({ onLoop }: ChannelProps) {
   }, []);
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <KitcutButton color="var(--brand-500)" loading={loading} sound={false} tabIndex={-1}>
           Install component
         </KitcutButton>

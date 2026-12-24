@@ -7,7 +7,7 @@ import { PeepholeButton } from "./peephole-button";
 export default function PeepholeButtonChannel() {
   return (
     <Screen>
-      <div className="dots flex h-full flex-col items-center justify-center gap-4">
+      <div className="flex h-full flex-col items-center justify-center gap-4">
         <PeepholeButton image="/peephole/fields.webp">Take a peek</PeepholeButton>
         <PeepholeButton variant="fill" image="/peephole/avatar-ava.webp" side="right">
           Talk to Ava

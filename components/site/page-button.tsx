@@ -3,7 +3,7 @@
 import type { MouseEvent } from "react";
 
 /**
- * The preview for page-wide animations: one dark pill button on the dotted
+ * The preview for page-wide animations: one dark pill button on the
  * card, nothing else. The button plays the animation on the whole website.
  */
 export function PageButton({
@@ -14,7 +14,7 @@ export function PageButton({
   onClick: (e: MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
-    <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-16 @min-[40rem]:min-h-96">
+    <div className="card grid min-h-80 place-items-center rounded-2xl px-5 py-16 @min-[40rem]:min-h-96">
       <button
         type="button"
         onClick={onClick}

@@ -56,7 +56,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The endless canvas that wraps every way, the curl toward the viewer at the edges, the masked fade, the slow drift with the throw that glides on, and the pictures that can't be selected or dragged out, with their sizes and timing, are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing grid or slider there, keep that spot's data and remove only the old display. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the "Add your photos" and "Show samples" buttons, dropping photos on the card, the sample photos, the dotted card behind it, and the home page's TV.
+- Don't add the demo parts from the Impeccable website: the "Add your photos" and "Show samples" buttons, dropping photos on the card, the sample photos, the card behind it, and the home page's TV.
 
 ${CURL_SHARED_BUILD}
 
@@ -144,7 +144,7 @@ All of these are props the component already has, so the component file itself s
 
 - The endless canvas that wraps every way, the curl toward the viewer at the edges, the masked fade, the drift with the throw that glides on, the pictures that can't be selected or dragged out, and the speed rules (nothing loads until it is near the screen, transforms only, pauses off screen) stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Add your photos" and "Show samples" buttons, dropping photos on the card, the sample photos, the dotted card and the home page's TV).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Add your photos" and "Show samples" buttons, dropping photos on the card, the sample photos, the card and the home page's TV).
 
 ${CURL_SHARED_BUILD}
 

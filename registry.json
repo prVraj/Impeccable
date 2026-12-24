@@ -730,6 +730,19 @@
           "target": "components/ui/stardust-loader.tsx"
         }
       ]
+    },
+    {
+      "name": "progress-showcase",
+      "type": "registry:component",
+      "title": "Progress showcase",
+      "description": "A checklist that shows your progress and opens the next group as steps finish. Use it in a dashboard corner with 6 to 12 steps.",
+      "files": [
+        {
+          "path": "items/progress-showcase/progress-showcase.tsx",
+          "type": "registry:component",
+          "target": "components/ui/progress-showcase.tsx"
+        }
+      ]
     }
   ]
 }

@@ -50,7 +50,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The pill, the wavy sense lines that pulse out of the edge (longest on the pointer's side), the shiver that grows as the pointer comes closer and the flash out and calm when it lands are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the "Sneak up on me" label and the dotted card behind it.
+- Don't add the demo parts from the Impeccable website: the "Sneak up on me" label and the card behind it.
 
 ${PETER_TINGLE_SHARED_BUILD}
 
@@ -128,7 +128,7 @@ All of these are props the component already has, so the component file itself s
 
 - The pill, the wavy sense lines that pulse out of the edge (longest on the pointer's side), the shiver that grows as the pointer comes closer and the flash out and calm when it lands stay exactly as in the source, with their sizes and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Sneak up on me" label and the dotted card behind it).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Sneak up on me" label and the card behind it).
 
 ${PETER_TINGLE_SHARED_BUILD}
 

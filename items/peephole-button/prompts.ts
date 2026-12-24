@@ -53,7 +53,7 @@ Ask nothing else. If I say *skip*, use the best suggestion. Use the \`"reveal"\`
 The glass button with a small picture window, the window stretching open from the slot to the whole button on hover, and its sizes and timing are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button, the "Use my picture" and "Reset" buttons, the eye icon in the slot and the captions under the buttons. The website's sample pictures are not part of it either: use a picture from my project.
+- Don't add the demo parts from the Impeccable website: the card behind the button, the "Use my picture" and "Reset" buttons, the eye icon in the slot and the captions under the buttons. The website's sample pictures are not part of it either: use a picture from my project.
 
 ${PEEPHOLE_SHARED_BUILD}
 
@@ -138,7 +138,7 @@ All of these are props the component already has, so the component file itself s
 
 - The glass button with a small picture window, the window stretching open from the slot to the whole button on hover (560ms open, 420ms close), the frosted glass made from the picture, and the nested slot corners stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card, the "Use my picture" and "Reset" buttons, the eye icon, the captions and the sample pictures).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card, the "Use my picture" and "Reset" buttons, the eye icon, the captions and the sample pictures).
 
 ${PEEPHOLE_SHARED_BUILD}
 
