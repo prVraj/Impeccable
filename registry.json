@@ -743,6 +743,84 @@
           "target": "components/ui/progress-showcase.tsx"
         }
       ]
+    },
+    {
+      "name": "liquid-loader",
+      "type": "registry:component",
+      "title": "Liquid loader",
+      "description": "A progress bar that fills with blue liquid behind a bright, rolling edge. Use it for an upload, a download or a sync with real progress.",
+      "files": [
+        {
+          "path": "items/liquid-loader/liquid-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/liquid-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grain-loader",
+      "type": "registry:component",
+      "title": "Grain loader",
+      "description": "A progress bar that fills with fine dust and a soft, cloudy edge. Use it for a calm wait, like an import or a file being prepared.",
+      "files": [
+        {
+          "path": "items/grain-loader/grain-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/grain-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diamond-loader",
+      "type": "registry:component",
+      "title": "Diamond loader",
+      "description": "A progress bar where tiny diamonds turn and grow into a checkerboard. Use it for a setup, a game or any playful wait with real progress.",
+      "files": [
+        {
+          "path": "items/diamond-loader/diamond-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/diamond-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "threads-loader",
+      "type": "registry:component",
+      "title": "Threads loader",
+      "description": "A progress bar that fills with fine threads, each ending in a bright tip. Use it for an upload, an export or a calm wait in a creative tool.",
+      "files": [
+        {
+          "path": "items/threads-loader/threads-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/threads-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bands-loader",
+      "type": "registry:component",
+      "title": "Bands loader",
+      "description": "A progress bar that fills with bands of light, each with its own reach. Use it for a build, a deploy or an export with real progress.",
+      "files": [
+        {
+          "path": "items/bands-loader/bands-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/bands-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drops-loader",
+      "type": "registry:component",
+      "title": "Drops loader",
+      "description": "A progress bar that fills with pixel rain, one falling drop per column. Use it for a sync, an import or an upload with real progress.",
+      "files": [
+        {
+          "path": "items/drops-loader/drops-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/drops-loader.tsx"
+        }
+      ]
     }
   ]
 }

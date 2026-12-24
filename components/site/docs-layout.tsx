@@ -64,7 +64,9 @@ export function DocsLayout({
   sections: DocSection[];
   children: React.ReactNode;
 }) {
-  const { prev, next } = neighbours(slug, page);
+  // Previous / Next cards only on a single item's page. The Getting started pages (Introduction,
+  // All components, Blogs, Templates) end without them (user, 2026-12-24).
+  const { prev, next } = slug ? neighbours(slug, page) : { prev: undefined, next: undefined };
   // Where Back goes for someone who didn't come from another page of the site: an item's family page
   // (if it has one) or the full list. Lists and Introduction have no Back (blog posts have their own layout).
   const family = slug ? COMPONENTS.find((c) => c.slug === slug)?.family : undefined;
