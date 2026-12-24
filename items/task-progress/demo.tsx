@@ -40,11 +40,11 @@ export function useTaskRun(labels: string[]): Task[] {
   }));
 }
 
-/** The preview: the list alone on the dotted card, playing on its own, hovered or not. */
+/** The preview: the list alone on the card, playing on its own, hovered or not. */
 export function TaskProgressDemo() {
   const tasks = useTaskRun(DEMO_TASKS);
   return (
-    <div className="card dots grid min-h-80 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-96 @min-[40rem]:py-16">
+    <div className="card grid min-h-80 place-items-center rounded-2xl px-5 py-12 @min-[40rem]:min-h-96 @min-[40rem]:py-16">
       <div
         className="w-full text-[var(--fg)]"
         style={{ maxWidth: 448 }}

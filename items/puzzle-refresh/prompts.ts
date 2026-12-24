@@ -57,7 +57,7 @@ Ask nothing else. If I say *skip*, use the reload keys plus any refresh button y
 The way the page breaks and comes back is the design: the page cracking into real jigsaw pieces row by row from the top (a new cut every time), the pieces dropping one by one in random order into a loose heap along the bottom with a small bounce, a short rest, then the pieces lifting off in random order and flying home with a click. Keep the timeline, the cut, the heap, the flight, the sounds and the colors exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file, the line in the root layout and the wiring for the buttons I picked. Don't add packages, change other files, or restyle anything.
-- Don't add demo pieces from the Impeccable website (the "Puzzle this page" button and the dotted card behind it). My users only ever see the puzzle.
+- Don't add demo pieces from the Impeccable website (the "Puzzle this page" button and the card behind it). My users only ever see the puzzle.
 
 ## Fastest path
 
@@ -165,7 +165,7 @@ Only my answers above may change it, and only through props and options the anim
 **Locked**
 
 - The top to bottom break into real jigsaw pieces with a new cut every time, the random one by one drop, the loose heap with its small bounce, the 500ms rest, the random lift off and the flight home with a click. The timeline, the piece counts, the cut, the heap, the flight and the sounds stay exactly as in the source. If something doesn't fit my product, tell me instead of changing it.
-- No new packages, no changes to files other than the component, the root layout and the buttons I picked, and no demo pieces from the Impeccable website (the "Puzzle this page" button and the dotted card behind it).
+- No new packages, no changes to files other than the component, the root layout and the buttons I picked, and no demo pieces from the Impeccable website (the "Puzzle this page" button and the card behind it).
 
 ## Fastest path
 

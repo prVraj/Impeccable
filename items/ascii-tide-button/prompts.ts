@@ -51,7 +51,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The plain pill at rest, the faint drifting ASCII field that follows the pointer behind the label, and the slow, soft violet tide on tap are the design. Keep them exactly as in the source, with no gradient border or outer glow. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button.
+- Don't add the demo parts from the Impeccable website: the card behind the button.
 
 ${ASCII_TIDE_SHARED_BUILD}
 
@@ -131,7 +131,7 @@ All of these are props the component already has, so the component file itself s
 
 - The plain pill at rest, the faint drifting ASCII field that follows the pointer behind a sharp label, and the slow, soft tide on tap stay exactly as in the source, with their sizes and timing, and with no gradient border or outer glow. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button).
 
 ${ASCII_TIDE_SHARED_BUILD}
 

@@ -35,7 +35,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const TILE_LOCKED = `The tiny square tiles (about 14px by default), each turning over 180 degrees on its upright axis with the old picture on its front and the new one on its back, the random order that builds up and eases off, the darkening as a face turns edge on and the darker new picture in the gap, the 0.56 second turn, the 1.2 seconds for the whole picture, the soft fade back to the plain image at the end, and their easing`;
 
-const TILE_DEMO_PARTS = `the nine travel photos it plays, the change every 3 seconds, the Next picture button, the dotted card and the home page's TV`;
+const TILE_DEMO_PARTS = `the nine travel photos it plays, the change every 3 seconds, the Next picture button, the card and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Tile flip image

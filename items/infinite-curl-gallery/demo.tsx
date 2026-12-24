@@ -34,8 +34,8 @@ const MAX_FILES = 40;
 const MAX_BYTES = 15 * 1024 * 1024;
 
 /**
- * The preview: the gallery on the dotted card, so you can see the edges fade into
- * the dots (a mask, not a color). Add your own photos with the pill or by dropping
+ * The preview: the gallery on the card, so you can see the edges fade into
+ * it (a mask, not a color). Add your own photos with the pill or by dropping
  * them on the card; they stay in this tab only.
  */
 export function InfiniteCurlGalleryDemo() {
@@ -83,7 +83,7 @@ export function InfiniteCurlGalleryDemo() {
 
   return (
     <div
-      className="card dots relative h-[26rem] overflow-hidden rounded-2xl text-[var(--fg)] @min-[40rem]:h-[32rem]"
+      className="card relative h-[26rem] overflow-hidden rounded-2xl text-[var(--fg)] @min-[40rem]:h-[32rem]"
       onDragOver={(e) => {
         if (!e.dataTransfer.types.includes("Files")) return;
         e.preventDefault();

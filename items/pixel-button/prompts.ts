@@ -53,7 +53,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The pill (white in light mode, dark in dark mode), the light going round the edge, the twinkling pixels (shown only on hover, the default type), the glow on hover and the wave from the click point are the design. Keep them exactly as in the source, with no gradient border or outer glow. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the "Make a wave" label and the dotted card behind it.
+- Don't add the demo parts from the Impeccable website: the "Make a wave" label and the card behind it.
 
 ${PIXEL_SHARED_BUILD}
 
@@ -134,7 +134,7 @@ All of these are props the component already has, so the component file itself s
 
 - The pill, the light going round the edge, the twinkling pixels brighter toward the edge, the glow on hover and the wave from the click point stay exactly as in the source, with their sizes and timing, and with no gradient border or outer glow. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Make a wave" label and the dotted card).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the "Make a wave" label and the card).
 
 ${PIXEL_SHARED_BUILD}
 

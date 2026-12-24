@@ -9,6 +9,7 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "password-strength": () => import("@/items/password-strength/prompts"),
   "framed-upload": () => import("@/items/framed-upload/prompts"),
   "task-progress": () => import("@/items/task-progress/prompts"),
+  "progress-showcase": () => import("@/items/progress-showcase/prompts"),
   "infinite-curl-gallery": () => import("@/items/infinite-curl-gallery/prompts"),
   "orrery-gallery": () => import("@/items/orrery-gallery/prompts"),
   "spindle-gallery": () => import("@/items/spindle-gallery/prompts"),

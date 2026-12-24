@@ -33,7 +33,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const CLOCK_LOCKED = `The roll (the new number rising from below), the curve (left digit swinging left, right digit swinging right, leaning, shrinking and fading) and the right to left cascade, with their sizes and timing`;
 
-const CLOCK_DEMO_PARTS = `the 24 and 12 hour clocks side by side, the dotted card behind them, and the home page's TV`;
+const CLOCK_DEMO_PARTS = `the 24 and 12 hour clocks side by side, the card behind them, and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Rolling clock

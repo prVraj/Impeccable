@@ -181,7 +181,7 @@ export function ViewportToolbar({ vp, showPreviewTools }: { vp: Viewport; showPr
 }
 
 /**
- * The preview on a dotted canvas. It renders at the chosen device width; when
+ * The preview. It renders at the chosen device width; when
  * that is wider than the space (desktop and tablet in the docs column), it is
  * scaled down to fit, like zooming out. The handle on its right edge drags it
  * narrower or wider at 100%.

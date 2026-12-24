@@ -27,7 +27,7 @@ export function Pointer({ size = 22 }: { size?: number }) {
 }
 
 /**
- * The preview: the dotted card pops on every click, and the five pills pick the type (it starts on `type`
+ * The preview: the card pops on every click, and the five pills pick the type (it starts on `type`
  * from the docs page's Type dropdown, and keeps the dropdown in step).
  * It fires clickPop() itself (instead of wrapping in <ClickPop>) so a press on a pill pops with the
  * type that pill picks, not the one before it.
@@ -50,7 +50,7 @@ export function ClickPopDemo({ type: start = "burst", onTypeChange }: { type?: C
     <div
       data-click-pop=""
       onPointerDown={onDown}
-      className="card dots flex min-h-80 flex-col items-center justify-between gap-10 rounded-2xl px-5 pt-16 pb-8 select-none @min-[40rem]:min-h-96 @min-[40rem]:pt-24"
+      className="card flex min-h-80 flex-col items-center justify-between gap-10 rounded-2xl px-5 pt-16 pb-8 select-none @min-[40rem]:min-h-96 @min-[40rem]:pt-24"
     >
       <div className="flex flex-col items-center gap-2 text-center">
         <span className="text-[22px] font-medium tracking-tight text-[var(--fg)] @min-[40rem]:text-[28px]">Click anywhere</span>
@@ -111,7 +111,7 @@ function TypeCell({ type, label, index }: { type: ClickPopType; label: string; i
   // Burst and wavy shoot up from the tip, so their pointer sits lower in the cell.
   const up = type === "burst" || type === "wavy";
   return (
-    <ClickPop type={type} color={DEMO_COLOR} className="card dots relative flex h-40 flex-col items-center justify-end rounded-xl pb-3 select-none">
+    <ClickPop type={type} color={DEMO_COLOR} className="card relative flex h-40 flex-col items-center justify-end rounded-xl pb-3 select-none">
       <span ref={tip} className="absolute left-1/2" style={{ top: up ? "58%" : "42%" }}>
         <Pointer size={18} />
       </span>

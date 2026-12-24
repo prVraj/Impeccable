@@ -53,7 +53,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The solid middle in a thin ring of glass, the glow that grows on the side nearest the pointer, and the crack, burst, hang, return and seal on click, with their timing, are the design. Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, link, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button and its "Break the glass" label.
+- Don't add the demo parts from the Impeccable website: the card behind the button and its "Break the glass" label.
 
 ${GLASS_SHATTER_SHARED_BUILD}
 
@@ -134,7 +134,7 @@ All of these are props the component already has, so the component file itself s
 
 - The solid middle in a thin ring of glass, the glow that grows on the side nearest the pointer, and the crack, burst, hang, return and seal on click stay exactly as in the source, with their sizes and timing. The glass tint follows my text color. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button and its "Break the glass" label).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button and its "Break the glass" label).
 
 ${GLASS_SHATTER_SHARED_BUILD}
 

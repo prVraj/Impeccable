@@ -15,6 +15,7 @@ public/r/star-flurry.json
 items/foil-stack/
 generated/js/foil-stack/
 public/r/foil-stack.json
+items/tidepool-slider/
 
 # Copies of Pro items' code that the build writes (scripts/build-js.mjs).
 generated/pro/

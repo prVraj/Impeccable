@@ -7,7 +7,7 @@ import { PeterTingleButton } from "./peter-tingle-button";
 export default function PeterTingleButtonChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <PeterTingleButton color="var(--fg)">Sneak up on me</PeterTingleButton>
       </div>
     </Screen>

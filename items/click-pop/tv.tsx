@@ -86,7 +86,7 @@ export default function ClickPopChannel() {
     <Screen>
       <div ref={box} className="relative h-full overflow-hidden">
         <div
-          className="dots pointer-events-none absolute top-1/2 left-1/2"
+          className="pointer-events-none absolute top-1/2 left-1/2"
           style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}
         >
           <span className="absolute inset-x-0 bottom-10 text-center text-[22px] font-medium text-[var(--muted)]">{label}</span>

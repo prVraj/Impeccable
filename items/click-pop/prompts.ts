@@ -32,7 +32,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const POP_LOCKED = `The five pops (their shapes, distances, timing and easing), the pop starting at the exact pointer tip on the press, and the light build (no layer until the first click, a layer that never catches the pointer, each pop removing itself)`;
 
-const POP_DEMO_PARTS = `the dotted demo card, the "Click anywhere" text, the five type pills, the drawn pointers that pop on their own in the Types boxes and the home page's TV`;
+const POP_DEMO_PARTS = `the demo card, the "Click anywhere" text, the five type pills, the drawn pointers that pop on their own in the Types boxes and the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Click Pop

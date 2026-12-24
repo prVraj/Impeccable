@@ -7,7 +7,7 @@ import { LiquidOrbitLoader } from "./liquid-orbit-loader";
 export default function LiquidOrbitLoaderChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <LiquidOrbitLoader size={96} />
       </div>
     </Screen>

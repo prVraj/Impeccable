@@ -66,7 +66,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The solid brand button, the zigzag crack with its crack sound, the halves pulling apart with the label split and blurred, the three dots in the gap, the snap back with a seam flash, and the success state (a bump, sparks from the seam and "WooHoo", then an easy return) are the design. Keep them exactly as in the source, with their sizes and timing. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing button, keep that button's label, click handler and form wiring. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the button, its "Install component" label, its violet theme color and the fake four second wait.
+- Don't add the demo parts from the Impeccable website: the card behind the button, its "Install component" label, its violet theme color and the fake four second wait.
 
 ${KITCUT_SHARED_BUILD}
 
@@ -141,7 +141,7 @@ All of these are props the component already has, so the component file itself s
 
 - The solid button shape and shading, the zigzag crack with its sound, the halves pulling apart with the label split and blurred, the three dots in the gap, the snap back with a seam flash, and the success state (a bump, sparks from the seam, then an easy return) stay exactly as in the source, with their sizes and timing. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the button, its "Install component" label, its violet theme color and the fake four second wait).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the button, its "Install component" label, its violet theme color and the fake four second wait).
 
 ${KITCUT_SHARED_BUILD}
 

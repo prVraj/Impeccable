@@ -32,7 +32,7 @@ export default function CometButtonChannel({ onLoop }: ChannelProps) {
   }, []);
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <CometButton loading={loading} tabIndex={-1}>
           Let me load
         </CometButton>

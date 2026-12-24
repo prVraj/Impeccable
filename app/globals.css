@@ -285,7 +285,7 @@ body::-webkit-scrollbar,
   box-shadow: var(--shadow-card);
 }
 
-/* Dotted canvas for previews, fading out at the edges. */
+/* Faint dots behind the home and pricing pages, fading out at the edges. Never in an item's preview or TV channel. */
 .dots {
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 16px 16px;

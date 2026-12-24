@@ -56,7 +56,7 @@ Ask nothing else. If I say *skip*, use the best suggestion.
 The see-through bar, the stone slab with its lurch, rumble and dust, the tiny person leaning back on the rope and walking backwards, the straining while it waits, the hand-over-hand pull at the end and the fall off the end at 100%, with their timing, are the design. So is the support line "Developers are working really hard." Keep them exactly as in the source. If something doesn't fit my project, tell me instead of changing it.
 
 - Add only the component file and the one place I picked. If it replaces an existing spinner or progress bar there, keep that spot's logic and remove only the old indicator. Don't add packages, change other files, or restyle anything.
-- Don't add the demo parts from the Impeccable website: the dotted card behind the loader and the home page's TV.
+- Don't add the demo parts from the Impeccable website: the card behind the loader and the home page's TV.
 
 ${TUG_SHARED_BUILD}
 
@@ -142,7 +142,7 @@ All of these are props the component already has, so the component file itself s
 
 - The see-through bar, the stone slab with its lurch, rumble and dust, the tiny person leaning back on the rope and walking backwards, the straining while it waits, the hand-over-hand pull at the end and the fall off the end at 100%, with their timing, and nothing leaving the border until the fall. If something doesn't fit my product, tell me instead of changing it.
 
-- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the dotted card behind the loader and the home page's TV).
+- No new packages, no changes to files other than the component and the place I picked, no restyling, and none of the website's demo parts (the card behind the loader and the home page's TV).
 
 ${TUG_SHARED_BUILD}
 

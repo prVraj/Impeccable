@@ -77,7 +77,7 @@ export default function ParticleWakeChannel() {
       <div ref={box} className="relative h-full overflow-hidden">
         <div
           ref={stage}
-          className="dots pointer-events-none absolute top-1/2 left-1/2"
+          className="pointer-events-none absolute top-1/2 left-1/2"
           style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}
         >
           <ParticleWake

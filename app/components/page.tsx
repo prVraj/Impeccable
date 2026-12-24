@@ -2,15 +2,17 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import { DocsLayout } from "@/components/site/docs-layout";
-import { LibraryCard } from "@/components/site/library-card";
+import { LibraryGrid } from "@/components/site/library-grid";
 import { ListJsonLd } from "@/components/site/json-ld";
-import { LIBRARY, pageMetadata } from "@/lib/site";
+import { GROUPS, LIBRARY, pageMetadata } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 
 /**
  * /components: everything in the library, newest first (by `added` in each info.ts), so a new
  * item lands at the top on its own. "Browse components" on the home page and the 404 page opens it.
  * Each card is a still picture until you hover it; see components/site/library-card.tsx.
+ * A filter row above the cards (All, then one pill per sidebar group) shows one group at a time;
+ * see components/site/library-grid.tsx.
  */
 
 const TITLE = "Impeccable components";
@@ -52,8 +54,16 @@ const CSS = `
   .lib-card:hover .lib-arrow, .lib-card:focus-visible .lib-arrow { opacity: 1; transform: none; }
   .lib-card:hover .lib-sheet { transform: translateY(-3px); }
 }
+/* Filter row: the white card glides to the picked pill (calm in, about 300ms). On phones the row scrolls
+   sideways and fades out only at an edge that still has pills behind it. */
+.lib-filter-glide { transition: transform 320ms var(--ease-out), width 320ms var(--ease-out); }
+.lib-filter { --fade-start: 0px; --fade-end: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent); }
+.lib-filter[data-fade-start] { --fade-start: 32px; }
+.lib-filter[data-fade-end] { --fade-end: 32px; }
 @media (prefers-reduced-motion: reduce) {
   .lib-card { animation: none; }
+  .lib-filter-glide { transition: none; }
   .lib-arrow, .lib-sheet { transition: opacity 150ms; transform: none !important; }
 }
 `;
@@ -71,19 +81,10 @@ export default function ComponentsPage() {
           <p className="mt-4 max-w-2xl text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{LEDE}</p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 wide:grid-cols-4">
-          {LIBRARY.map((i, n) => (
-            <li key={i.slug} className="flex">
-              <LibraryCard
-                slug={i.slug}
-                name={i.name}
-                blurb={i.blurb}
-                still={hasStill(i.slug)}
-                index={n}
-              />
-            </li>
-          ))}
-        </ul>
+        <LibraryGrid
+          groups={GROUPS}
+          items={LIBRARY.map((i) => ({ slug: i.slug, name: i.name, blurb: i.blurb, group: i.group, still: hasStill(i.slug) }))}
+        />
       </DocsLayout>
       <ListJsonLd items={LIBRARY} path="/components" name={TITLE} description={LEDE} />
     </>

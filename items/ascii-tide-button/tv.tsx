@@ -7,7 +7,7 @@ import { AsciiTideButton } from "./ascii-tide-button";
 export default function AsciiTideButtonChannel() {
   return (
     <Screen>
-      <div className="dots grid h-full place-items-center">
+      <div className="grid h-full place-items-center">
         <AsciiTideButton>Get started</AsciiTideButton>
       </div>
     </Screen>

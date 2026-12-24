@@ -39,7 +39,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const CUBE_LOCKED = `The tiny cubes (about 20px by default) rolling a half turn away from the click past a darker side face, rising toward you with a soft shadow as the wave passes, the wave spreading from the exact spot clicked, one change per click with clicks during a change ignored, the perspective of each rolling cube, the shading of each face and the shadow in the gap, the thin edge where the faces meet, the dark gap that opens round each cube as it swells, the 0.76 second roll inside a 1.16 second swell, the slow wave (about 2.6 seconds for the whole picture wherever you click), the soft fade back to the plain image at the end, and their easing`;
 
-const CUBE_DEMO_PARTS = `the nine travel photos it plays, the "Click anywhere on the photo" line, the dotted card and the home page's TV, which clicks on its own`;
+const CUBE_DEMO_PARTS = `the nine travel photos it plays, the "Click anywhere on the photo" line, the card and the home page's TV, which clicks on its own`;
 
 export function installPrompt(tsSource: string) {
   return `# Cube flip image

@@ -33,7 +33,7 @@ Read this before you touch anything, so you know what the code does and why it m
 
 const WAKE_LOCKED = `The dust look (the loose jittered grid, the dot sizes and the four brightness levels), the sweep (dots carried along with the pointer and parted around it, then drifting home one by one), the tap push, the gather on first view and the light build (one canvas, a loop that sleeps when nothing moves or it is off screen)`;
 
-const WAKE_DEMO_PARTS = `the dotted demo card, the "Move your pointer through it" line, the "From your SVG" and "From a word" boxes and the drawn pointer on the home page's TV`;
+const WAKE_DEMO_PARTS = `the demo card, the "Move your pointer through it" line, the "From your SVG" and "From a word" boxes and the drawn pointer on the home page's TV`;
 
 export function installPrompt(tsSource: string) {
   return `# Particle Wake

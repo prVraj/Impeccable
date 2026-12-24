@@ -22,10 +22,10 @@ export function Hint() {
   );
 }
 
-/** The preview: the word Impeccable in dots on the dotted card, or the Impeccable mark from an SVG (`type` from the Type dropdown). */
+/** The preview: the word Impeccable in dots on the card, or the Impeccable mark from an SVG (`type` from the Type dropdown). */
 export function ParticleWakeDemo({ type = "word" }: { type?: "word" | "svg" }) {
   return (
-    <div data-click-pop="" className="card dots flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl px-3 py-10 select-none @min-[40rem]:min-h-96 @min-[40rem]:px-8">
+    <div data-click-pop="" className="card flex min-h-80 flex-col items-center justify-center gap-4 rounded-2xl px-3 py-10 select-none @min-[40rem]:min-h-96 @min-[40rem]:px-8">
       {type === "svg" ? (
         <ParticleWake
           svg={LOGO_SVG}
@@ -50,7 +50,7 @@ export function ParticleWakeDemo({ type = "word" }: { type?: "word" | "svg" }) {
 
 /** Types: the same dots from an SVG (the Impeccable mark) and from a word. */
 export function ParticleWakeTypesDemo() {
-  const cell = "card dots flex flex-col items-center gap-2 rounded-xl px-3 pt-4 pb-3 select-none";
+  const cell = "card flex flex-col items-center gap-2 rounded-xl px-3 pt-4 pb-3 select-none";
   return (
     <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
       <div data-click-pop="" className={cell}>
