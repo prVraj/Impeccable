@@ -49,6 +49,12 @@ export const ORDER = [
   "tug-of-work-loader",
   "liquid-orbit-loader",
   "stardust-loader",
+  "drops-loader",
+  "bands-loader",
+  "threads-loader",
+  "diamond-loader",
+  "grain-loader",
+  "liquid-loader",
   // Backgrounds
   "loupe-grid",
   "isometric-wall",

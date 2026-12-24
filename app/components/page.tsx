@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { DocsLayout } from "@/components/site/docs-layout";
 import { LibraryGrid } from "@/components/site/library-grid";
 import { ListJsonLd } from "@/components/site/json-ld";
-import { GROUPS, LIBRARY, pageMetadata } from "@/lib/site";
+import { GROUPS, LIBRARY, pageMetadata, type Group } from "@/lib/site";
 import { SITE } from "@/lib/seo";
 
 /**
@@ -16,13 +16,20 @@ import { SITE } from "@/lib/seo";
  */
 
 const TITLE = "Impeccable components";
-const LEDE = "Everything in the library, newest first. Each one comes with a live preview, its code and two prompts for your AI tool.";
+const LEDE = "Every component, background, animation and interaction, newest first. Each one comes with a live preview, its code and two prompts for your AI tool.";
 
 export const metadata: Metadata = pageMetadata({
   title: `All Components: Animated React UI, Newest First | ${SITE.name}`,
-  description: `Every ${SITE.name} component, button, loader, background, section, animation and skill in one list, newest first, with a preview of each.`,
+  description: `Every ${SITE.name} component, background, animation and interaction in one list, newest first, with a preview of each.`,
   path: "/components",
 });
+
+/**
+ * The groups this page shows (user, 2026-12-24): their items, and a filter pill each.
+ * Buttons, Intentional, Loaders, Sections and Skills are left off this page; they stay in the sidebar and search.
+ */
+const SHOWN: Group[] = ["components", "backgrounds", "animations", "interactions"];
+const ITEMS = LIBRARY.filter((i) => SHOWN.includes(i.group));
 
 /** Stills are checked once, when the page is built. */
 const hasStill = (slug: string) =>
@@ -82,11 +89,11 @@ export default function ComponentsPage() {
         </div>
 
         <LibraryGrid
-          groups={GROUPS}
-          items={LIBRARY.map((i) => ({ slug: i.slug, name: i.name, blurb: i.blurb, group: i.group, still: hasStill(i.slug) }))}
+          groups={GROUPS.filter((g) => SHOWN.includes(g.id))}
+          items={ITEMS.map((i) => ({ slug: i.slug, name: i.name, blurb: i.blurb, group: i.group, still: hasStill(i.slug) }))}
         />
       </DocsLayout>
-      <ListJsonLd items={LIBRARY} path="/components" name={TITLE} description={LEDE} />
+      <ListJsonLd items={ITEMS} path="/components" name={TITLE} description={LEDE} />
     </>
   );
 }

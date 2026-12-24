@@ -1,0 +1,467 @@
+"use client";
+
+/**
+ * Diamond loader, from Impeccable.
+ *
+ * A slim progress bar that fills from the left with a checkerboard. Every tile
+ * arrives as a tiny diamond, then turns and grows into its square, and light
+ * drifts slowly across the finished ones.
+ *
+ * What is loading sits above the bar, the percentage inside it at the right,
+ * where the fill goes quiet so the number stays easy to read. At 100 a soft
+ * light crosses the bar and the fill settles into its deeper color.
+ *
+ * No packages: plain CSS for the bar and the text, and one canvas for the
+ * fill. The canvas only draws while the bar is on screen and the tab is
+ * visible.
+ */
+
+import { useEffect, useRef, useState } from "react";
+
+const PALETTE = ["#8f3350", "#ff5f6d", "#ffb08a"]; // deep (far behind the edge), base, and bright (at the edge)
+const EDGE = 24; // half the width of the uneven edge, in px at the default height
+const SETTLE_MS = 300; // how softly the fill catches up with a new value
+const MAX_SPEED = 0.5; // the fill never moves faster than this share of the bar a second
+const MIN_SPEED = 0.06; // and never crawls slower than this, so it lands instead of creeping
+const FINISH_MS = 900; // at 100 the fill settles into its deeper color
+const SWEEP_MS = 1100; // while a soft light crosses the bar
+const QUIET = 0.56; // how much of the fill fades away behind the number
+const RUN = [
+  [0, 0],
+  [0.05, 0],
+  [0.2, 19],
+  [0.27, 21],
+  [0.42, 41],
+  [0.5, 44],
+  [0.64, 66],
+  [0.71, 68],
+  [0.86, 90],
+  [0.91, 92],
+  [1, 100],
+]; // looping only: [share of duration, value]; calm pushes with short rests
+const REST_MS = 2200; // looping only: the full bar rests this long
+const OUT_MS = 240; // looping only: then the fill leaves quickly...
+const IN_MS = 640; // ...and the next fill fades in slowly
+
+/* ---------- small helpers ---------- */
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const clamp01 = (v) => clamp(v, 0, 1);
+const num = (v, fallback, lo, hi) =>
+  typeof v === "number" && Number.isFinite(v) ? clamp(v, lo, hi) : fallback;
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const easeOut = (t) => 1 - (1 - t) ** 3;
+const mix = (a, b, t) => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+];
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const BLACK = [6, 7, 12];
+const WHITE = [255, 255, 255];
+/** How light a color looks, 0 to 1. */
+const light = (c) => (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255;
+const isColor = (color) =>
+  typeof CSS === "undefined" || !CSS.supports || CSS.supports("color", color);
+/** A fixed random number from 0 to 1 for a cell, so every render looks the same. */
+const hash = (x, y) => {
+  let h = Math.imul(x + 101, 374761393) ^ Math.imul(y + 59, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+/** Where the loop sits at a share of its run. */
+const runAt = (t) => {
+  for (let i = 1; i < RUN.length; i++) {
+    const [t1, v1] = RUN[i];
+    const [t0, v0] = RUN[i - 1];
+    if (t <= t1) return v0 + (v1 - v0) * easeInOut((t - t0) / (t1 - t0));
+  }
+  return 100;
+};
+
+/** Checkered tiles that arrive as small diamonds and turn into squares. */
+function drawDiamond({ ctx, W, H, k, x, edge, t, deep, base, bright }) {
+  const rows = Math.max(3, Math.round(H / (8 * k)));
+  const size = H / rows;
+  const cols = Math.ceil(Math.min(W, x + edge) / size);
+  // A faint ground, so the gaps between the tiles belong to the fill too.
+  const ground = ctx.createLinearGradient(x - edge, 0, x + edge * 1.6, 0);
+  ground.addColorStop(0, rgba(deep, 0.2));
+  ground.addColorStop(1, rgba(deep, 0));
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, 0, W, H);
+  for (let c = 0; c < cols; c++) {
+    for (let r = c % 2; r < rows; r += 2) {
+      const h = hash(c, r);
+      const cx = (c + 0.5) * size;
+      const cy = (r + 0.5) * size;
+      const grown = easeOut(clamp01((x + edge - cx - h * edge * 0.8) / (edge * 1.2)));
+      if (grown <= 0) continue;
+      // Light drifts through the tiles on a diagonal, and each keeps its own shade.
+      const drift = 0.5 + 0.5 * Math.sin(t * 0.9 - (c + r) * 0.33 + h * 4);
+      const tone = clamp01(hash(c + 17, r) * 0.68 + drift * 0.38);
+      const color =
+        tone < 0.55 ? mix(deep, base, tone / 0.55) : mix(base, bright, (tone - 0.55) / 0.45);
+      ctx.fillStyle = rgba(color, 0.35 + 0.65 * grown);
+      const turn = Math.PI / 4 + (1 - grown) * (Math.PI / 4);
+      const reach = (size / Math.SQRT2) * grown;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = turn + (i * Math.PI) / 2;
+        ctx.lineTo(cx + Math.cos(a) * reach, cy + Math.sin(a) * reach);
+      }
+      ctx.fill();
+    }
+  }
+}
+
+const STYLE = `
+:where(.dml-root){display:block;width:100%;color:inherit;font:inherit}
+.dml-label{margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.6;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.dml-bar{--dml-tint:#888;position:relative;isolation:isolate;height:var(--dml-h);border-radius:8px;overflow:hidden;clip-path:inset(0 round 8px);background:color-mix(in oklab,var(--dml-tint) 6%,color-mix(in oklab,currentColor 6%,transparent))}
+.dml-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in oklab,currentColor 10%,transparent);pointer-events:none}
+.dml-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;transition:opacity .64s cubic-bezier(.22,1,.36,1)}
+.dml-canvas.dml-gone{opacity:0;transition:opacity .24s cubic-bezier(.4,0,1,1)}
+.dml-value{position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:clamp(13px,calc(var(--dml-h) * .36),24px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.dml-probe{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}
+@media (prefers-reduced-motion: reduce){.dml-canvas,.dml-canvas.dml-gone{transition:none}}
+`;
+
+/* ---------- the loader ---------- */
+
+export function DiamondLoader({
+  value,
+  label = "Loading",
+  showValue = true,
+  color,
+  height,
+  duration,
+  onComplete,
+  className,
+  style,
+  ...rest
+}) {
+  const barRef = useRef(null);
+  const canvasRef = useRef(null);
+  const probeRef = useRef(null);
+  const valueRef = useRef(null);
+
+  const H = Math.round(num(height, 40, 28, 96));
+  const looping = typeof value !== "number" || !Number.isFinite(value);
+  const target = looping ? 0 : clamp(value, 0, 100);
+  // The canvas loop writes the number from here on, so React only sets the first one.
+  const [firstValue] = useState(`${Math.floor(target)}%`);
+
+  // Everything the frame loop reads, kept fresh without restarting it.
+  const props = { target, looping, color, onComplete, run: num(duration, 8000, 3000, 30000) };
+  const live = useRef(props);
+  const wakeRef = useRef(() => {});
+  useEffect(() => {
+    live.current = props;
+    wakeRef.current();
+  });
+
+  useEffect(() => {
+    const bar = barRef.current;
+    const canvas = canvasRef.current;
+    const probe = probeRef.current;
+    const ctx = canvas?.getContext("2d");
+    const small = document.createElement("canvas");
+    const smallCtx = small.getContext("2d", { willReadFrequently: true });
+    const quiet = document.createElement("canvas");
+    const quietCtx = quiet.getContext("2d");
+    if (!bar || !canvas || !probe || !ctx || !smallCtx || !quietCtx) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let still = motion.matches;
+
+    /* Colors: read through the page, so var(--…) and any color format work. */
+    const read = (css) => {
+      probe.style.color = "";
+      probe.style.color = css;
+      small.width = small.height = 1;
+      smallCtx.fillStyle = "#000";
+      smallCtx.fillStyle = getComputedStyle(probe).color;
+      smallCtx.fillRect(0, 0, 1, 1);
+      const d = smallCtx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2]];
+    };
+    let colorKey = "";
+    let deep = BLACK;
+    let base = BLACK;
+    let bright = WHITE;
+    const readColors = () => {
+      // A color the browser can't read falls back to the loader's own.
+      const color = live.current.color && isColor(live.current.color) ? live.current.color : "";
+      probe.style.color = "";
+      const ink = getComputedStyle(probe).color;
+      if (color) probe.style.color = color;
+      const key = `${ink}|${color ? getComputedStyle(probe).color : ""}`;
+      if (key === colorKey) return;
+      colorKey = key;
+      const [r, g, b] = read("");
+      const darkText = light([r, g, b]) < 0.5;
+      if (color) {
+        base = read(color);
+        // Very pale or very dark colors move toward the middle, so the number always stands out.
+        const l = light(base);
+        const most = darkText ? 0.8 : 0.55;
+        const least = darkText ? 0.3 : 0.16;
+        if (l > most) base = mix(base, BLACK, 1 - most / l);
+        else if (l < least) base = mix(base, WHITE, (least - l) / (1 - l));
+        deep = mix(base, BLACK, 0.72);
+        bright = mix(base, WHITE, 0.6);
+      } else {
+        [deep, base, bright] = PALETTE.map(read);
+      }
+      bar.style.setProperty("--dml-tint", rgba(base));
+      if (darkText) {
+        // On a light page it runs the other way: pale far behind the edge, full color at it.
+        const strong = base;
+        deep = mix(strong, WHITE, 0.68);
+        base = mix(strong, WHITE, 0.34);
+        bright = mix(strong, BLACK, 0.04);
+      }
+    };
+
+    /* Size: layout px, so a scaled or zoomed parent never stretches it. */
+    let W = 1;
+    let h = 1;
+    let dpr = 1;
+    const resize = () => {
+      W = Math.max(1, bar.clientWidth);
+      h = Math.max(1, bar.clientHeight);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(h * dpr);
+      // The quiet place behind the number: a soft shape that rubs the fill out.
+      quiet.width = Math.round(W);
+      quiet.height = Math.round(h);
+      const box = bar.getBoundingClientRect();
+      const zoom = box.width / W || 1;
+      const b = valueRef.current?.getBoundingClientRect();
+      if (!b || !b.width) return;
+      quietCtx.shadowColor = `rgba(0,0,0,${QUIET})`;
+      quietCtx.shadowBlur = 16;
+      // Draw the shape itself off the canvas, so only its soft shadow lands.
+      quietCtx.shadowOffsetX = quiet.width * 2;
+      quietCtx.fillRect(
+        (b.left - box.left) / zoom - 6 - quiet.width * 2,
+        -24,
+        b.width / zoom + 12,
+        h + 48,
+      );
+    };
+
+    /* State. The clock only runs while the bar is drawn, so a pause never skips anything. */
+    let clock = 0;
+    let shown = live.current.looping ? 0 : live.current.target / 100;
+    let wasLooping = live.current.looping;
+    let phase = "run";
+    let phaseAt = 0;
+    let doneAt = -1;
+    let frames = 0;
+    let written = "";
+
+    const draw = () => {
+      const k = h / 40;
+      const edge = EDGE * k;
+      const done = doneAt < 0 ? 0 : still ? 1 : easeOut(clamp01((clock - doneAt) / FINISH_MS));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, h);
+      if (shown <= 0) return;
+      // The edge sits at the real progress; only at the two ends it tucks fully out of view.
+      const tuck = edge * 1.5;
+      const x =
+        shown * W - tuck * (1 - clamp01(shown / 0.08)) + tuck * clamp01((shown - 0.92) / 0.08);
+      drawDiamond({
+        ctx,
+        W,
+        H: h,
+        k,
+        x,
+        edge,
+        t: still ? 4 : clock / 1000 + 4,
+        deep,
+        base: mix(base, deep, done * 0.28),
+        bright: mix(bright, base, done * 0.55),
+      });
+      // The finish: a soft light crosses the fill once.
+      if (doneAt >= 0 && !still && clock - doneAt < SWEEP_MS) {
+        const p = (clock - doneAt) / SWEEP_MS;
+        const wide = W * 0.22;
+        const at = -wide + (W + wide * 2) * easeInOut(p);
+        const light = ctx.createLinearGradient(at - wide, 0, at + wide, 0);
+        light.addColorStop(0, "rgba(255,255,255,0)");
+        light.addColorStop(0.5, "rgba(255,255,255,.3)");
+        light.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.globalCompositeOperation = "source-atop";
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, W, h);
+      }
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.drawImage(quiet, 0, 0, W, h);
+      ctx.globalCompositeOperation = "source-over";
+    };
+
+    const step = (dt) => {
+      const L = live.current;
+      clock += dt;
+      if (frames++ % 20 === 0) readColors();
+      if (L.looping !== wasLooping) {
+        wasLooping = L.looping;
+        phase = "run";
+        phaseAt = clock;
+        shown = L.looping ? 0 : L.target / 100;
+        doneAt = -1;
+        canvas.classList.remove("dml-gone");
+      }
+      if (L.looping) {
+        const spent = clock - phaseAt;
+        if (phase === "run") {
+          shown = runAt(clamp01(spent / L.run)) / 100;
+          if (spent >= L.run) {
+            phase = "rest";
+            phaseAt = clock;
+          }
+        } else if (phase === "rest" && spent >= REST_MS) {
+          phase = "out";
+          phaseAt = clock;
+          canvas.classList.add("dml-gone");
+        } else if (phase === "out" && spent >= OUT_MS + 40) {
+          phase = "run";
+          phaseAt = clock;
+          shown = 0;
+          canvas.classList.remove("dml-gone");
+        }
+      } else {
+        const goal = L.target / 100;
+        if (goal <= shown || still) {
+          shown = goal; // a lower value jumps there; the fill never runs backwards
+        } else {
+          const ease = (goal - shown) * (1 - Math.exp(-dt / SETTLE_MS));
+          shown = Math.min(
+            goal,
+            shown + clamp(ease, (MIN_SPEED * dt) / 1000, (MAX_SPEED * dt) / 1000),
+          );
+        }
+      }
+      if (shown >= 0.9995) {
+        shown = 1;
+        if (doneAt < 0) {
+          doneAt = clock;
+          L.onComplete?.();
+        }
+      } else {
+        doneAt = -1;
+      }
+      const text = `${Math.floor(shown * 100 + 0.001)}%`;
+      if (valueRef.current && text !== written) valueRef.current.textContent = written = text;
+      draw();
+    };
+
+    /* Run only while it is on screen and the tab is visible. */
+    let raf = 0;
+    let timer = 0;
+    let last = 0;
+    let onScreen = false;
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      raf = timer = 0;
+    };
+    const next = () => {
+      // Reduced motion: nothing moves between steps, so four a second is plenty.
+      if (still) timer = window.setTimeout(() => tick(performance.now()), 250);
+      else raf = requestAnimationFrame(tick);
+    };
+    const tick = (now) => {
+      const dt = clamp(now - last, 0, still ? 300 : 64);
+      last = now;
+      step(dt);
+      next();
+    };
+    const wake = () => {
+      stop();
+      if (!onScreen || document.hidden) return;
+      last = performance.now();
+      next();
+    };
+    // New props while it runs are picked up by the next frame; with reduced motion, right away.
+    wakeRef.current = () => {
+      if (still && onScreen && !document.hidden) step(0);
+    };
+
+    const refresh = () => {
+      resize();
+      readColors();
+      draw();
+    };
+    refresh();
+    const io = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      wake();
+    });
+    io.observe(bar);
+    const ro = new ResizeObserver(refresh);
+    ro.observe(bar);
+    // The number grows from 0% to 100%, and the quiet place behind it follows.
+    if (valueRef.current) ro.observe(valueRef.current);
+    const onTheme = () => {
+      readColors();
+      draw();
+    };
+    const mo = new MutationObserver(onTheme);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "style"],
+    });
+    const onMotion = () => {
+      still = motion.matches;
+      wake();
+    };
+    motion.addEventListener("change", onMotion);
+    document.addEventListener("visibilitychange", wake);
+
+    return () => {
+      stop();
+      io.disconnect();
+      ro.disconnect();
+      mo.disconnect();
+      wakeRef.current = () => {};
+      motion.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", wake);
+    };
+  }, [showValue]);
+
+  return (
+    <div
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={looping ? undefined : Math.round(target)}
+      aria-label={label || "Loading"}
+      {...rest}
+      className={`dml-root${className ? ` ${className}` : ""}`}
+      style={style}
+    >
+      <style>{STYLE}</style>
+      {label ? (
+        <div className="dml-label" aria-hidden="true">
+          {label}
+        </div>
+      ) : null}
+      <div ref={barRef} className="dml-bar" style={{ "--dml-h": `${H}px` }}>
+        <canvas ref={canvasRef} className="dml-canvas" aria-hidden="true" />
+        <span ref={probeRef} className="dml-probe" aria-hidden="true" />
+        {showValue && (
+          <span ref={valueRef} className="dml-value" aria-hidden="true">
+            {firstValue}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default DiamondLoader;

@@ -37,6 +37,12 @@ import { info as frostButton } from "@/items/frost-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
 import { info as stardustLoader } from "@/items/stardust-loader/info";
+import { info as dropsLoader } from "@/items/drops-loader/info";
+import { info as bandsLoader } from "@/items/bands-loader/info";
+import { info as threadsLoader } from "@/items/threads-loader/info";
+import { info as diamondLoader } from "@/items/diamond-loader/info";
+import { info as grainLoader } from "@/items/grain-loader/info";
+import { info as liquidLoader } from "@/items/liquid-loader/info";
 import { info as loupeGrid } from "@/items/loupe-grid/info";
 import { info as isometricWall } from "@/items/isometric-wall/info";
 import { info as velvetGrain } from "@/items/velvet-grain/info";
@@ -107,6 +113,12 @@ export const INFO: Record<string, ItemInfo> = {
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
   "stardust-loader": stardustLoader,
+  "drops-loader": dropsLoader,
+  "bands-loader": bandsLoader,
+  "threads-loader": threadsLoader,
+  "diamond-loader": diamondLoader,
+  "grain-loader": grainLoader,
+  "liquid-loader": liquidLoader,
   "loupe-grid": loupeGrid,
   "isometric-wall": isometricWall,
   "velvet-grain": velvetGrain,

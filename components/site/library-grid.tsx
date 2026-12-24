@@ -8,8 +8,8 @@ import { LibraryCard } from "./library-card";
 export type GridItem = { slug: string; name: string; blurb: string; group: Group; still: boolean };
 
 /**
- * The /components list with its filter row (2026-12-24): All, then one pill per sidebar group,
- * so people can see only the buttons, only the loaders, and so on.
+ * The /components list with its filter row (2026-12-24): All, then one pill per group shown on the page
+ * (app/components/page.tsx picks the groups), so people can see one group at a time.
  *
  * - Same look as the Preview | Code switch: a soft gray track, a white card sliding under the picked pill.
  * - The pick lives in the address (?group=buttons), so a filtered list can be shared or reloaded.
