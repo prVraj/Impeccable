@@ -35,10 +35,14 @@ const WAIT = {
   "progress-showcase": 800, // the card has arrived and is still folded
   "window-stats": 5000, // a photo card has slid over the blurred statement
   "reel-stats": 3200, // a picture has rolled in and its number has counted up
+  "scan-upload": 6700, // the bar is halfway down for the last time, half picture and half pixels
   "velvet-grain": 4200, // the pointer has rested, so the auto brush has swept a track through the grain
   "halo-story": 7400, // the pictures have gathered into the halo around the words
   "foil-stack": 1500, // the light is halfway across the front card
   "tidepool-slider": 3200, // a drop has fallen on the middle card and its rings are halfway out
+  "live-wire-button": 3000, // the wire has reached the pointer and follows it
+  "lodestone-button": 2100, // the filings have parted round the pointer
+  "star-trail-button": 2700, // the stars are lit and the trails have grown
   "burning-glass": 9000, // the fire has spread and burns through every tile
 };
 

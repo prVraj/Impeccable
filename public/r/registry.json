@@ -821,6 +821,58 @@
           "target": "components/ui/drops-loader.tsx"
         }
       ]
+    },
+    {
+      "name": "live-wire-button",
+      "type": "registry:component",
+      "title": "Live Wire button",
+      "description": "A wire of light runs round a dark pill, its ends almost touching at your pointer. Press and they meet. Use it on the one main action of a page.",
+      "files": [
+        {
+          "path": "items/live-wire-button/live-wire-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/live-wire-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lodestone-button",
+      "type": "registry:component",
+      "title": "Lodestone button",
+      "description": "A button drawn in iron filings that part round your pointer and rush in on a press. Use it for Create or Add, with quiet space round it.",
+      "files": [
+        {
+          "path": "items/lodestone-button/lodestone-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/lodestone-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-trail-button",
+      "type": "registry:component",
+      "title": "Star Trail button",
+      "description": "Faint stars turn slowly behind the label and light up from your pointer. Use it on the one button that opens something new, like Explore.",
+      "files": [
+        {
+          "path": "items/star-trail-button/star-trail-button.tsx",
+          "type": "registry:component",
+          "target": "components/ui/star-trail-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scan-upload",
+      "type": "registry:component",
+      "title": "Scan Upload",
+      "description": "Drop in an image and a glass bar scans its pixels up and down, then shows the picture. Use it while an AI tool or an upload is working.",
+      "files": [
+        {
+          "path": "items/scan-upload/scan-upload.tsx",
+          "type": "registry:component",
+          "target": "components/ui/scan-upload.tsx"
+        }
+      ]
     }
   ]
 }
