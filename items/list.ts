@@ -15,6 +15,7 @@ export const ORDER = [
   "scratch-me",
   "password-strength",
   "framed-upload",
+  "scan-upload",
   "task-progress",
   "progress-showcase",
   "infinite-curl-gallery",
@@ -45,6 +46,9 @@ export const ORDER = [
   "chip-trace-button",
   "dot-board-button",
   "frost-button",
+  "live-wire-button",
+  "lodestone-button",
+  "star-trail-button",
   // Loaders
   "tug-of-work-loader",
   "liquid-orbit-loader",

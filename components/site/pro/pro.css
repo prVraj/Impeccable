@@ -7,7 +7,13 @@
   padding: 0 6px;
   border-radius: 6px;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  /* Same soft lift as the "New" badge (.new-chip): a thin edge, a lit top line and the
+     secondary button's drop shadow. The fill is solid so the shadow stays clean. */
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  box-shadow:
+    inset 0 0 0 var(--btn-edge-width) color-mix(in srgb, var(--accent) 12%, transparent),
+    inset 0 calc(var(--btn-edge-width) * 2) 0 calc(var(--btn-edge-width) * -1) var(--btn-secondary-highlight),
+    var(--btn-secondary-drop);
   font-size: var(--text-label-11);
   line-height: 1;
   font-weight: 600;
@@ -15,7 +21,14 @@
   white-space: nowrap;
   user-select: none;
 }
-.dark .pro-chip { color: var(--brand-300); background: color-mix(in srgb, var(--brand-300) 14%, transparent); }
+.dark .pro-chip {
+  color: var(--brand-300);
+  background: color-mix(in srgb, var(--brand-300) 14%, var(--panel));
+  box-shadow:
+    inset 0 0 0 var(--btn-edge-width) color-mix(in srgb, var(--brand-300) 16%, transparent),
+    inset 0 calc(var(--btn-edge-width) * 2) 0 calc(var(--btn-edge-width) * -1) var(--btn-secondary-highlight),
+    var(--btn-secondary-drop);
+}
 .pro-chip-lg {
   height: 26px;
   padding: 0 10px;

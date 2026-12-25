@@ -6,6 +6,7 @@ import { info as brainTxt } from "@/items/brain-txt/info";
 import { info as scratchMe } from "@/items/scratch-me/info";
 import { info as passwordStrength } from "@/items/password-strength/info";
 import { info as framedUpload } from "@/items/framed-upload/info";
+import { info as scanUpload } from "@/items/scan-upload/info";
 import { info as taskProgress } from "@/items/task-progress/info";
 import { info as progressShowcase } from "@/items/progress-showcase/info";
 import { info as infiniteCurlGallery } from "@/items/infinite-curl-gallery/info";
@@ -34,6 +35,9 @@ import { info as kitcutButton } from "@/items/kitcut-button/info";
 import { info as chipTraceButton } from "@/items/chip-trace-button/info";
 import { info as dotBoardButton } from "@/items/dot-board-button/info";
 import { info as frostButton } from "@/items/frost-button/info";
+import { info as liveWireButton } from "@/items/live-wire-button/info";
+import { info as lodestoneButton } from "@/items/lodestone-button/info";
+import { info as starTrailButton } from "@/items/star-trail-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
 import { info as stardustLoader } from "@/items/stardust-loader/info";
@@ -82,6 +86,7 @@ export const INFO: Record<string, ItemInfo> = {
   "scratch-me": scratchMe,
   "password-strength": passwordStrength,
   "framed-upload": framedUpload,
+  "scan-upload": scanUpload,
   "task-progress": taskProgress,
   "progress-showcase": progressShowcase,
   "infinite-curl-gallery": infiniteCurlGallery,
@@ -110,6 +115,9 @@ export const INFO: Record<string, ItemInfo> = {
   "chip-trace-button": chipTraceButton,
   "dot-board-button": dotBoardButton,
   "frost-button": frostButton,
+  "live-wire-button": liveWireButton,
+  "lodestone-button": lodestoneButton,
+  "star-trail-button": starTrailButton,
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
   "stardust-loader": stardustLoader,
