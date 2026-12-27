@@ -40,6 +40,7 @@ const WAIT = {
   "halo-story": 7400, // the pictures have gathered into the halo around the words
   "foil-stack": 1500, // the light is halfway across the front card
   "tidepool-slider": 3200, // a drop has fallen on the middle card and its rings are halfway out
+  "satellite-gallery": 2700, // the pile has opened and every picture is on the orbit
   "live-wire-button": 3000, // the wire has reached the pointer and follows it
   "lodestone-button": 2100, // the filings have parted round the pointer
   "star-trail-button": 2700, // the stars are lit and the trails have grown

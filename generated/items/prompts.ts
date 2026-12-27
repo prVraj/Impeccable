@@ -14,6 +14,7 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "infinite-curl-gallery": () => import("@/items/infinite-curl-gallery/prompts"),
   "orrery-gallery": () => import("@/items/orrery-gallery/prompts"),
   "spindle-gallery": () => import("@/items/spindle-gallery/prompts"),
+  "satellite-gallery": () => import("@/items/satellite-gallery/prompts"),
   "tumble-gallery": () => import("@/items/tumble-gallery/prompts"),
   "sleeve-card": () => import("@/items/sleeve-card/prompts"),
   "spotlight-ticker": () => import("@/items/spotlight-ticker/prompts"),

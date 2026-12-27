@@ -12,6 +12,7 @@ import { info as progressShowcase } from "@/items/progress-showcase/info";
 import { info as infiniteCurlGallery } from "@/items/infinite-curl-gallery/info";
 import { info as orreryGallery } from "@/items/orrery-gallery/info";
 import { info as spindleGallery } from "@/items/spindle-gallery/info";
+import { info as satelliteGallery } from "@/items/satellite-gallery/info";
 import { info as tumbleGallery } from "@/items/tumble-gallery/info";
 import { info as sleeveCard } from "@/items/sleeve-card/info";
 import { info as foilStack } from "@/items/foil-stack/info";
@@ -92,6 +93,7 @@ export const INFO: Record<string, ItemInfo> = {
   "infinite-curl-gallery": infiniteCurlGallery,
   "orrery-gallery": orreryGallery,
   "spindle-gallery": spindleGallery,
+  "satellite-gallery": satelliteGallery,
   "tumble-gallery": tumbleGallery,
   "sleeve-card": sleeveCard,
   "foil-stack": foilStack,

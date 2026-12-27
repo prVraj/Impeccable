@@ -873,6 +873,19 @@
           "target": "components/ui/scan-upload.tsx"
         }
       ]
+    },
+    {
+      "name": "satellite-gallery",
+      "type": "registry:component",
+      "title": "Satellite Gallery",
+      "description": "A pile of pictures opens into a 3D orbit around the main one. Use it on an about or portfolio page with 7 to 10 tall pictures.",
+      "files": [
+        {
+          "path": "items/satellite-gallery/satellite-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/ui/satellite-gallery.tsx"
+        }
+      ]
     }
   ]
 }

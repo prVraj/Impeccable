@@ -21,6 +21,7 @@ export const ORDER = [
   "infinite-curl-gallery",
   "orrery-gallery",
   "spindle-gallery",
+  "satellite-gallery",
   "tumble-gallery",
   "sleeve-card",
   "foil-stack",

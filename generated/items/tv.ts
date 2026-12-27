@@ -19,6 +19,7 @@ export const TV: Record<string, Channel> = {
   "infinite-curl-gallery": lazy(() => import("@/items/infinite-curl-gallery/tv")),
   "orrery-gallery": lazy(() => import("@/items/orrery-gallery/tv")),
   "spindle-gallery": lazy(() => import("@/items/spindle-gallery/tv")),
+  "satellite-gallery": lazy(() => import("@/items/satellite-gallery/tv")),
   "tumble-gallery": lazy(() => import("@/items/tumble-gallery/tv")),
   "sleeve-card": lazy(() => import("@/items/sleeve-card/tv")),
   "foil-stack": lazy(() => import("@/items/foil-stack/tv")),
