@@ -14,5 +14,5 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-12-27 12:30",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "orbiting image gallery react", title: "3D Orbiting Image Gallery for React" },
+  seo: { keyword: "orbiting image gallery react", title: "3D Orbiting Gallery for React" },
 };

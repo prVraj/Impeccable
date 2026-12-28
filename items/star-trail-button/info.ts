@@ -14,5 +14,5 @@ export const info: ItemInfo = {
   // When it was added (newest shows first in search and on the home page).
   added: "2026-12-25 14:14",
   // Search words for Google and AI tools (see the seo field in lib/site.ts). The visible name stays as it is.
-  seo: { keyword: "star button react", title: "Star Trail Hover Button for React" },
+  seo: { keyword: "star button react", title: "Star Hover Button for React" },
 };

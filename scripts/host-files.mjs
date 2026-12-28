@@ -7,8 +7,11 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
 
-// Vercel's "/(.*)" means every path; Cloudflare spells that "/*".
-const path = (source) => (source === "/(.*)" ? "/*" : source);
+// Vercel's "/(.*)" means every path; Cloudflare spells that "/*" (and "/code/(.*)" as "/code/*").
+// The /code, /prompts and /r rules say "don't index": those are the data files item pages load. Search
+// Console listed 164 of them as crawled but not indexed (2026-12-28); the pages that show them are what
+// should rank.
+const path = (source) => source.replace(/\/\(\.\*\)$/, "/*");
 
 // `pnpm dev:pro` serves the test build from http://localhost, where there is no https to switch to. Safari
 // would still ask for every style and script over https and show a bare page, so only that build leaves the
