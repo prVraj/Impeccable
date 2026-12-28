@@ -290,6 +290,38 @@ body::-webkit-scrollbar,
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 16px 16px;
 }
+/* Filter row on /components and /blogs (library-grid.tsx FilterRow): a soft gray track with a white
+   card that glides to the picked pill (calm in, about 300ms). The picked card has a soft lift so it
+   sits above the others (user, 2026-12-28). The row pads 8px top and bottom so that shadow is never
+   cut, and gives the room back with margins. On phones it scrolls sideways and fades out only at an
+   edge that still has pills behind it. Plain CSS on purpose. */
+.lib-filter {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  margin: 32px 0 -8px;
+  padding-block: 8px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.lib-filter[data-fade-start] { --fade-start: 32px; }
+.lib-filter[data-fade-end] { --fade-end: 32px; }
+.lib-filter-mark {
+  background: var(--panel);
+  box-shadow:
+    0 0 0 1px rgba(10, 10, 10, 0.06),
+    0 1px 2px rgba(10, 10, 10, 0.06),
+    0 3px 8px -2px rgba(10, 10, 10, 0.1);
+}
+.dark .lib-filter-mark {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 3px 8px -2px rgba(0, 0, 0, 0.7);
+}
+.lib-filter-glide { transition: transform 320ms var(--ease-out), width 320ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .lib-filter-glide { transition: none; }
+}
+
 /* Item preview and install command: one framed layout. A soft gray frame holds the controls
    on top, a white card inside, and our square mosaic (square-field.tsx) along the bottom.
    Card radius 16px + 8px frame padding = 24px frame radius. Plain CSS on purpose. */

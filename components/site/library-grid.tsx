@@ -41,7 +41,7 @@ export function LibraryGrid({ items, groups }: { items: GridItem[]; groups: { id
 
   return (
     <>
-      <FilterRow filters={filters} pick={pick} onPick={choose} />
+      <FilterRow filters={filters} pick={pick} onPick={choose} label="Show one group" controls="library-list" />
       {/* A new key per pick: the cards mount again, so they rise in again. */}
       <ul id="library-list" key={pick} className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 wide:grid-cols-4">
         {shown.map((i, n) => (
@@ -54,14 +54,21 @@ export function LibraryGrid({ items, groups }: { items: GridItem[]; groups: { id
   );
 }
 
-function FilterRow({
+/** The pill row with the white card under the pick. Shared by /components and /blogs. Styles: .lib-filter in app/globals.css. */
+export function FilterRow({
   filters,
   pick,
   onPick,
+  label,
+  controls,
 }: {
   filters: { id: string; label: string }[];
   pick: string;
   onPick: (id: string) => void;
+  /** What the row does, for screen readers ("Show one group"). */
+  label: string;
+  /** The id of the list it filters. */
+  controls: string;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
@@ -132,20 +139,20 @@ function FilterRow({
     <div
       ref={scroller}
       onScroll={readEdges}
-      className="lib-filter no-scrollbar mt-10 overflow-x-auto"
+      className="lib-filter no-scrollbar overflow-x-auto"
       data-fade-start={edges.start || undefined}
       data-fade-end={edges.end || undefined}
     >
       <div
         role="tablist"
-        aria-label="Show one group"
+        aria-label={label}
         onKeyDown={onKey}
         className="relative inline-flex rounded-xl bg-[var(--panel-2)] p-1 shadow-[inset_0_0_0_1px_var(--line)]"
       >
         {mark && (
           <span
             aria-hidden="true"
-            className={cx("lib-filter-mark card absolute inset-y-1 left-0 rounded-lg", glide && "lib-filter-glide")}
+            className={cx("lib-filter-mark absolute inset-y-1 left-0 rounded-lg", glide && "lib-filter-glide")}
             style={{ width: mark.w, transform: `translateX(${mark.x}px)` }}
           />
         )}
@@ -159,7 +166,7 @@ function FilterRow({
             type="button"
             role="tab"
             aria-selected={pick === f.id}
-            aria-controls="library-list"
+            aria-controls={controls}
             tabIndex={pick === f.id ? 0 : -1}
             onClick={() => go(f.id)}
             className={cx(

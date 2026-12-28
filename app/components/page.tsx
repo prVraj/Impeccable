@@ -61,16 +61,8 @@ const CSS = `
   .lib-card:hover .lib-arrow, .lib-card:focus-visible .lib-arrow { opacity: 1; transform: none; }
   .lib-card:hover .lib-sheet { transform: translateY(-3px); }
 }
-/* Filter row: the white card glides to the picked pill (calm in, about 300ms). On phones the row scrolls
-   sideways and fades out only at an edge that still has pills behind it. */
-.lib-filter-glide { transition: transform 320ms var(--ease-out), width 320ms var(--ease-out); }
-.lib-filter { --fade-start: 0px; --fade-end: 0px;
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent); }
-.lib-filter[data-fade-start] { --fade-start: 32px; }
-.lib-filter[data-fade-end] { --fade-end: 32px; }
 @media (prefers-reduced-motion: reduce) {
   .lib-card { animation: none; }
-  .lib-filter-glide { transition: none; }
   .lib-arrow, .lib-sheet { transition: opacity 150ms; transform: none !important; }
 }
 `;
