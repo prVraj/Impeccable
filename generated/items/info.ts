@@ -9,6 +9,7 @@ import { info as framedUpload } from "@/items/framed-upload/info";
 import { info as scanUpload } from "@/items/scan-upload/info";
 import { info as taskProgress } from "@/items/task-progress/info";
 import { info as progressShowcase } from "@/items/progress-showcase/info";
+import { info as commitBars } from "@/items/commit-bars/info";
 import { info as infiniteCurlGallery } from "@/items/infinite-curl-gallery/info";
 import { info as orreryGallery } from "@/items/orrery-gallery/info";
 import { info as spindleGallery } from "@/items/spindle-gallery/info";
@@ -17,6 +18,7 @@ import { info as tumbleGallery } from "@/items/tumble-gallery/info";
 import { info as sleeveCard } from "@/items/sleeve-card/info";
 import { info as foilStack } from "@/items/foil-stack/info";
 import { info as tidepoolSlider } from "@/items/tidepool-slider/info";
+import { info as paperRollSlider } from "@/items/paper-roll-slider/info";
 import { info as spotlightTicker } from "@/items/spotlight-ticker/info";
 import { info as rollingClock } from "@/items/rolling-clock/info";
 import { info as peekList } from "@/items/peek-list/info";
@@ -42,6 +44,7 @@ import { info as starTrailButton } from "@/items/star-trail-button/info";
 import { info as tugOfWorkLoader } from "@/items/tug-of-work-loader/info";
 import { info as liquidOrbitLoader } from "@/items/liquid-orbit-loader/info";
 import { info as stardustLoader } from "@/items/stardust-loader/info";
+import { info as slatsLoader } from "@/items/slats-loader/info";
 import { info as dropsLoader } from "@/items/drops-loader/info";
 import { info as bandsLoader } from "@/items/bands-loader/info";
 import { info as threadsLoader } from "@/items/threads-loader/info";
@@ -90,6 +93,7 @@ export const INFO: Record<string, ItemInfo> = {
   "scan-upload": scanUpload,
   "task-progress": taskProgress,
   "progress-showcase": progressShowcase,
+  "commit-bars": commitBars,
   "infinite-curl-gallery": infiniteCurlGallery,
   "orrery-gallery": orreryGallery,
   "spindle-gallery": spindleGallery,
@@ -98,6 +102,7 @@ export const INFO: Record<string, ItemInfo> = {
   "sleeve-card": sleeveCard,
   "foil-stack": foilStack,
   "tidepool-slider": tidepoolSlider,
+  "paper-roll-slider": paperRollSlider,
   "spotlight-ticker": spotlightTicker,
   "rolling-clock": rollingClock,
   "peek-list": peekList,
@@ -123,6 +128,7 @@ export const INFO: Record<string, ItemInfo> = {
   "tug-of-work-loader": tugOfWorkLoader,
   "liquid-orbit-loader": liquidOrbitLoader,
   "stardust-loader": stardustLoader,
+  "slats-loader": slatsLoader,
   "drops-loader": dropsLoader,
   "bands-loader": bandsLoader,
   "threads-loader": threadsLoader,

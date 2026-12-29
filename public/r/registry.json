@@ -886,6 +886,45 @@
           "target": "components/ui/satellite-gallery.tsx"
         }
       ]
+    },
+    {
+      "name": "slats-loader",
+      "type": "registry:component",
+      "title": "Slats loader",
+      "description": "Slanted slats light up one by one, orange to pale yellow, then turn green when done. Use it for an upload or an export with real progress.",
+      "files": [
+        {
+          "path": "items/slats-loader/slats-loader.tsx",
+          "type": "registry:component",
+          "target": "components/ui/slats-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "paper-roll-slider",
+      "type": "registry:component",
+      "title": "Paper Roll Slider",
+      "description": "A sheet of paper rolls up to show the picture under it, before and after. Use it on a case study, with two pictures that line up.",
+      "files": [
+        {
+          "path": "items/paper-roll-slider/paper-roll-slider.tsx",
+          "type": "registry:component",
+          "target": "components/ui/paper-roll-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commit-bars",
+      "type": "registry:component",
+      "title": "Commit Bars",
+      "description": "A year of GitHub commits as 3D bars, and a click opens that day with its peak time. Use it on a portfolio or team page with real data.",
+      "files": [
+        {
+          "path": "items/commit-bars/commit-bars.tsx",
+          "type": "registry:component",
+          "target": "components/ui/commit-bars.tsx"
+        }
+      ]
     }
   ]
 }

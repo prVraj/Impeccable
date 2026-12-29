@@ -55,7 +55,18 @@ export function PropsTable({ rows }: { rows: [string, string, string][] }) {
   );
 }
 
-export function PageTitle({ name, description, tags }: { name: string; description: string; tags: string[] }) {
+/** `credit`: a small line under the description, only for an item whose idea came from someone else. */
+export function PageTitle({
+  name,
+  description,
+  credit,
+  tags,
+}: {
+  name: string;
+  description: string;
+  credit?: React.ReactNode;
+  tags: string[];
+}) {
   return (
     <div className="mt-4">
       <h1 className="text-heading-32 text-balance sm:text-heading-40">
@@ -64,6 +75,7 @@ export function PageTitle({ name, description, tags }: { name: string; descripti
         {COMPONENTS.some((c) => c.pro && c.name === name) ? <ProChip large className="ml-3" /> : null}
       </h1>
       <p className="mt-4 max-w-2xl text-copy-16 text-pretty text-[var(--muted)] sm:text-copy-18">{description}</p>
+      {credit ? <p className="mt-3 text-copy-14 text-[var(--muted)]">{credit}</p> : null}
       <div className="mt-5 flex flex-wrap gap-1.5">
         {tags.map((t) => (
           <span key={t} className="rounded-full border border-[var(--line)] px-2.5 py-0.5 text-label-12 text-[var(--muted)]">

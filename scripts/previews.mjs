@@ -44,6 +44,9 @@ const WAIT = {
   "live-wire-button": 3000, // the wire has reached the pointer and follows it
   "lodestone-button": 2100, // the filings have parted round the pointer
   "star-trail-button": 2700, // the stars are lit and the trails have grown
+  "slats-loader": 2900, // about two thirds of the slats are lit
+  "commit-bars": 3000, // the bars have grown and stand in 3D
+  "paper-roll-slider": 3000, // the paper is half rolled up, sketch on the left and the page on the right
   "burning-glass": 9000, // the fire has spread and burns through every tile
 };
 
