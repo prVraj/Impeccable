@@ -11,8 +11,8 @@ type Links = Readonly<Record<PlanId, string>>;
  * the button says "Coming soon", so nothing can be bought before it is ready.
  */
 const LIVE: Links = {
-  monthly: "",
-  lifetime: "",
+  monthly: "https://checkout.dodopayments.com/buy/pdt_0Nv8tTdnCP1YsOXu1cJi9",
+  lifetime: "https://checkout.dodopayments.com/buy/pdt_0Nv8tSXX3i35r37Ejj3t0",
 };
 
 /** The same with pretend money. Used only when NEXT_PUBLIC_PAYMENTS=test (`pnpm dev:pro` and the test site). */
@@ -39,4 +39,4 @@ export function buyLink(plan: PlanId): string | undefined {
  * The payment service's own page for buyers: they type their email and get a link to their receipts, their
  * key and Cancel. Copied from its dashboard (Customers, Share invite). Empty: /orders shows the email address only.
  */
-export const ORDERS_LINK: string = "";
+export const ORDERS_LINK: string = "https://customer.dodopayments.com/login/bus_0NuBQ7iBJ6waZC8Mqh37Z";
