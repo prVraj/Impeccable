@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/site/button";
 import { Cancel01Icon } from "@/components/site/hugeicons";
 import Link from "@/components/site/link";
-import { kindOf, PLANS } from "@/lib/pro";
+import { kindOf, PLANS, templatesLine } from "@/lib/pro";
 import { COMPONENTS } from "@/lib/site";
 import { BuyButton } from "./buy-button";
 import { ASK_EVENT, download, isOpen, left, monthWords, openItem, readKey, useKey, type Ask, type Failure } from "./key";
@@ -153,7 +153,7 @@ function Inside({ ask, close }: { ask: Ask; close: () => void }) {
       <div className="pro-plans">
         <Choice
           id="monthly"
-          lines={[`${MONTH.items} components, backgrounds, animations and more every month`, `${MONTH.templates} page templates every month, as a zip`, "One device", "Cancel any time"]}
+          lines={[`${MONTH.items} components, backgrounds, animations and more every month`, templatesLine("page templates"), "One device", "Cancel any time"]}
           from={name}
         />
         <Choice id="lifetime" lines={["Everything, with no limit", "Everything we add later", "Read access to the private GitHub repo", "Two devices"]} from={name} />

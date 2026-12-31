@@ -9,7 +9,7 @@ import { Header } from "@/components/site/header";
 import { Tick02Icon } from "@/components/site/hugeicons";
 import Link from "@/components/site/link";
 import { SiteFooter } from "@/components/site/site-footer";
-import { PLANS, type PlanId } from "@/lib/pro";
+import { PLANS, templatesLine, type PlanId } from "@/lib/pro";
 import { SITE } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 
@@ -81,7 +81,7 @@ const PRO: Record<PlanId, { say: string; list: string[] }> = {
     say: "Take what you need, month by month.",
     list: [
       `${MONTH.items} Pro components, backgrounds, animations and more every month`,
-      `${MONTH.templates} Pro page templates every month, as a zip`,
+      templatesLine("Pro page templates"),
       "The code and both prompts",
       "What you take is yours to keep",
       "One device, cancel any time",

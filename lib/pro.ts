@@ -32,6 +32,14 @@ export const PLANS: Readonly<Record<PlanId, Plan>> = {
   lifetime: { name: "Lifetime", price: "$129", per: "once", limit: null, devices: 2 },
 };
 
+/** Monthly's templates in words. While fewer Pro templates exist than a month opens, it says so (going live, 2026-12-31). */
+export function templatesLine(templates: string): string {
+  const most = PLANS.monthly.limit!.templates;
+  const ready = PRO_TEMPLATES.length;
+  if (ready >= most) return `${most} ${templates} every month, as a zip`;
+  return `Up to ${most} ${templates} a month, as a zip (${ready} ready now, more coming)`;
+}
+
 export const isProItem = (slug: string) => PRO_ITEMS.includes(slug);
 
 /** True for anything a key opens: a Pro item or a Pro template. */
