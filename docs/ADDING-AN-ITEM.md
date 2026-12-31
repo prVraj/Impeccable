@@ -52,6 +52,8 @@ Its page and live demo stay public. Its code and prompts open only with a Pro ke
 
 1. In its `info.ts`, add `pro: true`.
 2. In `lib/pro.ts`, add its slug to `PRO_ITEMS`. The badge, the lock and the pop-up follow by themselves.
+   In the side panel and phone menu, Interactions says Pro once, on its heading (`pro: true` in `GROUPS`, `lib/site.ts`), never
+   on each interaction (the user's rule, 2026-12-31).
 3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit. If it was ever committed as a free item, also add
    `generated/js/<slug>/` and `public/r/<slug>.json`.
 4. In its `docs.tsx`, start its file addresses with `/pro` (`/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`)

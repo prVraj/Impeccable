@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { cx } from "@/lib/utils";
 import { setGroupOpen, useGroupState } from "./group-state";
+import { ProChip } from "./pro/pro-chip";
 
 /**
  * A sidebar group that opens and closes. Starts open so nothing is hidden, and
@@ -14,6 +15,7 @@ export function SideDropdown({
   icon,
   current,
   particles,
+  pro,
   children,
 }: {
   group: string;
@@ -23,6 +25,8 @@ export function SideDropdown({
   current?: boolean;
   /** A strip of faint pixel squares on the right 60% of the heading, fading out to the left (Intentional). */
   particles?: boolean;
+  /** Everything in this group is Pro (Interactions): the badge sits next to its name. */
+  pro?: boolean;
   children: React.ReactNode;
 }) {
   const open = useGroupState("side")[group] ?? true;
@@ -51,6 +55,7 @@ export function SideDropdown({
         <span className="relative flex items-center gap-1.5">
           {icon && <span className="mr-0.5 flex">{icon}</span>}
           {title}
+          {pro && <ProChip className="ml-0.5" />}
         </span>
         <svg
           viewBox="0 0 16 16"

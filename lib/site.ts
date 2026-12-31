@@ -7,7 +7,7 @@ import { INFO } from "@/generated/items/info";
 export type Group = "components" | "intentional" | "buttons" | "loaders" | "backgrounds" | "sections" | "skills" | "animations" | "interactions";
 
 /** The parts of the library, in sidebar order. */
-export const GROUPS: { id: Group; label: string }[] = [
+export const GROUPS: { id: Group; label: string; /** Every item in it is Pro: the menus show Pro on the heading, not on each item. */ pro?: boolean }[] = [
   { id: "components", label: "Components" },
   // Items with logic behind them: each one lists every rule it follows in its Logic section.
   { id: "intentional", label: "Intentional" },
@@ -22,7 +22,7 @@ export const GROUPS: { id: Group; label: string }[] = [
   { id: "skills", label: "Skills" },
   { id: "animations", label: "Animations" },
   // Small interactions for any website, like a small pop at the pointer on every click. Its own dropdown, like Buttons.
-  { id: "interactions", label: "Interactions" },
+  { id: "interactions", label: "Interactions", pro: true },
 ];
 
 /** Everything about one item, from items/<slug>/info.ts. */

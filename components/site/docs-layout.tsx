@@ -116,14 +116,14 @@ export function DocsLayout({
               return (
                 <Fragment key={g.id}>
                 <SideDots />
-                <SideDropdown group={g.id} title={g.label} icon={<GroupIcon group={g.id} strokeWidth={2} />} current={g.id === currentGroup} particles={g.id === "intentional"}>
+                <SideDropdown group={g.id} title={g.label} icon={<GroupIcon group={g.id} strokeWidth={2} />} current={g.id === currentGroup} particles={g.id === "intentional"} pro={g.pro}>
                   {items.length ? (
                     items.map((c) => (
                       <SideLink
                         key={c.slug}
                         href={`/docs/${c.slug}`}
                         active={isSideActive(c.slug, slug)}
-                        badge={<NewChip slug={c.slug} />}
+                        badge={<NewChip slug={c.slug} groupPro={g.pro} />}
                         peek={c.slug}
                       >
                         {c.name}

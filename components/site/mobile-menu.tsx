@@ -8,6 +8,7 @@ import { GROUPS, isSideActive, sideItems, type Group } from "@/lib/site";
 import { cx } from "@/lib/utils";
 import { GroupIcon } from "./group-icon";
 import { NewChip } from "./new-chip";
+import { ProChip } from "./pro/pro-chip";
 import { Mark } from "./icons";
 import { setGroupOpen, useGroupState } from "./group-state";
 
@@ -151,6 +152,7 @@ export function MobileMenu() {
                         <span className="flex items-center gap-2.5">
                           <GroupIcon group={g.id} size={18} strokeWidth={2} className="shrink-0" />
                           {g.label}
+                          {g.pro && <ProChip />}
                         </span>
                         <svg
                           viewBox="0 0 16 16"
@@ -181,7 +183,7 @@ export function MobileMenu() {
                                     active={isSideActive(c.slug, pathname?.replace(/^\/docs\//, ""))}
                                     onPick={() => setOpen(false)}
                                     small
-                                    badge={<NewChip slug={c.slug} />}
+                                    badge={<NewChip slug={c.slug} groupPro={g.pro} />}
                                   >
                                     {c.name}
                                   </MenuLink>
