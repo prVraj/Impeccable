@@ -32,7 +32,7 @@ const CSS = `
 `;
 
 const STEPS: [string, ReactNode][] = [
-  ["Copy the key from your email", "It goes to the address you typed on the payment page, with your receipt."],
+  ["Copy your key", "It comes by email, to the address you typed on the payment page. You also find it under your orders, at the end of this page."],
   ["Use it once", "Paste it above, or in the box that comes up when you ask for a Pro item’s code. This device remembers it."],
   [
     "Take what you need",
@@ -40,7 +40,7 @@ const STEPS: [string, ReactNode][] = [
   ],
   [
     "On Lifetime, connect GitHub too",
-    "The same email has a step to connect your GitHub account. You then get an invite to the private repo, to read and pull every update. Accept it on GitHub.",
+    "Open your orders at the end of this page and press Connect next to Pro Members. You then get an invite to the private repo, to read and pull every update. Accept it on GitHub.",
   ],
 ];
 
@@ -76,7 +76,7 @@ export default function OrdersPage() {
             Receipts, lost keys and canceling
           </h2>
           <p className="mt-3 text-copy-16 text-pretty text-[var(--muted)]">
-            {ORDERS_LINK ? "Type the email you paid with, and you get a link to your receipts and your membership. " : ""}
+            {ORDERS_LINK ? "Type the email you paid with, and you get a link to your key, your receipts and your membership. " : ""}
             Lost your key, or something not working? Write to{" "}
             <a href={`mailto:${EMAIL}`} className={LINK}>
               {EMAIL}
