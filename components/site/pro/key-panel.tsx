@@ -8,9 +8,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/site/button";
 import Link from "@/components/site/link";
-import { PLANS } from "@/lib/pro";
+import { countOf, kindOf, PLANS, type Kind } from "@/lib/pro";
 import { applyKey, left, nextDay, pageBefore, removeKey, useKey, type Failure } from "./key";
 import { KeyForm } from "./key-form";
+
+const COUNTS: [Kind, string][] = [
+  ["items", "Items this month"],
+  ["templates", "Templates this month"],
+];
 
 type Result = "none" | "paid" | "waiting" | "failed";
 
@@ -87,19 +92,31 @@ export function KeyPanel() {
               <dt>Plan</dt>
               <dd>{PLANS[key.plan].name}</dd>
             </div>
-            <div>
-              <dt>{key.limit === null ? "Items" : "Opened this month"}</dt>
-              <dd className="tabular-nums">{key.limit === null ? "No limit" : `${key.opened.length} of ${key.limit}`}</dd>
-            </div>
+            {COUNTS.map(([kind, label]) =>
+              key.limit ? (
+                <div key={kind}>
+                  <dt>{label}</dt>
+                  <dd className="tabular-nums">
+                    {countOf(kind, key.opened)} of {key.limit[kind]}
+                  </dd>
+                </div>
+              ) : null,
+            )}
+            {key.limit ? null : (
+              <div>
+                <dt>Items and templates</dt>
+                <dd>No limit</dd>
+              </div>
+            )}
             {key.next ? (
               <div>
-                <dt>Count starts again</dt>
+                <dt>Counts start again</dt>
                 <dd>{nextDay(key)}</dd>
               </div>
             ) : null}
           </dl>
           <div className="key-actions">
-            {back && (left(key) !== 0 || key.opened.includes(back.path.split("/")[2])) ? (
+            {back && (left(key, kindOf(back.path.split("/")[2])) !== 0 || key.opened.includes(back.path.split("/")[2])) ? (
               <Button href={back.path} size="lg">
                 Back to {back.name}
               </Button>

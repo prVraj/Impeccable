@@ -5,12 +5,12 @@
 // remembers "there is one", so visitors without a key never cause a call.
 
 import { useEffect, useSyncExternalStore } from "react";
-import { isPro, PLANS, slugForFile, zipPath, type PlanId } from "@/lib/pro";
+import { countOf, isPro, kindOf, slugForFile, zipPath, type Kind, type Limits, type PlanId } from "@/lib/pro";
 
 export type KeyState =
   /** `checking`: there is a key here and we're asking what it opens. `off`: it stopped. `down`: can't tell right now. */
   | { status: "none" | "checking" | "off" | "down" }
-  | { status: "on"; plan: PlanId; limit: number | null; opened: string[]; next: string | null };
+  | { status: "on"; plan: PlanId; limit: Limits | null; opened: string[]; next: string | null };
 
 export type Failure = { code: string; error: string };
 
@@ -51,7 +51,7 @@ async function call(method: string, path = "", body?: object): Promise<{ ok: tru
 
 const accept = (data: Record<string, unknown>) => {
   remember(true);
-  set({ status: "on", ...(data as { plan: PlanId; limit: number | null; opened: string[]; next: string | null }) });
+  set({ status: "on", ...(data as { plan: PlanId; limit: Limits | null; opened: string[]; next: string | null }) });
 };
 /** A failed call also says how the key is doing. */
 const reject = ({ code }: Failure) => {
@@ -83,7 +83,7 @@ export async function applyKey(key: string, move = false): Promise<Failure | nul
   return r;
 }
 
-/** Opens one more item. On Monthly it counts once a month. */
+/** Opens one more item or template. On Monthly it counts once a month. */
 export async function openItem(item: string): Promise<Failure | null> {
   const r = await call("POST", "/open", { item });
   if (r.ok) return accept(r.data), null;
@@ -114,8 +114,19 @@ export function useKey(): KeyState {
 /** Can this key open this item right now, without counting anything? */
 export const isOpen = (key: KeyState, item: string) => key.status === "on" && (key.limit === null || key.opened.includes(item));
 
-/** How many more items a Monthly key opens before its month ends. null: no limit. */
-export const left = (key: KeyState) => (key.status !== "on" || key.limit === null ? null : Math.max(0, key.limit - key.opened.length));
+/** How many more of this kind a Monthly key opens before its month ends. null: no limit. */
+export const left = (key: KeyState, kind: Kind) =>
+  key.status !== "on" || key.limit === null ? null : Math.max(0, key.limit[kind] - countOf(kind, key.opened));
+
+/** The words for a Monthly key and this item: "It counts as 1 of your 8 items this month..." */
+export function monthWords(key: KeyState, item: string) {
+  const kind = kindOf(item);
+  const all = key.status === "on" && key.limit ? key.limit[kind] : 0;
+  return {
+    counts: `It counts as 1 of your ${all} ${kind} this month. You have ${left(key, kind)} left`,
+    used: `You used your ${all} ${kind} for this month. The next ${all} open on ${nextDay(key)}. Lifetime has no limit.`,
+  };
+}
 
 /** "23 January", the day a Monthly key's count starts again. */
 export const nextDay = (key: KeyState) =>
@@ -156,5 +167,3 @@ export function pageBefore(): { path: string; name: string } | null {
     return null;
   }
 }
-
-export const MONTHLY_LIMIT = PLANS.monthly.limit!;

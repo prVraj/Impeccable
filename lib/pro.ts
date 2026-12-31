@@ -11,20 +11,24 @@ export const PRO_TEMPLATES: readonly string[] = ["sensei"];
 
 export type PlanId = "monthly" | "lifetime";
 
+/** What is counted on its own: items (components, backgrounds, animations, interactions...) and page templates. */
+export type Kind = "items" | "templates";
+export type Limits = Readonly<Record<Kind, number>>;
+
 export type Plan = {
   name: string;
   /** Shown on the site, before tax. The payment service charges what its own dashboard says: change both. */
   price: string;
   /** What follows the price. */
   per: string;
-  /** How many different Pro items and templates the key opens per paid month. null: no limit. */
-  limit: number | null;
+  /** How many different Pro items, and how many Pro templates, the key opens per paid month. null: no limit. */
+  limit: Limits | null;
   /** How many devices can use the key at the same time. */
   devices: number;
 };
 
 export const PLANS: Readonly<Record<PlanId, Plan>> = {
-  monthly: { name: "Monthly", price: "$12", per: "a month", limit: 8, devices: 1 },
+  monthly: { name: "Monthly", price: "$12", per: "a month", limit: { items: 8, templates: 2 }, devices: 1 },
   lifetime: { name: "Lifetime", price: "$129", per: "once", limit: null, devices: 2 },
 };
 
@@ -32,6 +36,12 @@ export const isProItem = (slug: string) => PRO_ITEMS.includes(slug);
 
 /** True for anything a key opens: a Pro item or a Pro template. */
 export const isPro = (slug: string) => PRO_ITEMS.includes(slug) || PRO_TEMPLATES.includes(slug);
+
+/** Which of the two counts a Pro item or template belongs to. */
+export const kindOf = (slug: string): Kind => (PRO_TEMPLATES.includes(slug) ? "templates" : "items");
+
+/** How many of one kind are among these. */
+export const countOf = (kind: Kind, slugs: readonly string[]) => slugs.filter((s) => kindOf(s) === kind).length;
 
 /** The download of a Pro template. */
 export const zipPath = (slug: string) => `/pro/templates/${slug}.zip`;

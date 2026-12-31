@@ -34,7 +34,7 @@ ${TEMPLATES.length ? `\n## Templates\n\nPage templates made from ${SITE.name} pi
 ## Common questions
 
 - **What is ${SITE.name}?** A library of animated React components: buttons, loaders, backgrounds, page sections, page transitions and small interactions, and skills for AI coding tools. ${ALL_COUNT} pieces in all so far, each designed and tuned by hand.
-- **Is it free?** The library is free and MIT licensed, with its source on GitHub. Pro components and templates need a Pro key: ${PLANS.monthly.price} a month for ${PLANS.monthly.limit} of them a month, or ${PLANS.lifetime.price} once for everything.
+- **Is it free?** The library is free and MIT licensed, with its source on GitHub. Pro components and templates need a Pro key: ${PLANS.monthly.price} a month for ${PLANS.monthly.limit!.items} components and ${PLANS.monthly.limit!.templates} templates, or ${PLANS.lifetime.price} once for everything.
 - **Which projects does it work with?** Any React project, Next.js included. Each piece is one file in TypeScript or JavaScript. Projects set up with shadcn can add a piece with one command.
 - **Does it need Motion (Framer Motion) or GSAP?** No. The pieces are written with React and the browser's own animation tools, so there is no animation package to install.
 - **How is it different from other animated component libraries?** Every piece ships with two prompts for AI tools like Claude Code, Cursor and v0. Install adds it exactly as shown. Blend asks a few questions about your product first, then fits the look to it without changing how it moves.

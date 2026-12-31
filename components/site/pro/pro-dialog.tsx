@@ -9,13 +9,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/site/button";
 import { Cancel01Icon } from "@/components/site/hugeicons";
 import Link from "@/components/site/link";
-import { isProItem, PLANS } from "@/lib/pro";
+import { kindOf, PLANS } from "@/lib/pro";
 import { COMPONENTS } from "@/lib/site";
 import { BuyButton } from "./buy-button";
-import { ASK_EVENT, download, isOpen, left, nextDay, openItem, readKey, useKey, type Ask, type Failure } from "./key";
+import { ASK_EVENT, download, isOpen, left, monthWords, openItem, readKey, useKey, type Ask, type Failure } from "./key";
 import { KeyForm } from "./key-form";
 
 const OUT_MS = 130;
+const MONTH = PLANS.monthly.limit!;
 
 export function ProDialog() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -87,10 +88,10 @@ function Inside({ ask, close }: { ask: Ask; close: () => void }) {
   const { item } = ask;
   const name = ask.name ?? COMPONENTS.find((c) => c.slug === item)?.name;
   const key = useKey();
-  const room = left(key);
+  const room = left(key, item ? kindOf(item) : "items");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<Failure | null>(null);
-  const template = item && !isProItem(item) ? item : undefined;
+  const template = item && kindOf(item) === "templates" ? item : undefined;
   const what = name ?? "this item";
 
   // A key that opens it already: nothing to ask. (Right after a Lifetime key was typed, or it was opened elsewhere.)
@@ -110,7 +111,7 @@ function Inside({ ask, close }: { ask: Ask; close: () => void }) {
     };
     return (
       <>
-        <Title text={`It counts as 1 of your ${key.limit} this month. You have ${room} left, and opening it again this month is free.`}>
+        <Title text={item ? `${monthWords(key, item).counts}, and opening it again this month is free.` : ""}>
           {template ? `Download ${what}?` : `Open ${what}?`}
         </Title>
         <div className="pro-go">
@@ -128,7 +129,7 @@ function Inside({ ask, close }: { ask: Ask; close: () => void }) {
   if (key.status === "on") {
     return (
       <>
-        <Title text={`You opened all ${key.limit} for this month. The next ${key.limit} open on ${nextDay(key)}. Lifetime has no limit.`}>
+        <Title text={monthWords(key, item ?? "").used}>
           This month is used up
         </Title>
         <div className="pro-go">
@@ -152,7 +153,7 @@ function Inside({ ask, close }: { ask: Ask; close: () => void }) {
       <div className="pro-plans">
         <Choice
           id="monthly"
-          lines={[`${PLANS.monthly.limit} items or templates every month`, "Templates as a zip", "One device", "Cancel any time"]}
+          lines={[`${MONTH.items} components, backgrounds, animations and more every month`, `${MONTH.templates} page templates every month, as a zip`, "One device", "Cancel any time"]}
           from={name}
         />
         <Choice id="lifetime" lines={["Everything, with no limit", "Everything we add later", "Read access to the private GitHub repo", "Two devices"]} from={name} />

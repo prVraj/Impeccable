@@ -5,7 +5,8 @@
 
 import { useState } from "react";
 import { Button } from "@/components/site/button";
-import { askForPro, isOpen, itemOf, left, nextDay, openItem, useKey, type Failure } from "./key";
+import { kindOf } from "@/lib/pro";
+import { askForPro, isOpen, itemOf, left, monthWords, openItem, useKey, type Failure } from "./key";
 
 /** Addresses under /pro are paid files. */
 export const isProFile = (src: string | undefined) => !!src?.startsWith("/pro/");
@@ -20,7 +21,7 @@ export function useLocked(src: string | undefined) {
 export function ProNote({ src, what }: { src: string; what: string }) {
   const key = useKey();
   const item = itemOf(src)!;
-  const room = left(key);
+  const room = left(key, kindOf(item));
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<Failure | null>(null);
 
@@ -38,8 +39,8 @@ export function ProNote({ src, what }: { src: string; what: string }) {
         : room === null
           ? ["This is a Pro item.", `The preview is open to everyone. ${what} needs a Pro key.`]
           : room
-            ? ["Open this item?", `It counts as 1 of your ${key.status === "on" ? key.limit : ""} this month. You have ${room} left.`]
-            : ["You opened all of this month’s items.", `The next ones open on ${nextDay(key)}. Lifetime has no limit.`];
+            ? ["Open this item?", `${monthWords(key, item).counts}.`]
+            : ["This month is used up.", monthWords(key, item).used];
 
   return (
     <div

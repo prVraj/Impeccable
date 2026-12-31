@@ -15,9 +15,11 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: `Pricing: Free React Components and Pro | ${SITE.name}`,
-  description: `The free library stays free. Pro is ${PLANS.monthly.price} a month for ${PLANS.monthly.limit} Pro items a month, or ${PLANS.lifetime.price} once for everything, for life.`,
+  description: `The free library stays free. Pro is ${PLANS.monthly.price} a month for ${PLANS.monthly.limit!.items} Pro items and ${PLANS.monthly.limit!.templates} templates, or ${PLANS.lifetime.price} once for everything, for life.`,
   path: "/pricing",
 });
+
+const MONTH = PLANS.monthly.limit!;
 
 /* Plain CSS, so a running pnpm dev picks it up. */
 const CSS = `
@@ -78,9 +80,9 @@ const PRO: Record<PlanId, { say: string; list: string[] }> = {
   monthly: {
     say: "Take what you need, month by month.",
     list: [
-      `${PLANS.monthly.limit} Pro components or templates every month`,
+      `${MONTH.items} Pro components, backgrounds, animations and more every month`,
+      `${MONTH.templates} Pro page templates every month, as a zip`,
       "The code and both prompts",
-      "Templates as a zip",
       "What you take is yours to keep",
       "One device, cancel any time",
     ],
@@ -181,9 +183,10 @@ export default function PricingPage() {
                 You get a key by email. Paste it once, and the code, prompts and downloads of Pro items open on this site. No account, no
                 password.
               </Answer>
-              <Answer q={`What counts toward the ${PLANS.monthly.limit} a month?`}>
-                Each different Pro component or template you open. Opening the same one again that month is free. The count starts again
-                every month from the day you first use your key.
+              <Answer q="What counts toward my month?">
+                Each different Pro piece you open. Components, backgrounds, animations, interactions and sections share the {MONTH.items}.
+                Page templates have their own {MONTH.templates}. Opening the same one again that month is free. Both counts start again every
+                month from the day you first use your key.
               </Answer>
               <Answer q="How do updates reach me?">
                 Lifetime has the private GitHub repo, so you pull them. On Monthly, open the item again while your membership runs.

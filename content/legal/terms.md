@@ -1,6 +1,6 @@
 # Terms of Service
 
-Last updated: 23 December 2026
+Last updated: 31 December 2026
 
 These terms apply to impeccable-ui.com ("Impeccable UI"), run by Vraj Parikh, an individual based in Vadodara, Gujarat, India. By using the site or buying from it, you agree to them.
 
@@ -18,7 +18,7 @@ Everything marked free on the site needs no account and stays under the MIT Lice
 
 - Our order process is run by our online reseller Dodo Payments, who is the Merchant of Record for all orders. Dodo Payments handles checkout, payment, taxes, invoices and payment questions.
 - Prices are shown on /pricing before you pay. Local taxes, such as GST or VAT, are added at checkout where they apply.
-- **Monthly** renews automatically each month until you cancel. It opens up to 8 different Pro components or templates a month, and unused ones don't carry over. You can cancel any time from the link on /orders or in the receipt email, and your key works until the end of the month you paid for.
+- **Monthly** renews automatically each month until you cancel. Each month it opens up to 8 different Pro items (components, backgrounds, animations, interactions, sections and the like) and up to 2 different Pro page templates. The two are counted separately, and unused ones don't carry over. You can cancel any time from the link on /orders or in the receipt email, and your key works until the end of the month you paid for.
 - **Lifetime** is one payment with no renewal. It opens every Pro component and template, including the ones added later, for as long as Impeccable UI exists. It also gives read access to a private GitHub repository, for which you need your own GitHub account.
 - What you may do with Pro code is set by the Pro License at /license.
 

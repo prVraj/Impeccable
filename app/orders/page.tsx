@@ -36,7 +36,7 @@ const STEPS: [string, ReactNode][] = [
   ["Use it once", "Paste it above, or in the box that comes up when you ask for a Pro item’s code. This device remembers it."],
   [
     "Take what you need",
-    `Monthly opens ${PLANS.monthly.limit} items or templates a month, on one device. Lifetime opens everything, on two devices. Templates come as a zip.`,
+    `Monthly opens ${PLANS.monthly.limit!.items} items and ${PLANS.monthly.limit!.templates} page templates a month, on one device. Lifetime opens everything, on two devices. Templates come as a zip.`,
   ],
   [
     "On Lifetime, connect GitHub too",
