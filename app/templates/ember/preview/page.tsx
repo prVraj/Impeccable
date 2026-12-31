@@ -14,7 +14,7 @@ import { Testimonials } from "@/components/templates/ember/testimonials";
 import { Faq } from "@/components/templates/ember/faq";
 import { FinalCta } from "@/components/templates/ember/final-cta";
 import { Footer } from "@/components/templates/ember/footer";
-import { ClickPop } from "@/items/click-pop/click-pop";
+import { EmberPop } from "@/components/templates/ember/pop";
 import "@/components/templates/ember/landing.css";
 
 /*
@@ -50,8 +50,8 @@ export default function EmberTemplate() {
 
   return (
     // Clicks here get a small, soft Wavy pop in ember instead of the site's burst (user, 2026-12-07).
-    // The pop draws outside .lp, so its color is a plain value: ember-300 at 60%.
-    <ClickPop type="wavy" size={0.65} color="rgb(255 158 133 / 0.6)" touch={false} className={`lp ${inter.variable}`}>
+    // It is the template's own (pop.tsx), so nothing here needs a Pro key.
+    <EmberPop className={`lp ${inter.variable}`}>
       <Nav
         links={[
           { label: "Components", href: "/components" },
@@ -107,6 +107,6 @@ export default function EmberTemplate() {
           ]}
         />
       </div>
-    </ClickPop>
+    </EmberPop>
   );
 }

@@ -2,8 +2,7 @@ import Link from "@/components/site/link";
 import { BlogVideo } from "@/components/site/blog-client";
 import { Figure, H2, H3, Live, Takeaway } from "@/components/site/blog-parts";
 import { ChipTraceButtonDemo } from "@/items/chip-trace-button/demo";
-import { ClickPopDemo } from "@/items/click-pop/demo";
-import { ParticleWakeDemo } from "@/items/particle-wake/demo";
+import { ClickPopDemo, ParticleWakeDemo } from "@/generated/items/blog-demos";
 import { SettleCounterDemo } from "@/items/settle-counter/demo";
 
 const MEDIA = "/blogs/micro-interactions";
@@ -259,9 +258,9 @@ export function Post() {
       <H2 id="the-small-stuff">Use them in your own project</H2>
       <p>
         Big features get people to try a product. Small moments make them stay. Every item in Impeccable UI is built around that
-        belief. Click Pop, Particle Wake, the Chip Trace button and Settle counter are all free and MIT licensed, and each comes with the
-        code and two prompts for your AI tool, so you can blend it into your own project instead of pasting in something that feels
-        like it came from somewhere else.
+        belief. The Chip Trace button and Settle counter are free and MIT licensed. Click Pop and Particle Wake are part of{" "}
+        <Link href="/pricing">Pro</Link>. Each one comes with the code and two prompts for your AI tool, so you can blend it into your
+        own project instead of pasting in something that feels like it came from somewhere else.
       </p>
       <p>
         If you build something with them, I&rsquo;d love to see it. Find me on X at{" "}

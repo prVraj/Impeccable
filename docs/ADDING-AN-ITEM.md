@@ -11,7 +11,7 @@ Use lowercase words joined by dashes for the name, like `price-slider`. It becom
 3. **Fill in `info.ts`**:
    - `slug`: the folder name.
    - `name`: how it is written on the site, in plain words with spaces and never a dash, like `Price slider`. Dashes belong only in the slug. Why: a dashed name reads like code, not a product name. `pnpm check` fails on a dash.
-   - `group`: `components`, `intentional`, `buttons`, `loaders`, `backgrounds`, `sections`, `animations`, `skills` or `interactions`. Every button goes in `buttons`, every loader or progress bar in `loaders`, every background (a grid or pattern behind a section or page) in `backgrounds` and every small website interaction (like a pop at the pointer on every click) in `interactions`, never in `components`. An item with real logic behind it (timers, intent, rules people would never guess) goes in `intentional` and lists those rules in `logic`.
+   - `group`: `components`, `intentional`, `buttons`, `loaders`, `backgrounds`, `sections`, `animations`, `skills` or `interactions`. Every button goes in `buttons`, every loader or progress bar in `loaders`, every background (a grid or pattern behind a section or page) in `backgrounds` and every small website interaction (like a pop at the pointer on every click) in `interactions`, never in `components`. Everything in `interactions` is Pro: follow "A Pro item" below. An item with real logic behind it (timers, intent, rules people would never guess) goes in `intentional` and lists those rules in `logic`.
    - `family`: only for a variant inside a family page, like `login-pages`.
    - `blurb`: one short line for the docs home, search and family cards.
    - `description`: two lines at most, used under the page title, as the meta description and in the install file. Follow the descriptions skill.
@@ -55,7 +55,9 @@ Its page and live demo stay public. Its code and prompts open only with a Pro ke
 3. In `.mirror-exclude`, add `items/<slug>/`, in the same commit. If it was ever committed as a free item, also add
    `generated/js/<slug>/` and `public/r/<slug>.json`.
 4. In its `docs.tsx`, start its file addresses with `/pro` (`/pro/code/<slug>.tsx.json`, `/pro/code/<slug>.jsx.json`)
-   and leave out `installUrl`. `promptTab` does its part by itself.
+   and leave out `installUrl`. In `prompts.ts`, leave out the "Fastest path" part: a Pro item has no install file.
+   `promptTab` does its part by itself.
 5. It must never have been public: delete `public/r/<slug>.json` and `generated/js/<slug>/` if they exist.
-6. No free item or template may use it, or the public copy of the site stops building.
+6. No free item or template may use it, or the public copy of the site stops building. A page that only shows its demo (the home page, a blog post)
+   imports it through a small file in `generated/items/` with an empty stand-in, like `blog-demos.tsx`.
 7. After it is live, run `pnpm pro:repo <folder>` and push that folder, so Lifetime buyers get it too.

@@ -52,7 +52,7 @@ export const TEMPLATES: TemplateInfo[] = [
       keywords: ["AI landing page template", "AI SaaS landing page template", "AI agent landing page template", "AI product landing page template", "Next.js landing page template"],
     },
     preview: "/templates/ember/preview",
-    pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "ascii-tide-button", "settle-counter", "click-pop"],
+    pieces: ["stitch-grid", "velvet-grain", "dot-board-button", "ascii-tide-button", "settle-counter"],
     features: [
       { title: "A globe made of light", text: "Ember points rise from the bottom of the hero and turn toward the pointer." },
       { title: "Words that arrive calmly", text: "Headings write in letter by letter; buttons wake up dot by dot." },

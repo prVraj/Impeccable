@@ -70,7 +70,4 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "agent-draw": () => import("@/items/agent-draw/prompts"),
   "burning-screen": () => import("@/items/burning-screen/prompts"),
   "tile-flip-image": () => import("@/items/tile-flip-image/prompts"),
-  "click-pop": () => import("@/items/click-pop/prompts"),
-  "cube-flip-image": () => import("@/items/cube-flip-image/prompts"),
-  "particle-wake": () => import("@/items/particle-wake/prompts"),
 };

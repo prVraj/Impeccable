@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { TileFlipImage } from "./tile-flip-image";
 
 /** Nine free Unsplash photos from Vraj's picks, cropped to 3:2, 780px wide WebP, about 520KB for all nine (public/tile-flip-image). */
@@ -54,6 +54,24 @@ export function TileFlipImageDemo({ type = "14" }: { type?: string }) {
   );
 }
 
+type SizeRow = { label: string; code: string; tile: number };
+
+/** The card for a Types section with sizes: three pictures side by side, each with its name and prop. Cube flip image uses it too. */
+export function SizesCard({ rows, children }: { rows: SizeRow[]; children: (row: SizeRow) => ReactNode }) {
+  return (
+    <div className="card grid gap-8 rounded-2xl px-5 py-10 @min-[40rem]:grid-cols-3 @min-[40rem]:gap-5">
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col items-center gap-3">
+          {children(r)}
+          <span className="text-[13px] text-[var(--muted)]">
+            {r.label} · <code className="font-mono text-[12px]">{r.code}</code>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Three tile sizes side by side, playing the same photos. */
 export function TileFlipImageSizesDemo() {
   const { src, alt } = useDemoPicture();
@@ -63,15 +81,8 @@ export function TileFlipImageSizesDemo() {
     { label: "Bold", code: "tile={28}", tile: 28 },
   ];
   return (
-    <div className="card grid gap-8 rounded-2xl px-5 py-10 @min-[40rem]:grid-cols-3 @min-[40rem]:gap-5">
-      {rows.map((r) => (
-        <div key={r.label} className="flex flex-col items-center gap-3">
-          <TileFlipImage src={src} alt={alt} tile={r.tile} className="max-w-[20rem] rounded-lg shadow-[0_0_0_1px_var(--faint)]" />
-          <span className="text-[13px] text-[var(--muted)]">
-            {r.label} · <code className="font-mono text-[12px]">{r.code}</code>
-          </span>
-        </div>
-      ))}
-    </div>
+    <SizesCard rows={rows}>
+      {(r) => <TileFlipImage src={src} alt={alt} tile={r.tile} className="max-w-[20rem] rounded-lg shadow-[0_0_0_1px_var(--faint)]" />}
+    </SizesCard>
   );
 }

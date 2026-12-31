@@ -17,6 +17,17 @@ generated/js/foil-stack/
 public/r/foil-stack.json
 items/tidepool-slider/
 
+# The Interactions group is all Pro (the user's rule, 2026-12-31). These three were free before that.
+items/click-pop/
+generated/js/click-pop/
+public/r/click-pop.json
+items/cube-flip-image/
+generated/js/cube-flip-image/
+public/r/cube-flip-image.json
+items/particle-wake/
+generated/js/particle-wake/
+public/r/particle-wake.json
+
 # Copies of Pro items' code that the build writes (scripts/build-js.mjs).
 generated/pro/
 

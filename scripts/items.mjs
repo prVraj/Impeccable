@@ -60,6 +60,8 @@ for (const slug of order.filter((s) => folders.includes(s))) {
   if (it.name?.includes("-")) errors.push(`${where}: name "${it.name}" has a dash. Write it in plain words with spaces, like "Price slider" (the dash belongs only in the slug).`);
   if (it.group && !["components", "intentional", "buttons", "loaders", "backgrounds", "sections", "skills", "animations", "interactions"].includes(it.group))
     errors.push(`${where}: group must be components, intentional, buttons, loaders, backgrounds, sections, skills, animations or interactions (it is "${it.group}").`);
+  if (it.group === "interactions" && !it.pro)
+    errors.push(`${where}: every item in the Interactions group is Pro (the user's rule, 2026-12-31). Add "pro: true" and follow "A Pro item" in docs/ADDING-AN-ITEM.md.`);
   if (it.group === "intentional" && !/^\s*logic:\s*\[/m.test(src))
     errors.push(`${where}: items in the Intentional group list their rules in a "logic" field (the Logic section on their page).`);
   if (it.added && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(it.added))
@@ -95,6 +97,8 @@ for (const it of items) {
       if (existsSync(join("public/r", `${s}.json`))) errors.push(`public/r/${s}.json: ${s} is Pro, so its install file can't be public. Delete it.`);
       if (has(s, "docs.tsx") && /["'`](https:\/\/impeccable-ui\.com)?\/(code|prompts|r)\//.test(read(join(ITEMS, s, "docs.tsx"))))
         errors.push(`items/${s}/docs.tsx: ${s} is Pro, so its code addresses start with /pro (like "/pro/code/${s}.tsx.json").`);
+      if (has(s, "prompts.ts") && /impeccable-ui\.com\/r\//.test(read(join(ITEMS, s, "prompts.ts"))))
+        errors.push(`items/${s}/prompts.ts: ${s} is Pro and has no install file, so its prompts can't point at ${SITE}/r/. Leave out the "Fastest path" part.`);
     } else if (!existsSync(join("public/r", `${s}.json`)))
       warnings.push(`${s}: no install file yet. Run \`pnpm registry:build\` so ${SITE}/r/${s}.json works.`);
     if (!["light", "dark"].every((t) => existsSync(join("public/previews", `${s}-${t}.webp`))))
@@ -203,6 +207,13 @@ write(
       ? 'export { StarFlurry as HomeStars } from "@/items/star-flurry/star-flurry";\n'
       : "export function HomeStars(_: { density?: number; pile?: number; className?: string }) {\n  return null;\n}\n"),
 );
+
+// The two Interactions demos inside the micro-interactions post. They are Pro too, so the public copy shows an empty frame.
+const blogDemo = (slug, name) =>
+  items.some((i) => i.slug === slug)
+    ? `export { ${name} } from "@/items/${slug}/demo";\n`
+    : `export function ${name}() {\n  return null;\n}\n`;
+write("blog-demos.tsx", HEAD + blogDemo("click-pop", "ClickPopDemo") + blogDemo("particle-wake", "ParticleWakeDemo"));
 
 const members = items.filter((i) => i.family);
 write(
