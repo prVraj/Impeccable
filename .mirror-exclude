@@ -27,6 +27,9 @@ public/r/cube-flip-image.json
 items/particle-wake/
 generated/js/particle-wake/
 public/r/particle-wake.json
+items/glue-navbar/
+items/linen-gallery/
+items/linen-image/
 
 # Copies of Pro items' code that the build writes (scripts/build-js.mjs).
 generated/pro/

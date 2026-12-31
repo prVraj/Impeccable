@@ -19,6 +19,7 @@ export const PROMPTS: Record<string, () => Promise<Prompts>> = {
   "tumble-gallery": () => import("@/items/tumble-gallery/prompts"),
   "sleeve-card": () => import("@/items/sleeve-card/prompts"),
   "paper-roll-slider": () => import("@/items/paper-roll-slider/prompts"),
+  "peel-back": () => import("@/items/peel-back/prompts"),
   "spotlight-ticker": () => import("@/items/spotlight-ticker/prompts"),
   "rolling-clock": () => import("@/items/rolling-clock/prompts"),
   "peek-list": () => import("@/items/peek-list/prompts"),

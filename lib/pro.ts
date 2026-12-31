@@ -4,7 +4,7 @@
 // with every `pro: true`. Keep this file free of imports: scripts/pro-files.mjs loads it on its own.
 
 /** Pro items (items/<slug>/info.ts has `pro: true`). Everything not listed here is free. */
-export const PRO_ITEMS: readonly string[] = ["star-flurry", "foil-stack", "tidepool-slider", "click-pop", "cube-flip-image", "particle-wake"];
+export const PRO_ITEMS: readonly string[] = ["star-flurry", "foil-stack", "tidepool-slider", "click-pop", "cube-flip-image", "particle-wake", "glue-navbar", "linen-gallery", "linen-image"];
 
 /** Pro templates (lib/templates.ts has `pro: true`). */
 export const PRO_TEMPLATES: readonly string[] = ["sensei"];

@@ -14,11 +14,13 @@ import { info as infiniteCurlGallery } from "@/items/infinite-curl-gallery/info"
 import { info as orreryGallery } from "@/items/orrery-gallery/info";
 import { info as spindleGallery } from "@/items/spindle-gallery/info";
 import { info as satelliteGallery } from "@/items/satellite-gallery/info";
+import { info as linenGallery } from "@/items/linen-gallery/info";
 import { info as tumbleGallery } from "@/items/tumble-gallery/info";
 import { info as sleeveCard } from "@/items/sleeve-card/info";
 import { info as foilStack } from "@/items/foil-stack/info";
 import { info as tidepoolSlider } from "@/items/tidepool-slider/info";
 import { info as paperRollSlider } from "@/items/paper-roll-slider/info";
+import { info as peelBack } from "@/items/peel-back/info";
 import { info as spotlightTicker } from "@/items/spotlight-ticker/info";
 import { info as rollingClock } from "@/items/rolling-clock/info";
 import { info as peekList } from "@/items/peek-list/info";
@@ -82,6 +84,8 @@ import { info as healthCheck } from "@/items/health-check/info";
 import { info as clickPop } from "@/items/click-pop/info";
 import { info as cubeFlipImage } from "@/items/cube-flip-image/info";
 import { info as particleWake } from "@/items/particle-wake/info";
+import { info as glueNavbar } from "@/items/glue-navbar/info";
+import { info as linenImage } from "@/items/linen-image/info";
 
 export const INFO: Record<string, ItemInfo> = {
   "text-mirroring": textMirroring,
@@ -98,11 +102,13 @@ export const INFO: Record<string, ItemInfo> = {
   "orrery-gallery": orreryGallery,
   "spindle-gallery": spindleGallery,
   "satellite-gallery": satelliteGallery,
+  "linen-gallery": linenGallery,
   "tumble-gallery": tumbleGallery,
   "sleeve-card": sleeveCard,
   "foil-stack": foilStack,
   "tidepool-slider": tidepoolSlider,
   "paper-roll-slider": paperRollSlider,
+  "peel-back": peelBack,
   "spotlight-ticker": spotlightTicker,
   "rolling-clock": rollingClock,
   "peek-list": peekList,
@@ -166,4 +172,6 @@ export const INFO: Record<string, ItemInfo> = {
   "click-pop": clickPop,
   "cube-flip-image": cubeFlipImage,
   "particle-wake": particleWake,
+  "glue-navbar": glueNavbar,
+  "linen-image": linenImage,
 };

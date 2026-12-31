@@ -47,6 +47,10 @@ const WAIT = {
   "slats-loader": 2900, // about two thirds of the slats are lit
   "commit-bars": 3000, // the bars have grown and stand in 3D
   "paper-roll-slider": 3000, // the paper is half rolled up, sketch on the left and the page on the right
+  "peel-back": 3000, // the film is about a third off, blurred on the left and sharp in the corner
+  "glue-navbar": 1900, // the first word has left the bar and its strands are stretched
+  "linen-gallery": 2600, // the wall has been pushed and every picture is folded
+  "linen-image": 1750, // a hand has pulled it by a corner
   "burning-glass": 9000, // the fire has spread and burns through every tile
 };
 

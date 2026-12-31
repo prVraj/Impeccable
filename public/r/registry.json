@@ -886,6 +886,19 @@
           "target": "components/ui/commit-bars.tsx"
         }
       ]
+    },
+    {
+      "name": "peel-back",
+      "type": "registry:component",
+      "title": "Peel Back",
+      "description": "A ribbed film peels off a picture from the corner, before and after. Use it on a product or portfolio page, with one strong photo.",
+      "files": [
+        {
+          "path": "items/peel-back/peel-back.tsx",
+          "type": "registry:component",
+          "target": "components/ui/peel-back.tsx"
+        }
+      ]
     }
   ]
 }
