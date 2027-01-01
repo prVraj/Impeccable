@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 You can use Impeccable UI without telling us who you are. There are no accounts, no ads and no tracking cookies, and we sell no data. We only learn something about you when you buy or use a key. Vraj Parikh, based in Vadodara, Gujarat, India, is responsible for your data (the "data fiduciary" under India's Digital Personal Data Protection Act, 2023).
 
@@ -13,6 +13,7 @@ You can use Impeccable UI without telling us who you are. There are no accounts,
 | GitHub username (Lifetime only) | You connect it at Dodo Payments | To invite you to the private repository and to remove the access after a refund |
 | Your key's fingerprint, when it was first used, on how many devices it is, and which Pro items and templates a Monthly key opened | Your use of the key on this site | To open what you paid for and to count the monthly limits |
 | Basic request logs (IP address, browser, time) | Cloudflare, our host | Security and keeping the site up |
+| Page visits (the page, the site you came from, country, browser, device type and how fast the page loaded) | Cloudflare Web Analytics, a small script on our pages | To count visits and keep the site fast. It sets no cookies and builds no profile of you |
 
 We never see or store your card or bank details. Dodo Payments handles those. The site's own database holds no names and no emails. It stores a key only as a fingerprint, a scrambled code that can't be turned back into the key.
 
@@ -24,7 +25,7 @@ Visitors get no cookies. When you use a Pro key, one cookie keeps it on your dev
 
 | Service | What it does for us |
 | --- | --- |
-| Cloudflare | Hosts the site and its small database |
+| Cloudflare | Hosts the site and its small database, and counts page visits |
 | Dodo Payments | Checkout, payments, taxes, invoices, refunds, receipts and keys |
 | GitHub | The private repository for Lifetime members |
 
